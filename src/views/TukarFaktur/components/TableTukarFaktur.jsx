@@ -2683,9 +2683,17 @@ const TableTukarFaktur = ({
                               </div>
 
                               <div className="min-w-0">
-                                <p className="font-bold text-primary break-all">
-                                  {faktur.no_faktur}
-                                </p>
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <p className="font-bold text-primary break-all">
+                                    {faktur.no_faktur}
+                                  </p>
+                                  {faktur.status_verifikasi_tukar === "DITOLAK" && (
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-1 text-[11px] font-semibold text-red-700">
+                                      <FaTimesCircle />
+                                      Status Terakhir : Ditolak
+                                    </span>
+                                  )}
+                                </div>
                                 <p className="text-sm font-semibold text-gray-700 mt-0.5">
                                   {faktur.nama_customer}
                                 </p>
@@ -2714,6 +2722,21 @@ const TableTukarFaktur = ({
                               </div>
                             </div>
                           </div>
+                          {faktur.status_verifikasi_tukar === "DITOLAK" && (
+                            <div className="mt-3 w-full rounded-lg border border-red-200 bg-red-50 p-3">
+                              {faktur.tanggal_verifikasi && (
+                                <p className="text-xs font-semibold text-red-700">
+                                  Tanggal Penolakan : {faktur.tanggal_verifikasi}
+                                </p>
+                              )}
+                              <p className="mt-1 text-xs font-semibold text-red-700">
+                                Keterangan Penolakan
+                              </p>
+                              <p className="mt-0.5 text-sm leading-relaxed text-red-700">
+                                {faktur.status_keterangan || "Tidak ada keterangan penolakan."}
+                              </p>
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>

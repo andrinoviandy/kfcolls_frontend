@@ -4,7 +4,7 @@ import React, {
 } from "react";
 
 import {
-  FaHashtag,
+  FaUser,
   FaFileInvoiceDollar,
   FaBuilding,
   FaMapMarkerAlt,
@@ -185,7 +185,6 @@ const normalizeRow = (item, index, page, perPage) => ({
   cabang: firstValue(item, "cabang", "sales_office"),
   nama_cabang: firstValue(item, "nama_cabang", "cabang_name", "sales_office_name") || "-",
   customer: firstValue(item, "customer", "kode_customer") || "",
-  No: (page - 1) * perPage + index + 1,
 });
 
 const FilterOption = (props) => (
@@ -904,8 +903,8 @@ const TableVerifikasiTukarFaktur = ({
     },
 
     {
-      label: "No",
-      icon: <FaHashtag />,
+      label: "Petugas",
+      icon: <FaUser />,
     },
 
     {
@@ -1503,19 +1502,23 @@ const TableVerifikasiTukarFaktur = ({
                         </td>
 
 
-                        {/* NO */}
+                        {/* PETUGAS */}
 
                         <td
                           className="
                             px-4
                             py-3
-                            text-sm
-                            text-gray-500
+                            whitespace-nowrap
                           "
                         >
-
-                          {faktur.No}
-
+                          <div className="flex flex-col gap-1">
+                            <span className="text-sm font-semibold text-gray-700">
+                              {faktur.petugas || "-"}
+                            </span>
+                            <span className="text-xs text-gray-500">
+                              NIP: {faktur.petugas_nip || "-"}
+                            </span>
+                          </div>
                         </td>
 
 
