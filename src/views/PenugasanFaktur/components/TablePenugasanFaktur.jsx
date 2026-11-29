@@ -210,6 +210,7 @@ const TablePenugasanFaktur = ({
     faktur_kembali_tukar_faktur_reject: 0,
     faktur_kembali_penagihan_accept: 0,
     faktur_kembali_penagihan_reject: 0,
+    faktur_kembali_kendala_customer: 0,
   });
   const [totalData, setTotalData] = useState(0);
   const [totalPage, setTotalPage] = useState(0);
@@ -404,6 +405,9 @@ const TablePenugasanFaktur = ({
         faktur_kembali_penagihan_reject: Number(
           summary?.faktur_kembali_penagihan_reject || 0
         ),
+        faktur_kembali_kendala_customer: Number(
+          summary?.faktur_kembali_kendala_customer || 0
+        ),
       });
     } catch (error) {
       console.error("ERROR GET DATA FAKTUR PETUGAS:", error);
@@ -418,6 +422,7 @@ const TablePenugasanFaktur = ({
         faktur_kembali_tukar_faktur_reject: 0,
         faktur_kembali_penagihan_accept: 0,
         faktur_kembali_penagihan_reject: 0,
+        faktur_kembali_kendala_customer: 0,
       });
       await swal.error(error?.message || "Gagal mengambil data faktur petugas");
     } finally {
@@ -994,7 +999,7 @@ const TablePenugasanFaktur = ({
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4">
         <div className="rounded-2xl bg-blue-50 border border-blue-100 p-4">
           <div className="flex justify-between">
             <div>
@@ -1031,6 +1036,19 @@ const TablePenugasanFaktur = ({
             </div>
             <div className="w-11 h-11 rounded-xl bg-green-100 flex items-center justify-center">
               <FaCheckCircle className="text-green-600" />
+            </div>
+          </div>
+        </div>
+        <div className="rounded-2xl bg-red-50 border border-red-100 p-4">
+          <div className="flex justify-between">
+            <div>
+              <p className="text-sm text-red-700">Faktur Kembali (Kendala Customer)</p>
+              <p className="text-2xl font-bold text-red-900">
+                {formatNumber(summaryData.faktur_kembali_kendala_customer)}
+              </p>
+            </div>
+            <div className="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center">
+              <FaTimes className="text-red-600" />
             </div>
           </div>
         </div>
