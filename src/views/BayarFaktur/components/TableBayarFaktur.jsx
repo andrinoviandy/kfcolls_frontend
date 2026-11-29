@@ -4260,10 +4260,14 @@ const TableBayarFaktur = ({
                                             </button>
                                           )}
 
-                                          <button
-                                            type="button"
-                                            onClick={() => openPayment(v)}
-                                            className="
+                                          {v?.saldo_piutang < 1 && v?.saldo_piutang >= 0 ?
+                                            <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-green-100 text-green-700`}>
+                                              <FaCheckCircle /> Sudah Lunas
+                                            </span> : <>
+                                              <button
+                                                type="button"
+                                                onClick={() => openPayment(v)}
+                                                className="
                                         inline-flex
                                         items-center
                                         gap-2
@@ -4278,18 +4282,18 @@ const TableBayarFaktur = ({
                                         transition
                                         shadow-sm
                                       "
-                                          >
+                                              >
 
-                                            <FaMoneyBillWave />
+                                                <FaMoneyBillWave />
 
-                                            Bayar
+                                                Bayar
 
-                                          </button>
+                                              </button>
 
-                                          <button
-                                            type="button"
-                                            onClick={() => openPartialPayment(v)}
-                                            className="
+                                              <button
+                                                type="button"
+                                                onClick={() => openPartialPayment(v)}
+                                                className="
                                         inline-flex
                                         items-center
                                         justify-center
@@ -4301,12 +4305,13 @@ const TableBayarFaktur = ({
                                         hover:bg-orange-100
                                         transition
                                       "
-                                            title="Partial Payment"
-                                          >
+                                                title="Partial Payment"
+                                              >
 
-                                            <FaCreditCard />
+                                                <FaCreditCard />
 
-                                          </button>
+                                              </button>
+                                            </>}
 
                                         </div>
 
@@ -4321,7 +4326,7 @@ const TableBayarFaktur = ({
                                               title="Verifikasi Faktur"
                                               aria-label="Verifikasi Faktur"
                                             >
-                                              <FaCheckCircle size={14} className="text-green-500"/>/<FaTimesCircle size={14} className="text-red-500"/>
+                                              <FaCheckCircle size={14} className="text-green-500" />/<FaTimesCircle size={14} className="text-red-500" />
                                             </button>
                                           ) : (
                                             <span className="text-xs text-gray-400">Sudah dibayar</span>
@@ -4352,7 +4357,7 @@ const TableBayarFaktur = ({
                                   checkbox-primary
                                 "
                                   checked={selectedIds.includes(v.id)}
-                                  disabled={!isSelectableInvoice(v)}
+                                  disabled={!isSelectableInvoice(v) || v?.saldo_piutang < 1 && v?.saldo_piutang >= 0}
                                   onChange={() => handleSelectOne(v.id)}
                                 />
 
@@ -9305,7 +9310,7 @@ const TableBayarFaktur = ({
                                             const sisaPenerimaanUntukBilling = Math.max(
                                               0,
                                               perhitunganSaatIni.nominalPenerimaan -
-                                                (perhitunganSaatIni.totalAlokasi - nominalSaatIni)
+                                              (perhitunganSaatIni.totalAlokasi - nominalSaatIni)
                                             );
                                             const batasNominal = Math.min(
                                               Number(item?.saldo_piutang || 0),

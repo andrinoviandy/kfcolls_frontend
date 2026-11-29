@@ -1065,9 +1065,15 @@ const TableVerifikasiPembayaran = ({
         return !billingDocument?.create_document_number?.trim();
       });
 
-    if (invalidBilling) {
+    if (invalidBilling && action !== 'TOLAK') {
       await swal.error(
         `Nomor Create Document wajib diisi untuk billing ${invalidBilling.no_faktur}.`
+      );
+      return;
+    }
+    if ((!verificationDescription || verificationDescription === '') && action === 'TOLAK') {
+      await swal.error(
+        `Untuk penolakan, keterangan verifikasi wajib diisi.`
       );
       return;
     }
