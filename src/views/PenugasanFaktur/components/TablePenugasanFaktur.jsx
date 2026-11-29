@@ -1036,7 +1036,7 @@ const TablePenugasanFaktur = ({
         </div>
         <div className="rounded-2xl bg-white border border-gray-200 p-4">
           <div className="flex items-center justify-between gap-3 mb-4">
-            <p className="text-sm font-semibold text-gray-700">Faktur Kembali - Tukar Faktur</p>
+            <p className="text-sm font-semibold text-gray-700">Penugasan Tukar Faktur</p>
             <div className="w-11 h-11 shrink-0 rounded-xl bg-orange-100 flex items-center justify-center">
               <FaExchangeAlt className="text-orange-600" />
             </div>
@@ -1062,7 +1062,7 @@ const TablePenugasanFaktur = ({
         </div>
         <div className="rounded-2xl bg-white border border-gray-200 p-4">
           <div className="flex items-center justify-between gap-3 mb-4">
-            <p className="text-sm font-semibold text-gray-700">Faktur Kembali - Penagihan</p>
+            <p className="text-sm font-semibold text-gray-700">Penugasan Penagihan</p>
             <div className="w-11 h-11 shrink-0 rounded-xl bg-blue-100 flex items-center justify-center">
               <FaRoute className="text-blue-600" />
             </div>
