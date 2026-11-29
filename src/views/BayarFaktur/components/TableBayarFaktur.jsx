@@ -1850,6 +1850,9 @@ const TableBayarFaktur = ({
                   invoice?.id ||
                   null,
 
+                faktur_petugas_id:
+                  invoice?.faktur_petugas_id ?? null,
+
                 no_faktur:
                   invoice?.no_faktur ||
                   null,
@@ -2009,6 +2012,9 @@ const TableBayarFaktur = ({
                   item?.piutang_id ||
                   item?.id ||
                   null,
+
+                faktur_petugas_id:
+                  item?.faktur_petugas_id ?? null,
 
                 no_faktur:
                   item?.no_faktur ||
@@ -2410,6 +2416,7 @@ const TableBayarFaktur = ({
         faktur: [
           {
             piutang_id: biayaBilling.piutang_id || billingData?.piutang_id || billingData?.id || null,
+            faktur_petugas_id: billingData?.faktur_petugas_id ?? null,
             no_faktur: biayaBilling.no_faktur || billingData?.no_faktur || null,
             no_billing: biayaBilling.no_billing,
             customer: biayaCustomer.value,
@@ -2992,6 +2999,7 @@ const TableBayarFaktur = ({
         nip: loginAccess?.nip || null,
         faktur: selectedInvoices.map((invoice) => ({
           piutang_id: invoice?.piutang_id || invoice?.id || null,
+          faktur_petugas_id: invoice?.faktur_petugas_id ?? null,
           no_faktur: invoice?.no_faktur || null,
           no_billing: invoice?.no_billing || null,
           customer: invoice?.customer_id || invoice?.customer || selectedCustomerId,
