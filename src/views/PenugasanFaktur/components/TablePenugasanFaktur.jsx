@@ -937,27 +937,63 @@ const TablePenugasanFaktur = ({
               options={[
                 { label: "Semua Status", value: "ALL" },
                 { label: "Belum Ditugaskan", value: "BELUM_DITUGASKAN" },
-                { label: "Sudah Ditugaskan", value: "SUDAH_DITUGASKAN" },
+                { label: "Sudah Ditugaskan Tukar Faktur", value: "SUDAH_DITUGASKAN_TUKAR_FAKTUR" },
+                { label: "Sudah Ditugaskan Penagihan", value: "SUDAH_DITUGASKAN_PENAGIHAN" },
+                { label: "Sudah Ditugaskan Keduanya", value: "SUDAH_DITUGASKAN_KEDUANYA" },
                 {
-                  label: "Faktur Kembali - Tukar Faktur",
-                  value: "FAKTUR_KEMBALI_TUKAR_FAKTUR",
+                  label: "Tukar Faktur (Accept)",
+                  value: "TUKAR_FAKTUR_ACCEPT",
                 },
                 {
-                  label: "Faktur Kembali - Penagihan",
-                  value: "FAKTUR_KEMBALI_PENAGIHAN",
+                  label: "Tukar Faktur (Reject)",
+                  value: "TUKAR_FAKTUR_REJECT",
+                },
+                {
+                  label: "Penagihan (Accept)",
+                  value: "PENAGIHAN_ACCEPT",
+                },
+                {
+                  label: "Penagihan (Reject)",
+                  value: "PENAGIHAN_REJECT",
+                },
+                {
+                  label: "Faktur Kembali Saat Tukar Faktur Karena Kendala Customer",
+                  value: "FAKTUR_KEMBALI_1",
+                },
+                {
+                  label: "Faktur Kembali Saat Penagihan Karena Kendala Customer",
+                  value: "FAKTUR_KEMBALI_2",
                 },
               ]}
               value={[
                 { label: "Semua Status", value: "ALL" },
                 { label: "Belum Ditugaskan", value: "BELUM_DITUGASKAN" },
-                { label: "Sudah Ditugaskan", value: "SUDAH_DITUGASKAN" },
+                { label: "Sudah Ditugaskan Tukar Faktur", value: "SUDAH_DITUGASKAN_TUKAR_FAKTUR" },
+                { label: "Sudah Ditugaskan Penagihan", value: "SUDAH_DITUGASKAN_PENAGIHAN" },
+                { label: "Sudah Ditugaskan Keduanya", value: "SUDAH_DITUGASKAN_KEDUANYA" },
                 {
-                  label: "Faktur Kembali - Tukar Faktur",
-                  value: "FAKTUR_KEMBALI_TUKAR_FAKTUR",
+                  label: "Tukar Faktur (Accept)",
+                  value: "TUKAR_FAKTUR_ACCEPT",
                 },
                 {
-                  label: "Faktur Kembali - Penagihan",
-                  value: "FAKTUR_KEMBALI_PENAGIHAN",
+                  label: "Tukar Faktur (Reject)",
+                  value: "TUKAR_FAKTUR_REJECT",
+                },
+                {
+                  label: "Penagihan (Accept)",
+                  value: "PENAGIHAN_ACCEPT",
+                },
+                {
+                  label: "Penagihan (Reject)",
+                  value: "PENAGIHAN_REJECT",
+                },
+                {
+                  label: "Faktur Kembali Saat Tukar Faktur Karena Kendala Customer",
+                  value: "FAKTUR_KEMBALI_1",
+                },
+                {
+                  label: "Faktur Kembali Saat Penagihan Karena Kendala Customer",
+                  value: "FAKTUR_KEMBALI_2",
                 },
               ].find((item) => item.value === selectedStatus)}
               onChange={(selected) => {
@@ -1231,18 +1267,18 @@ const TablePenugasanFaktur = ({
                       <tr
                         key={id || i}
                         className={`transition duration-200 border-b ${selectedIds.includes(id)
-                            ? "bg-blue-50"
-                            : "hover:bg-blue-50"
+                          ? "bg-blue-50"
+                          : "hover:bg-blue-50"
                           }`}
                       >
                         <td className="px-4 py-3">
                           <div className="flex flex-row items-center gap-1 justify-center">
                             <label
                               className={`flex items-center justify-center w-9 h-9 rounded-full border transition ${selectedIds.includes(id)
-                                  ? "bg-blue-50 border-primary text-primary cursor-pointer"
-                                  : isSelectable(v)
-                                    ? "bg-white border-gray-300 text-gray-400 hover:bg-blue-50 hover:text-primary cursor-pointer"
-                                    : "bg-gray-100 border-gray-200 text-gray-300 cursor-not-allowed"
+                                ? "bg-blue-50 border-primary text-primary cursor-pointer"
+                                : isSelectable(v)
+                                  ? "bg-white border-gray-300 text-gray-400 hover:bg-blue-50 hover:text-primary cursor-pointer"
+                                  : "bg-gray-100 border-gray-200 text-gray-300 cursor-not-allowed"
                                 }`}
                               title={
                                 isFullyAssigned(v)
