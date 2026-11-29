@@ -736,7 +736,7 @@ const TableMonitoringPenugasan = ({ dimensionScreenW, check, loginAccess, reload
                 );
               })}
             </tbody>
-            {!loading && tableData.length > 0 && (
+            {/* {!loading && tableData.length > 0 && (
               <tfoot className="bg-gray-50">
                 <tr>
                   <td colSpan={10} className="px-4 py-3 font-semibold text-gray-700">Total pada halaman ini</td>
@@ -744,7 +744,7 @@ const TableMonitoringPenugasan = ({ dimensionScreenW, check, loginAccess, reload
                   <td colSpan={8} />
                 </tr>
               </tfoot>
-            )}
+            )} */}
           </table>
         </div>
 
