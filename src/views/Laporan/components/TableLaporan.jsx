@@ -219,17 +219,17 @@ const getStatusLunas = (item) => {
   const dpp = Number(item?.dpp || 0);
   const ppn = Number(item?.ppn || 0);
   const totalInvoice = Number(
-    item?.total_invoice ??
-    item?.total_tagihan ??
-    item?.nominal_invoice ??
+    // item?.total_invoice ??
+    // item?.total_tagihan ??
+    // item?.nominal_invoice ??
     (dpp + ppn)
   ) || 0;
 
   // Saldo hanya dikurangi collection yang sudah terverifikasi.
   const collectionsTerverifikasi = Number(
+    item?.dibayar ??
     item?.collections_terverifikasi ??
     item?.collections ??
-    item?.total_dibayar ??
     0
   ) || 0;
 
