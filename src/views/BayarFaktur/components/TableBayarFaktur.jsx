@@ -315,20 +315,41 @@ const getHistoryPembayaran = (item) => {
   return result;
 };
 
-const hasAnyPayment = (item) => {
-  const history = getHistoryPembayaran(item);
-  if (history.length > 0) return true;
+const hasPendingVerifikasiPembayaran = (item) => {
+  // Nilai Collections Menunggu Verifikasi berasal dari agregasi pembayaran
+  // dan tetap harus memblokir Faktur Kembali meskipun detail verifikasi
+  // tidak ikut dikirim pada response getDataBayarFaktur.
+  const collectionsMenungguVerifikasi = Number(
+    item?.collections_menunggu_verifikasi ??
+    item?.collectionsMenungguVerifikasi ??
+    0
+  ) || 0;
 
-  const paymentFields = [
-    item?.collections,
-    item?.total_dibayar,
-    item?.total_pembayaran,
-    item?.collections_menunggu_verifikasi,
-    item?.collections_tidak_terverifikasi,
-    item?.collections_terverifikasi,
-  ];
+  if (collectionsMenungguVerifikasi > 0) return true;
 
-  return paymentFields.some((value) => Number(value || 0) > 0);
+  const verifikasi = item?.verifikasiPembayaran;
+  const rows = Array.isArray(verifikasi)
+    ? verifikasi
+    : verifikasi && typeof verifikasi === "object"
+      ? [verifikasi]
+      : [];
+
+  return rows.some((row) => {
+    const status = String(
+      firstValue(
+        row,
+        "status_verifikasi",
+        "status",
+        "verification_status",
+        "status_verifikasi_pembayaran"
+      ) || ""
+    )
+      .trim()
+      .toUpperCase()
+      .replace(/[\s-]+/g, "_");
+
+    return status === "MENUNGGU_VERIFIKASI";
+  });
 };
 
 const getStatusVerifikasiTukar = (item) => {
@@ -3271,16 +3292,9 @@ const TableBayarFaktur = ({
     const selectedList = faktur
       ? [faktur]
       : allData.filter((item) => selectedIds.includes(item.id));
-    const list = selectedList.filter(
-      (item) =>
-        !hasAnyPayment(item) &&
-        getStatusVerifikasiTukar(item) !== "MENUNGGU_VERIFIKASI"
-    );
-    const invalidList = selectedList.filter(
-      (item) =>
-        hasAnyPayment(item) ||
-        getStatusVerifikasiTukar(item) === "MENUNGGU_VERIFIKASI"
-    );
+    // Faktur Kembali tidak dapat diproses jika masih ada verifikasi pembayaran yang menunggu.
+    const list = selectedList.filter((item) => !hasPendingVerifikasiPembayaran(item));
+    const invalidList = selectedList.filter((item) => hasPendingVerifikasiPembayaran(item));
 
     if (!selectedList.length) {
       await swal.error("Silakan pilih minimal satu faktur terlebih dahulu.");
@@ -3289,8 +3303,8 @@ const TableBayarFaktur = ({
 
     if (invalidList.length > 0) {
       const pesan = list.length
-        ? `Sebanyak ${invalidList.length} faktur tidak dapat diproses sebagai Faktur Kembali karena sudah memiliki pembayaran. Faktur tersebut otomatis dibatalkan dari pilihan.`
-        : "Faktur Kembali hanya dapat dilakukan jika faktur belum memiliki pembayaran. Faktur yang tidak memenuhi syarat otomatis dibatalkan dari pilihan.";
+        ? `Sebanyak ${invalidList.length} faktur tidak dapat diproses sebagai Faktur Kembali karena masih memiliki verifikasi pembayaran berstatus Menunggu Verifikasi. Faktur tersebut otomatis dibatalkan dari pilihan.`
+        : "Faktur Kembali tidak dapat dilakukan jika masih ada verifikasi pembayaran berstatus Menunggu Verifikasi. Faktur yang tidak memenuhi syarat otomatis dibatalkan dari pilihan.";
 
       await swal.custom('Attention !', pesan, 'warning');
       const invalidIds = invalidList.map((item) => item.id);
@@ -4235,7 +4249,7 @@ const TableBayarFaktur = ({
 
                                         <div className="flex items-center justify-center gap-2">
 
-                                          {hasPenagih && !hasAnyPayment(v) && getStatusVerifikasiTukar(v) !== "MENUNGGU_VERIFIKASI" && (
+                                          {hasPenagih && !hasPendingVerifikasiPembayaran(v) && (
                                             <button
                                               type="button"
                                               onClick={() => openFakturKembali(v)}
