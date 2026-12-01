@@ -123,6 +123,11 @@ const Header = () => {
     setListNotif,
   ] = useState([]);
 
+  const [
+    notificationSummary,
+    setNotificationSummary,
+  ] = useState(0);
+
 
   const [
     showNotification,
@@ -347,9 +352,11 @@ const Header = () => {
         limit: PAGE_LIMIT,
       });
 
-      const nextData = Array.isArray(res?.data) ? res.data : [];
+      const nextData = Array.isArray(res?.data?.list_data) ? res.data.list_data : [];
 
       if (res?.status) {
+        setNotificationSummary(Number(res?.data?.summary) || 0);
+
         setListNotif((prev) => {
           if (pageNumber === 1 || mode === "replace") return nextData;
 
@@ -369,6 +376,7 @@ const Header = () => {
         setPage(pageNumber);
       } else if (!isLoadMore) {
         setListNotif([]);
+        setNotificationSummary(0);
         setHasMore(false);
       } else {
         setHasMore(false);
@@ -461,6 +469,10 @@ const Header = () => {
           )
         );
 
+        if (data?.is_read === "T") {
+          setNotificationSummary((prev) => Math.max(0, prev - 1));
+        }
+
         setShowNotification(false);
 
         navigation(
@@ -506,6 +518,7 @@ const Header = () => {
         setListNotif((prev) =>
           prev.map((item) => ({ ...item, is_read: "F" }))
         );
+        setNotificationSummary(0);
       } else {
         swal.error("Gagal menandai semua notifikasi sebagai terbaca.");
       }
@@ -576,11 +589,7 @@ const Header = () => {
   // UNREAD COUNT
   // ===================================================
 
-  const unreadCount =
-    listNotif.filter(
-      (item) =>
-        item.is_read === "T"
-    ).length;
+  const unreadCount = notificationSummary;
 
 
   // ===================================================
