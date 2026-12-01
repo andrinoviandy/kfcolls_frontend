@@ -136,7 +136,7 @@ export const dummyMenu = [
         name: "Kirim Konf. Piutang",
         path: "/konfirmasi-piutang",
         icon: MdOutlineRequestQuote,
-        roles: ['01', '00'],
+        roles: ['01', '00', '02'],
         submenu: [],
     },
     {
