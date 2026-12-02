@@ -575,7 +575,7 @@ const Dashboard = () => {
      PERFORMANCE & COLLECTION CHART DIMENSION
   ======================================================= */
 
-  const [performanceDimension, setPerformanceDimension] = useState('produk');
+  const [performanceDimension, setPerformanceDimension] = useState('cabang');
   const [collectionDimension, setCollectionDimension] = useState('customer');
 
   // State tiap API dipisah agar mudah ditelusuri saat debugging.
@@ -1722,8 +1722,8 @@ const Dashboard = () => {
 
   /* =======================================================
      PERFORMANCE CHART DATA
-     Data API tetap utuh; hanya visualisasi yang dibatasi Top 15
-     agar jumlah elemen SVG tetap ringan.
+     Tampilkan seluruh data cabang; area chart menggunakan
+     scroll vertikal agar semua cabang dapat dilihat.
   ======================================================= */
 
   const performanceChartData = useMemo(() => (
@@ -1734,7 +1734,6 @@ const Dashboard = () => {
       saldo: getDashboardNumber(item, ['saldo', 'outstanding', 'total_outstanding', 'saldo_piutang']),
     })).filter((item) => item.name !== 'Tidak diketahui')
       .sort((a, b) => b.piutang - a.piutang)
-      .slice(0, 15)
   ), [performaPiutangDimensionApiData]);
 
 
@@ -3719,11 +3718,11 @@ const Dashboard = () => {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600"><FaBuilding /></span>
                 <div><h2 className={chartTitleClass}>Peringkat Cabang</h2><p className={chartSubtitleClass}>Berdasarkan skor kinerja piutang</p></div>
               </div>
-              <span className="text-[10px] font-bold text-blue-600">Top 5</span>
             </div>
-            <div className="space-y-3">
-              {branchScoreData.slice(0, 5).map((item, index) => {
-                const maxScore = Math.max(...branchScoreData.slice(0, 5).map((row) => row.score), 1);
+            <div className="h-[210px] overflow-y-auto overflow-x-hidden pr-1">
+              <div className="space-y-3">
+              {branchScoreData.map((item, index) => {
+                const maxScore = Math.max(...branchScoreData.map((row) => row.score), 1);
                 return (
                   <div key={`${item.branch}-${index}`}>
                     <div className="mb-1 flex items-center justify-between gap-2 text-[10px]">
@@ -3737,6 +3736,7 @@ const Dashboard = () => {
                 );
               })}
               {branchScoreData.length === 0 && <p className="py-8 text-center text-xs text-slate-400">Data peringkat cabang belum tersedia</p>}
+              </div>
             </div>
           </div>
 
@@ -3751,18 +3751,20 @@ const Dashboard = () => {
                 {Object.entries(performanceDimensionConfig).map(([key, config]) => <option key={key} value={key}>{config.label}</option>)}
               </select>
             </div>
-            <div className="h-[230px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={performanceChartData.slice(0, 7)} layout="vertical" margin={{ top: 2, right: 28, left: 8, bottom: 0 }}>
-                  <CartesianGrid stroke="#edf2f8" strokeDasharray="3 3" horizontal={false} />
-                  <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 10, fill: '#475569' }} axisLine={false} tickLine={false} />
-                  <Tooltip formatter={(value) => formatRupiah(value)} />
-                  <Bar dataKey="piutang" name="Piutang" fill="#2678dc" radius={[0, 5, 5, 0]} barSize={17}>
-                    <LabelList dataKey="piutang" position="right" formatter={(value) => formatShortRupiah(value)} style={{ fontSize: 9, fill: '#334155', fontWeight: 700 }} />
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+            <div className="h-[210px] w-full overflow-y-auto overflow-x-hidden pr-1">
+              <div style={{ height: `${Math.max(230, Math.min(15, performanceChartData.length) * 38)}px`, minWidth: 0, width: '100%' }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={performanceChartData.slice(0, 15)} layout="vertical" margin={{ top: 4, right: 34, left: 8, bottom: 4 }}>
+                    <CartesianGrid stroke="#edf2f8" strokeDasharray="3 3" horizontal={false} />
+                    <XAxis type="number" hide />
+                    <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 10, fill: '#475569' }} axisLine={false} tickLine={false} />
+                    <Tooltip formatter={(value) => formatRupiah(value)} />
+                    <Bar dataKey="piutang" name="Piutang" fill="#2678dc" radius={[0, 5, 5, 0]} barSize={17}>
+                      <LabelList dataKey="piutang" position="right" formatter={(value) => formatShortRupiah(value)} style={{ fontSize: 9, fill: '#334155', fontWeight: 700 }} />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
             {performanceChartData.length === 0 && <p className="text-center text-[10px] text-slate-400">Belum ada data performa</p>}
           </div>
@@ -3804,18 +3806,20 @@ const Dashboard = () => {
                 {Object.entries(collectionDimensionConfig).map(([key, config]) => <option key={key} value={key}>{config.label}</option>)}
               </select>
             </div>
-            <div className="h-[230px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={collectionChartData.slice(0, 8)} layout="vertical" margin={{ top: 4, right: 28, left: 8, bottom: 0 }}>
-                  <CartesianGrid stroke="#edf2f8" strokeDasharray="3 3" horizontal={false} />
-                  <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 10, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                  <Tooltip formatter={(value) => formatRupiah(value)} />
-                  <Bar dataKey="collection" name="Collection" fill="#19a88d" radius={[0, 5, 5, 0]} barSize={18}>
-                    <LabelList dataKey="collection" position="right" formatter={(value) => formatShortRupiah(value)} style={{ fontSize: 9, fill: '#475569', fontWeight: 700 }} />
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+            <div className="h-[230px] w-full overflow-y-auto overflow-x-hidden pr-1">
+              <div style={{ height: `${Math.max(230, Math.min(15, collectionChartData.length) * 34)}px`, minWidth: 0, width: '100%' }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={collectionChartData.slice(0, 15)} layout="vertical" margin={{ top: 4, right: 28, left: 8, bottom: 4 }}>
+                    <CartesianGrid stroke="#edf2f8" strokeDasharray="3 3" horizontal={false} />
+                    <XAxis type="number" hide />
+                    <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 10, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                    <Tooltip formatter={(value) => formatRupiah(value)} />
+                    <Bar dataKey="collection" name="Collection" fill="#19a88d" radius={[0, 5, 5, 0]} barSize={18}>
+                      <LabelList dataKey="collection" position="right" formatter={(value) => formatShortRupiah(value)} style={{ fontSize: 9, fill: '#475569', fontWeight: 700 }} />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
             {collectionChartData.length === 0 && <p className="text-center text-[10px] text-slate-400">Belum ada data collection</p>}
           </div>
