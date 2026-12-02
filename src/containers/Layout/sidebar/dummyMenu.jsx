@@ -28,6 +28,14 @@ export const dummyMenu = [
         submenu: [],
     },
     {
+        id: 1,
+        name: "Dashboard V2",
+        path: "/dashboardv2",
+        icon: FaTachometerAlt,
+        // roles: [],
+        submenu: [],
+    },
+    {
         id: 2,
         name: "Data Penjualan",
         path: "/data-penjualan",

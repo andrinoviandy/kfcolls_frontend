@@ -5,6 +5,7 @@ import Blank from 'views/Blank'
 
 // DASHBOARD
 import Dashboard from 'views/Dashboard'
+import DashboardV2 from 'views/DashboardV2'
 
 // PROJECT
 // import Project from 'views/Project'
@@ -71,6 +72,10 @@ const routes = [
   {
     path: '/dashboard',
     component: Dashboard,
+  },
+  {
+    path: '/dashboardv2',
+    component: DashboardV2,
   },
   {
     path: '/data-faktur',
