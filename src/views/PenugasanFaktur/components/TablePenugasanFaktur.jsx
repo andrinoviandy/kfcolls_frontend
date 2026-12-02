@@ -161,6 +161,8 @@ const normalizeRow = (item, index, page, perPage) => ({
   alamat: firstValue(item, "alamat", "customer_address") || "-",
   cabang_id: item?.cabang,
   cabang: getCabang(item),
+  nama_sales: firstValue(item, "nama_sales") || "-",
+  sales: firstValue(item, "sales") || "-",
   document_date: getDocumentDate(item),
   jatuh_tempo: firstValue(item, "jatuh_tempo", "due_date") || null,
   dpp: Number(firstValue(item, "dpp", "DPP") || 0),
@@ -821,6 +823,7 @@ const TablePenugasanFaktur = ({
     { label: "No. Faktur", icon: <FaFileInvoiceDollar /> },
     { label: "Customer", icon: <FaBuilding /> },
     { label: "Cabang", icon: <FaBuilding /> },
+    { label: "Salesman", icon: <FaUser /> },
     { label: "Document Date", icon: <FaCalendarAlt /> },
     { label: "Jatuh Tempo", icon: <FaCalendarAlt /> },
     { label: "DPP", icon: <FaFileInvoiceDollar /> },
@@ -1343,6 +1346,16 @@ const TablePenugasanFaktur = ({
                             <FaBuilding className="text-primary" />
                             {v.cabang}
                           </span>
+                        </td>
+                        <td className="px-4 py-3 whitespace-nowrap">
+                          <div className="flex flex-col leading-tight">
+                            <span className="text-sm font-semibold text-gray-700">
+                              {v.nama_sales}
+                            </span>
+                            <span className="text-xs text-gray-400">
+                              {v.sales}
+                            </span>
+                          </div>
                         </td>
                         <td className="px-4 py-3 whitespace-nowrap">
                           <span className="inline-flex items-center gap-2 text-sm text-gray-600">
