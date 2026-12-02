@@ -32,7 +32,7 @@ export const dummyMenu = [
         name: "Dashboard V2",
         path: "/dashboardv2",
         icon: FaTachometerAlt,
-        // roles: [],
+        roles: ['00'],
         submenu: [],
     },
     {
