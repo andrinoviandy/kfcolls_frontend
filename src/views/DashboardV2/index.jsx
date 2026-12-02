@@ -2994,7 +2994,7 @@ const Dashboard = () => {
                 <tr>
                   <td colSpan={11} className="px-4 py-14 text-center font-semibold text-blue-600">
                     <span className="mr-2 inline-block h-4 w-4 animate-spin rounded-full border-2 border-blue-100 border-t-blue-600 align-middle" />
-                    Memuat data Detail Piutang...
+                    Memuat data...
                   </td>
                 </tr>
               ) : data.length === 0 ? (
@@ -3452,7 +3452,7 @@ const Dashboard = () => {
                 onChange={(selected) => handleFilterChange('customer', selected || [])}
                 components={dashboardFilterSelectComponents} styles={dashboardFilterSelectStyles}
                 placeholder={!filter.cabang.length ? "Pilih cabang dahulu..." : loadingCustomerOptions ? "Memuat Data..." : "Pilih customer..."}
-                noOptionsMessage={() => loadingCustomerOptions ? "Memuat data customer..." : "Tidak ada data"}
+                noOptionsMessage={() => loadingCustomerOptions ? "Memuat data..." : "Tidak ada data"}
               />
             </div>
             <div className="min-w-0">
