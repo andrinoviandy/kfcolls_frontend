@@ -2954,7 +2954,8 @@ const Dashboard = () => {
       { label: '46–60 Hari', getValue: (aging) => Number(aging?.[2] || 0), summaryIndex: 2 },
       { label: '61–90 Hari', getValue: (aging) => Number(aging?.[3] || 0), summaryIndex: 3 },
       { label: '91–180 Hari', getValue: (aging) => Number(aging?.[4] || 0), summaryIndex: 4 },
-      { label: '> 180 Hari', getValue: (aging) => Number(aging?.[5] || 0) + Number(aging?.[6] || 0), summaryValue: Number(summary?.aging?.[5] || 0) + Number(summary?.aging?.[6] || 0) },
+      { label: '181–360 Hari', getValue: (aging) => Number(aging?.[5] || 0), summaryIndex: 5 },
+      { label: '> 360 Hari', getValue: (aging) => Number(aging?.[6] || 0), summaryIndex: 6 },
     ];
 
     return (
@@ -2972,7 +2973,7 @@ const Dashboard = () => {
         </div>
 
         <div className="max-h-[480px] overflow-auto">
-          <table className="w-full min-w-[1050px] border-collapse text-[11px]">
+          <table className="w-full min-w-[1200px] border-collapse text-[11px]">
             <thead className="sticky top-0 z-20">
               <tr className="bg-[#f1f6fd] text-[#17345d]">
                 <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-center font-extrabold">No</th>
@@ -2991,14 +2992,14 @@ const Dashboard = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={11} className="px-4 py-14 text-center font-semibold text-blue-600">
+                  <td colSpan={12} className="px-4 py-14 text-center font-semibold text-blue-600">
                     <span className="mr-2 inline-block h-4 w-4 animate-spin rounded-full border-2 border-blue-100 border-t-blue-600 align-middle" />
                     Memuat data...
                   </td>
                 </tr>
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="px-4 py-14 text-center text-slate-400">
+                  <td colSpan={12} className="px-4 py-14 text-center text-slate-400">
                     Tidak ada data Detail Piutang
                   </td>
                 </tr>
