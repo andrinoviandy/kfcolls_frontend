@@ -205,14 +205,9 @@ const normalizeBayarFakturRow = (item, index, page = 1, limit = 10) => {
   const collections = collectionsTerverifikasi;
   // const saldoPiutang = Math.max(0, totalInvoice - collectionsTerverifikasi);
   const saldoPiutang = totalInvoice - collectionsTerverifikasi;
-  // const status = normalizeStatus(item, saldoPiutang, dpp);
-  const status = (saldoPiutang < 1 && saldoPiutang >= 0) ? "SUDAH_LUNAS" : "BELUM_LUNAS";
-  // const statusLunas = (saldoPiutang < 1 && saldoPiutang >= 0) ? "SUDAH_LUNAS" : "BELUM_LUNAS";
-  const statusLunas = status;
-  // const statusLunasLabel = (saldoPiutang < 1 && saldoPiutang >= 0) ? "Sudah Lunas" : "Belum Lunas";
-  const statusLunasLabel = statusLunasLabel = status === "SUDAH_LUNAS"
-    ? "Sudah Lunas"
-    : "Belum Lunas";
+  const status = normalizeStatus(item, saldoPiutang, dpp);
+  const statusLunas = (saldoPiutang < 1 && saldoPiutang >= 0) ? "SUDAH_LUNAS" : "BELUM_LUNAS";
+  const statusLunasLabel = (saldoPiutang < 1 && saldoPiutang >= 0) ? "Sudah Lunas" : "Belum Lunas";
   const collectionsBulanIni = Number(item?.collections_bulan_ini ?? 0) || 0;
   const targetBulanIni = Number(item?.target_bulan_ini ?? 0) || 0;
   const persentasePencapaian = targetBulanIni > 0
@@ -249,10 +244,7 @@ const normalizeBayarFakturRow = (item, index, page = 1, limit = 10) => {
     jatuh_tempo: item?.jatuh_tempo || null,
     sales: item?.sales || "-",
     status,
-    // status_label: status === "BELUM_DIBAYAR" ? "Belum Dibayar" : "Sudah Dibayar",
-    // status_lunas: statusLunas,
-    // status_lunas_label: statusLunasLabel,
-    status_label: statusLunasLabel,
+    status_label: status === "BELUM_DIBAYAR" ? "Belum Dibayar" : "Sudah Dibayar",
     status_lunas: statusLunas,
     status_lunas_label: statusLunasLabel,
   };
