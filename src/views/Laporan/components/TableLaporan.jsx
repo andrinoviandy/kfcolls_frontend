@@ -196,7 +196,10 @@ const getPph = (item) => firstNumber(item?.pph, item?.PPH, getDpp(item) * 0.015)
 const getCollection = (item) => firstNumber(item?.collection, item?.pencairan, item?.pembayaran, item?.dibayar, item?.sudah_dibayar);
 const getOutstanding = (item) => {
   const value = item?.saldo_piutang ?? item?.outstanding ?? item?.sisa_piutang;
-  return value !== null && value !== undefined && value !== "" ? firstNumber(value) : Math.max(0, getDpp(item) + getPpn(item) - getCollection(item));
+  return value !== null && value !== undefined && value !== "" ? firstNumber(value) 
+  : 
+  // Math.max(0, getDpp(item) + getPpn(item) - getCollection(item));
+  getDpp(item) + getPpn(item) - getCollection(item);
 };
 const getPiutangStatus = (item) => getOutstanding(item) <= 0 ? "LUNAS" : "BELUM_LUNAS";
 const getUmurPiutang = (item) => {
