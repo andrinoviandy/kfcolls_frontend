@@ -203,9 +203,10 @@ const normalizeBayarFakturRow = (item, index, page = 1, limit = 10) => {
   const collectionsTerverifikasi = Number(item?.collections_terverifikasi ?? item?.collections ?? item?.total_dibayar ?? 0) || 0;
   // Saldo piutang hanya dikurangi pembayaran yang sudah terverifikasi.
   const collections = collectionsTerverifikasi;
-  const saldoPiutang = Math.max(0, totalInvoice - collectionsTerverifikasi);
+  // const saldoPiutang = Math.max(0, totalInvoice - collectionsTerverifikasi);
+  const saldoPiutang = totalInvoice - collectionsTerverifikasi;
   const status = normalizeStatus(item, saldoPiutang, dpp);
-  const statusLunas = saldoPiutang < 1 ? "SUDAH_LUNAS" : "BELUM_LUNAS";
+  const statusLunas = (saldoPiutang < 1 && saldoPiutang >= 0) ? "SUDAH_LUNAS" : "BELUM_LUNAS";
   const statusLunasLabel = (saldoPiutang < 1 && saldoPiutang >= 0) ? "Sudah Lunas" : "Belum Lunas";
   const collectionsBulanIni = Number(item?.collections_bulan_ini ?? 0) || 0;
   const targetBulanIni = Number(item?.target_bulan_ini ?? 0) || 0;
@@ -377,7 +378,8 @@ const getDisplayInvoiceAmounts = (item) => {
   const collectionsTidakTerverifikasi = Number(item?.collections_tidak_terverifikasi ?? 0) || 0;
   const collectionsTerverifikasi = Number(item?.collections_terverifikasi ?? item?.collections ?? item?.total_dibayar ?? 0) || 0;
   const collections = collectionsTerverifikasi;
-  const saldoPiutang = Math.max(0, totalInvoice - collectionsTerverifikasi);
+  // const saldoPiutang = Math.max(0, totalInvoice - collectionsTerverifikasi);
+  const saldoPiutang = totalInvoice - collectionsTerverifikasi;
 
   return {
     dpp,
