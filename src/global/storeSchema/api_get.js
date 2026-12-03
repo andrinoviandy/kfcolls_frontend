@@ -2617,6 +2617,7 @@ const n2nGetService = {
     report_sales_id = "",
     no_transaksi = "",
     tanggal = "",
+    sales = "ALL",
   }) => {
     try {
       const response = await api.get(
@@ -2639,6 +2640,7 @@ const n2nGetService = {
             report_sales_id,
             no_transaksi,
             tanggal,
+            sales
           },
         }
       );
