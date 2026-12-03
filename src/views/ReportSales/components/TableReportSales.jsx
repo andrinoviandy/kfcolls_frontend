@@ -1401,7 +1401,7 @@ const TableReportSales = ({
 
         const salesOptions = normalizeOptions(
           data,
-          ["user_id"],
+          ["nip"],
           ["nama"]
         );
 
