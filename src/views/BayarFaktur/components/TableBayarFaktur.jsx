@@ -3654,7 +3654,7 @@ const TableBayarFaktur = ({
             <button type="button" onClick={handleRefresh} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-600 text-sm font-semibold hover:bg-gray-50">
               <FaSyncAlt /> Refresh
             </button>
-            {!['02', '04'].includes(loginAccess?.role_id) && (
+            {!['02', '04', '06'].includes(loginAccess?.role_id) && (
               <>
                 <button type="button" onClick={openPartialPayment} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-orange-500 text-white text-sm font-semibold hover:bg-orange-600 transition shadow-sm whitespace-nowrap">
                   <FaCreditCard /> Partial Payment
@@ -3664,9 +3664,11 @@ const TableBayarFaktur = ({
                 </button>
               </>
             )}
-            <button type="button" onClick={openBiayaLain} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800 transition shadow-sm whitespace-nowrap">
-              <FaFileInvoiceDollar /> Biaya Lain
-            </button>
+            {loginAccess?.role_id !== '06' && (
+              <button type="button" onClick={openBiayaLain} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800 transition shadow-sm whitespace-nowrap">
+                <FaFileInvoiceDollar /> Biaya Lain
+              </button>
+            )}
           </div>
         </div>
 
@@ -4087,43 +4089,47 @@ const TableBayarFaktur = ({
 
                   {/* AKSI PALING PERTAMA */}
 
-                  <th
-                    className="
+                  {loginAccess?.role_id !== '06' && (
+                    <>
+                      <th
+                        className="
                       px-4
                       py-3
                       whitespace-nowrap
                       text-center
                     "
-                  >
-                    <div className="flex items-center justify-center gap-2 font-semibold">
-                      <FaEllipsisV />
-                      Aksi
-                    </div>
-                  </th>
+                      >
+                        <div className="flex items-center justify-center gap-2 font-semibold">
+                          <FaEllipsisV />
+                          Aksi
+                        </div>
+                      </th>
 
-                  {/* CHECKBOX */}
+                      {/* CHECKBOX */}
 
-                  <th
-                    className="
+                      <th
+                        className="
                       px-4
                       py-3
                       w-12
                     "
-                  >
+                      >
 
-                    <input
-                      type="checkbox"
-                      className="
+                        <input
+                          type="checkbox"
+                          className="
                         checkbox
                         checkbox-sm
                         checkbox-white
                       "
-                      checked={isAllSelected}
-                      disabled={currentPageSelectableIds.length === 0}
-                      onChange={handleSelectAll}
-                    />
+                          checked={isAllSelected}
+                          disabled={currentPageSelectableIds.length === 0}
+                          onChange={handleSelectAll}
+                        />
 
-                  </th>
+                      </th>
+                    </>
+                  )}
 
                   {
                     headerTable.map(
@@ -4235,55 +4241,56 @@ const TableBayarFaktur = ({
                             >
 
                               {/* AKSI - PALING PERTAMA */}
-
-                              <td
-                                className="
+                              {loginAccess?.role_id !== '06' && (
+                                <>
+                                  <td
+                                    className="
                                 px-4
                                 py-3
                                 whitespace-nowrap
                                 text-center
                               "
-                              >
-                                {['04', '00', '03'].includes(loginAccess?.role_id) && (
-                                  <>
-                                    {
-                                      Number(v?.saldo_piutang ?? 0) > 0 ? (
+                                  >
+                                    {['04', '00', '03'].includes(loginAccess?.role_id) && (
+                                      <>
+                                        {
+                                          Number(v?.saldo_piutang ?? 0) > 0 ? (
 
-                                        <div className="flex items-center justify-center gap-2">
+                                            <div className="flex items-center justify-center gap-2">
 
-                                          {hasPenagih && !hasPendingVerifikasiPembayaran(v) && (
-                                            <button
-                                              type="button"
-                                              onClick={() => openFakturKembali(v)}
-                                              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 text-xs font-semibold text-orange-700 transition hover:bg-orange-100"
-                                              title="Faktur Kembali"
-                                              aria-label="Faktur Kembali"
-                                            >
-                                              <FaUndoAlt />
-                                              <span>Faktur Kembali</span>
-                                            </button>
-                                          )}
+                                              {hasPenagih && !hasPendingVerifikasiPembayaran(v) && (
+                                                <button
+                                                  type="button"
+                                                  onClick={() => openFakturKembali(v)}
+                                                  className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 text-xs font-semibold text-orange-700 transition hover:bg-orange-100"
+                                                  title="Faktur Kembali"
+                                                  aria-label="Faktur Kembali"
+                                                >
+                                                  <FaUndoAlt />
+                                                  <span>Faktur Kembali</span>
+                                                </button>
+                                              )}
 
-                                          {getStatusVerifikasiTukar(v) === "MENUNGGU_VERIFIKASI" && (
-                                            <button
-                                              type="button"
-                                              onClick={() => openVerifikasiFaktur(v)}
-                                              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
-                                              title="Verifikasi Faktur"
-                                              aria-label="Verifikasi Faktur"
-                                            >
-                                              <FaCheckCircle size={14} className="text-green-500" />/<FaTimesCircle size={14} className="text-red-500" />
-                                            </button>
-                                          )}
+                                              {getStatusVerifikasiTukar(v) === "MENUNGGU_VERIFIKASI" && (
+                                                <button
+                                                  type="button"
+                                                  onClick={() => openVerifikasiFaktur(v)}
+                                                  className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+                                                  title="Verifikasi Faktur"
+                                                  aria-label="Verifikasi Faktur"
+                                                >
+                                                  <FaCheckCircle size={14} className="text-green-500" />/<FaTimesCircle size={14} className="text-red-500" />
+                                                </button>
+                                              )}
 
-                                          {v?.saldo_piutang < 1 && v?.saldo_piutang >= 0 ?
-                                            <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-green-100 text-green-700`}>
-                                              <FaCheckCircle /> Sudah Lunas
-                                            </span> : <>
-                                              <button
-                                                type="button"
-                                                onClick={() => openPayment(v)}
-                                                className="
+                                              {v?.saldo_piutang < 1 && v?.saldo_piutang >= 0 ?
+                                                <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-green-100 text-green-700`}>
+                                                  <FaCheckCircle /> Sudah Lunas
+                                                </span> : <>
+                                                  <button
+                                                    type="button"
+                                                    onClick={() => openPayment(v)}
+                                                    className="
                                         inline-flex
                                         items-center
                                         gap-2
@@ -4298,18 +4305,18 @@ const TableBayarFaktur = ({
                                         transition
                                         shadow-sm
                                       "
-                                              >
+                                                  >
 
-                                                <FaMoneyBillWave />
+                                                    <FaMoneyBillWave />
 
-                                                Bayar
+                                                    Bayar
 
-                                              </button>
+                                                  </button>
 
-                                              <button
-                                                type="button"
-                                                onClick={() => openPartialPayment(v)}
-                                                className="
+                                                  <button
+                                                    type="button"
+                                                    onClick={() => openPartialPayment(v)}
+                                                    className="
                                         inline-flex
                                         items-center
                                         justify-center
@@ -4321,63 +4328,65 @@ const TableBayarFaktur = ({
                                         hover:bg-orange-100
                                         transition
                                       "
-                                                title="Partial Payment"
-                                              >
+                                                    title="Partial Payment"
+                                                  >
 
-                                                <FaCreditCard />
+                                                    <FaCreditCard />
 
-                                              </button>
-                                            </>}
+                                                  </button>
+                                                </>}
 
-                                        </div>
+                                            </div>
 
-                                      ) : (
-
-                                        <div className="flex items-center justify-center gap-2">
-                                          {getStatusVerifikasiTukar(v) === "MENUNGGU_VERIFIKASI" ? (
-                                            <button
-                                              type="button"
-                                              onClick={() => openVerifikasiFaktur(v)}
-                                              className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
-                                              title="Verifikasi Faktur"
-                                              aria-label="Verifikasi Faktur"
-                                            >
-                                              <FaCheckCircle size={14} className="text-green-500" />/<FaTimesCircle size={14} className="text-red-500" />
-                                            </button>
                                           ) : (
-                                            <span className="text-xs text-gray-400">Sudah dibayar</span>
-                                          )}
-                                        </div>
 
-                                      )
-                                    }
-                                  </>
-                                )}
-                              </td>
+                                            <div className="flex items-center justify-center gap-2">
+                                              {getStatusVerifikasiTukar(v) === "MENUNGGU_VERIFIKASI" ? (
+                                                <button
+                                                  type="button"
+                                                  onClick={() => openVerifikasiFaktur(v)}
+                                                  className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+                                                  title="Verifikasi Faktur"
+                                                  aria-label="Verifikasi Faktur"
+                                                >
+                                                  <FaCheckCircle size={14} className="text-green-500" />/<FaTimesCircle size={14} className="text-red-500" />
+                                                </button>
+                                              ) : (
+                                                <span className="text-xs text-gray-400">Sudah dibayar</span>
+                                              )}
+                                            </div>
+
+                                          )
+                                        }
+                                      </>
+                                    )}
+                                  </td>
 
 
-                              {/* CHECKBOX */}
+                                  {/* CHECKBOX */}
 
-                              <td
-                                className="
+                                  <td
+                                    className="
                                 px-4
                                 py-3
                               "
-                              >
+                                  >
 
-                                <input
-                                  type="checkbox"
-                                  className="
+                                    <input
+                                      type="checkbox"
+                                      className="
                                   checkbox
                                   checkbox-sm
                                   checkbox-primary
                                 "
-                                  checked={selectedIds.includes(v.id)}
-                                  disabled={!isSelectableInvoice(v) || v?.saldo_piutang < 1 && v?.saldo_piutang >= 0}
-                                  onChange={() => handleSelectOne(v.id)}
-                                />
+                                      checked={selectedIds.includes(v.id)}
+                                      disabled={!isSelectableInvoice(v) || v?.saldo_piutang < 1 && v?.saldo_piutang >= 0}
+                                      onChange={() => handleSelectOne(v.id)}
+                                    />
 
-                              </td>
+                                  </td>
+                                </>
+                              )}
 
                               {/* HISTORY PEMBAYARAN */}
 
@@ -9050,9 +9059,11 @@ const TableBayarFaktur = ({
                                   <span className="loading loading-spinner loading-xs" />
                                 ) : expandedRiwayatAlokasi[String(item?.penerimaan_lain_id ?? item?.id ?? item?.pembayaran_id)] ? <FaChevronUp /> : <FaChevronDown />}
                               </button>
-                              <button type="button" onClick={() => openModalAlokasiPenerimaanLain(item)} className="btn btn-sm btn-primary rounded-lg">
-                                Alokasi Penerimaan
-                              </button>
+                              {loginAccess?.role_id !== '06' && (
+                                <button type="button" onClick={() => openModalAlokasiPenerimaanLain(item)} className="btn btn-sm btn-primary rounded-lg">
+                                  Alokasi Penerimaan
+                                </button>
+                              )}
                             </div>
                           </td>
                         </tr>

@@ -145,11 +145,12 @@ const MasterTarget = () => {
 
           {/* ACTION */}
 
-          <div className="flex flex-wrap justify-start gap-3 lg:justify-end">
-            <button
-              type="button"
-              onClick={handleUploadTarget}
-              className="
+          {loginAccess?.role_id !== '06' && (
+            <div className="flex flex-wrap justify-start gap-3 lg:justify-end">
+              <button
+                type="button"
+                onClick={handleUploadTarget}
+                className="
                 btn
                 min-h-10
                 rounded-full
@@ -162,11 +163,12 @@ const MasterTarget = () => {
                 transition
                 hover:bg-blue-50
               "
-            >
-              <FaCloudUploadAlt size={17} />
-              <span>Upload Target</span>
-            </button>
-          </div>
+              >
+                <FaCloudUploadAlt size={17} />
+                <span>Upload Target</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* ================================================= */}

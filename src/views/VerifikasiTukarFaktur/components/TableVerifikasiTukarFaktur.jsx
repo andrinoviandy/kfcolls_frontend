@@ -328,8 +328,8 @@ const TableVerifikasiTukarFaktur = ({
         if (!cancelled) {
           setResolvedMapAddress(
             result?.display_name ||
-              result?.name ||
-              "Alamat tidak ditemukan dari koordinat peta."
+            result?.name ||
+            "Alamat tidak ditemukan dari koordinat peta."
           );
         }
       } catch (error) {
@@ -392,9 +392,9 @@ const TableVerifikasiTukarFaktur = ({
         const listData = Array.isArray(responseData)
           ? responseData
           : responseData?.list_data ||
-            responseData?.data ||
-            responseData?.rows ||
-            [];
+          responseData?.data ||
+          responseData?.rows ||
+          [];
 
         const mappedCustomerOptions = listData
           .map((item) => {
@@ -402,9 +402,8 @@ const TableVerifikasiTukarFaktur = ({
             const namaCustomer = item?.name;
 
             return {
-              label: `${kodeCustomer ?? ""}${
-                namaCustomer ? ` - ${namaCustomer}` : ""
-              }`,
+              label: `${kodeCustomer ?? ""}${namaCustomer ? ` - ${namaCustomer}` : ""
+                }`,
               value: kodeCustomer,
             };
           })
@@ -788,7 +787,7 @@ const TableVerifikasiTukarFaktur = ({
       "MENUNGGU_VERIFIKASI";
 
 
-    if (waiting) {
+    if (waiting && loginAccess?.role_id !== '06') {
 
       return (
 
@@ -1025,8 +1024,8 @@ const TableVerifikasiTukarFaktur = ({
                 !filterCabang.length
                   ? "Pilih Cabang Dahulu"
                   : loadingCustomerOptions
-                  ? "Memuat Data..."
-                  : "Semua Customer"
+                    ? "Memuat Data..."
+                    : "Semua Customer"
               }
               isDisabled={!filterCabang.length || loadingCustomerOptions}
               isLoading={loadingCustomerOptions}
@@ -2595,13 +2594,13 @@ const TableVerifikasiTukarFaktur = ({
                     </div>
 
                     {selectedData.latitude !== null &&
-                    selectedData.latitude !== undefined &&
-                    selectedData.latitude !== "" &&
-                    selectedData.longitude !== null &&
-                    selectedData.longitude !== undefined &&
-                    selectedData.longitude !== "" &&
-                    Number.isFinite(Number(selectedData.latitude)) &&
-                    Number.isFinite(Number(selectedData.longitude)) ? (
+                      selectedData.latitude !== undefined &&
+                      selectedData.latitude !== "" &&
+                      selectedData.longitude !== null &&
+                      selectedData.longitude !== undefined &&
+                      selectedData.longitude !== "" &&
+                      Number.isFinite(Number(selectedData.latitude)) &&
+                      Number.isFinite(Number(selectedData.longitude)) ? (
                       <>
                         <div className="overflow-hidden rounded-xl border border-gray-200">
                           <iframe
@@ -2625,7 +2624,7 @@ const TableVerifikasiTukarFaktur = ({
                             {loadingMapAddress
                               ? "Sedang mengambil alamat dari koordinat peta..."
                               : resolvedMapAddress ||
-                                "Alamat titik lokasi belum tersedia."}
+                              "Alamat titik lokasi belum tersedia."}
                           </p>
                         </div>
 
@@ -2654,8 +2653,8 @@ const TableVerifikasiTukarFaktur = ({
                             </p>
                             <p className="mt-1 text-sm font-semibold text-gray-800">
                               {selectedData.accuracy !== null &&
-                              selectedData.accuracy !== undefined &&
-                              selectedData.accuracy !== ""
+                                selectedData.accuracy !== undefined &&
+                                selectedData.accuracy !== ""
                                 ? `±${selectedData.accuracy} meter`
                                 : "Tidak tersedia"}
                             </p>
@@ -2667,7 +2666,7 @@ const TableVerifikasiTukarFaktur = ({
                             </p>
                             <p className="mt-1 break-all text-sm font-semibold text-gray-800">
                               {selectedData.captured_at &&
-                              !Number.isNaN(new Date(selectedData.captured_at).getTime())
+                                !Number.isNaN(new Date(selectedData.captured_at).getTime())
                                 ? new Date(selectedData.captured_at).toLocaleString("id-ID")
                                 : "Tidak tersedia"}
                             </p>
@@ -2955,20 +2954,21 @@ const TableVerifikasiTukarFaktur = ({
                   selectedData.status_verifikasi_tukar ===
                   "MENUNGGU_VERIFIKASI" && (
                     <>
+                      {loginAccess?.role_id !== '06' && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => {
 
-                      <button
-                        type="button"
-                        onClick={() => {
+                              setShowRejectionReason(
+                                true
+                              );
 
-                          setShowRejectionReason(
-                            true
-                          );
-
-                        }}
-                        disabled={
-                          isSubmitting
-                        }
-                        className="
+                            }}
+                            disabled={
+                              isSubmitting
+                            }
+                            className="
                           px-5
                           py-2.5
                           rounded-full
@@ -2984,24 +2984,24 @@ const TableVerifikasiTukarFaktur = ({
                           gap-2
                           disabled:bg-gray-300
                         "
-                      >
-                        <FaTimes />
+                          >
+                            <FaTimes />
 
-                        Tolak Tukar Faktur
+                            Tolak Tukar Faktur
 
-                      </button>
+                          </button>
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleVerification(
-                            "TERIMA"
-                          )
-                        }
-                        disabled={
-                          isSubmitting
-                        }
-                        className="
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleVerification(
+                                "TERIMA"
+                              )
+                            }
+                            disabled={
+                              isSubmitting
+                            }
+                            className="
                           px-6
                           py-2.5
                           rounded-full
@@ -3017,27 +3017,29 @@ const TableVerifikasiTukarFaktur = ({
                           gap-2
                           disabled:bg-gray-300
                         "
-                      >
+                          >
 
-                        {
-                          isSubmitting
-                            ? (
-                              <span
-                                className="
+                            {
+                              isSubmitting
+                                ? (
+                                  <span
+                                    className="
                                   loading
                                   loading-spinner
                                   loading-xs
                                 "
-                              />
-                            )
-                            : (
-                              <FaCheck />
-                            )
-                        }
+                                  />
+                                )
+                                : (
+                                  <FaCheck />
+                                )
+                            }
 
-                        Terima Tukar Faktur
+                            Terima Tukar Faktur
 
-                      </button>
+                          </button>
+                        </>
+                      )}
 
                       {
                         showRejectionReason && (

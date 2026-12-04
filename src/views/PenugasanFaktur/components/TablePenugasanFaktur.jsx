@@ -1276,37 +1276,39 @@ const TablePenugasanFaktur = ({
                       >
                         <td className="px-4 py-3">
                           <div className="flex flex-row items-center gap-1 justify-center">
-                            <label
-                              className={`flex items-center justify-center w-9 h-9 rounded-full border transition ${selectedIds.includes(id)
-                                ? "bg-blue-50 border-primary text-primary cursor-pointer"
-                                : isSelectable(v)
-                                  ? "bg-white border-gray-300 text-gray-400 hover:bg-blue-50 hover:text-primary cursor-pointer"
-                                  : "bg-gray-100 border-gray-200 text-gray-300 cursor-not-allowed"
-                                }`}
-                              title={
-                                isFullyAssigned(v)
-                                  ? "Petugas Tukar Faktur dan Penagihan sudah ditugaskan"
-                                  : selectedIds.length > 0 &&
-                                    getCabang(v) !== selectedCabang
-                                    ? `Cabang harus sama dengan ${selectedCabang}`
-                                    : selectedIds.includes(id)
-                                      ? "Batalkan pilihan"
-                                      : "Pilih faktur"
-                              }
-                            >
-                              <input
-                                type="checkbox"
-                                className="hidden"
-                                checked={selectedIds.includes(id)}
-                                disabled={!isSelectable(v) || (selectedIds.length > 0 && getCabang(v) !== selectedCabang)}
-                                onChange={() => handleSelectOne(id)}
-                              />
-                              {selectedIds.includes(id) ? (
-                                <FaCheck />
-                              ) : (
-                                <span className="w-4 h-4 rounded border border-current" />
-                              )}
-                            </label>
+                            {loginAccess?.role_id !== '06' && (
+                              <label
+                                className={`flex items-center justify-center w-9 h-9 rounded-full border transition ${selectedIds.includes(id)
+                                  ? "bg-blue-50 border-primary text-primary cursor-pointer"
+                                  : isSelectable(v)
+                                    ? "bg-white border-gray-300 text-gray-400 hover:bg-blue-50 hover:text-primary cursor-pointer"
+                                    : "bg-gray-100 border-gray-200 text-gray-300 cursor-not-allowed"
+                                  }`}
+                                title={
+                                  isFullyAssigned(v)
+                                    ? "Petugas Tukar Faktur dan Penagihan sudah ditugaskan"
+                                    : selectedIds.length > 0 &&
+                                      getCabang(v) !== selectedCabang
+                                      ? `Cabang harus sama dengan ${selectedCabang}`
+                                      : selectedIds.includes(id)
+                                        ? "Batalkan pilihan"
+                                        : "Pilih faktur"
+                                }
+                              >
+                                <input
+                                  type="checkbox"
+                                  className="hidden"
+                                  checked={selectedIds.includes(id)}
+                                  disabled={!isSelectable(v) || (selectedIds.length > 0 && getCabang(v) !== selectedCabang)}
+                                  onChange={() => handleSelectOne(id)}
+                                />
+                                {selectedIds.includes(id) ? (
+                                  <FaCheck />
+                                ) : (
+                                  <span className="w-4 h-4 rounded border border-current" />
+                                )}
+                              </label>
+                            )}
                             <button
                               type="button"
                               onClick={() => openHistoryPenugasan(v)}

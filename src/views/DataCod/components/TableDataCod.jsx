@@ -126,9 +126,9 @@ const TableDataCod = ({
           0,
         status: String(
           item?.status ||
-            item?.status_cod ||
-            item?.status_pelunasan ||
-            "LUNAS_HARI_INI"
+          item?.status_cod ||
+          item?.status_pelunasan ||
+          "LUNAS_HARI_INI"
         ).toUpperCase(),
         No: (currentPage - 1) * limit + index + 1,
       }));
@@ -138,18 +138,18 @@ const TableDataCod = ({
       setTotalData(
         Number(
           responseData?.total_data ??
-            responseData?.total ??
-            responseData?.count ??
-            0
+          responseData?.total ??
+          responseData?.count ??
+          0
         )
       );
 
       setTotalPage(
         Number(
           responseData?.total_halaman ??
-            responseData?.total_page ??
-            responseData?.total_pages ??
-            0
+          responseData?.total_page ??
+          responseData?.total_pages ??
+          0
         )
       );
     } catch (error) {
@@ -238,7 +238,7 @@ const TableDataCod = ({
       if (response?.status !== true) {
         swal.error(
           response?.message ||
-            "Data COD gagal dihapus."
+          "Data COD gagal dihapus."
         );
         return;
       }
@@ -246,7 +246,7 @@ const TableDataCod = ({
       setShowDeleteConfirm(false);
       await swal.success(
         response?.message ||
-          "Data COD berhasil dihapus."
+        "Data COD berhasil dihapus."
       );
 
       setDeleteData(null);
@@ -261,8 +261,8 @@ const TableDataCod = ({
 
       swal.error(
         error?.response?.data?.message ||
-          error?.message ||
-          "Terjadi kesalahan saat menghapus Data COD."
+        error?.message ||
+        "Terjadi kesalahan saat menghapus Data COD."
       );
     } finally {
       setLoadingDelete(false);
@@ -355,7 +355,7 @@ const TableDataCod = ({
         );
         return;
       }
-      
+
       setShowEdit(false);
       await swal.success(
         response?.message || "Data COD berhasil diperbarui."
@@ -374,8 +374,8 @@ const TableDataCod = ({
 
       swal.error(
         error?.response?.data?.message ||
-          error?.message ||
-          "Terjadi kesalahan saat memperbarui Data COD."
+        error?.message ||
+        "Terjadi kesalahan saat memperbarui Data COD."
       );
     } finally {
       setLoadingEdit(false);
@@ -523,23 +523,27 @@ const TableDataCod = ({
                           <FaEye />
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={() => handleEdit(item)}
-                          className="btn btn-sm btn-circle bg-yellow-50 border-none text-yellow-600 hover:bg-yellow-100"
-                          title="Edit"
-                        >
-                          <FaEdit />
-                        </button>
+                        {loginAccess?.role_id !== '06' && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => handleEdit(item)}
+                              className="btn btn-sm btn-circle bg-yellow-50 border-none text-yellow-600 hover:bg-yellow-100"
+                              title="Edit"
+                            >
+                              <FaEdit />
+                            </button>
 
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(item)}
-                          className="btn btn-sm btn-circle bg-red-50 border-none text-red-600 hover:bg-red-100"
-                          title="Hapus"
-                        >
-                          <FaTrash />
-                        </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(item)}
+                              className="btn btn-sm btn-circle bg-red-50 border-none text-red-600 hover:bg-red-100"
+                              title="Hapus"
+                            >
+                              <FaTrash />
+                            </button>
+                          </>
+                        )}
                       </div>
                     </td>
 

@@ -397,7 +397,7 @@ const TableMasterPelanggan = ({
                 currentPage -
                 1
               ) *
-                perPage +
+              perPage +
               index +
               1,
 
@@ -935,7 +935,7 @@ const TableMasterPelanggan = ({
 
     const config =
       statusConfig[
-        normalizedStatus
+      normalizedStatus
       ];
 
 
@@ -1008,18 +1008,18 @@ const TableMasterPelanggan = ({
   const startIndex =
     totalData > 0
       ? (
-          currentPage -
-          1
-        ) *
-          perPage +
+        currentPage -
         1
+      ) *
+      perPage +
+      1
       : 0;
 
 
   const endIndex =
     Math.min(
       currentPage *
-        perPage,
+      perPage,
       totalData
     );
 
@@ -1363,14 +1363,16 @@ const TableMasterPelanggan = ({
       </div>
 
       {/* AKSI PELANGGAN */}
-      <div className="flex flex-wrap justify-end gap-3">
-        <button type="button" onClick={() => setShowUploadModal(true)} disabled={uploadingExcel} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-600 text-white text-sm font-semibold hover:bg-green-700 disabled:opacity-60">
-          <FaFileExcel /> Upload Pelanggan
-        </button>
-        <button type="button" onClick={() => setShowInsert(true)} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90">
-          <FaPlus /> Tambah Pelanggan
-        </button>
-      </div>
+      {loginAccess?.role_id !== '06' && (
+        <div className="flex flex-wrap justify-end gap-3">
+          <button type="button" onClick={() => setShowUploadModal(true)} disabled={uploadingExcel} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-600 text-white text-sm font-semibold hover:bg-green-700 disabled:opacity-60">
+            <FaFileExcel /> Upload Pelanggan
+          </button>
+          <button type="button" onClick={() => setShowInsert(true)} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90">
+            <FaPlus /> Tambah Pelanggan
+          </button>
+        </div>
+      )}
 
       {/* ================================================= */}
       {/* SUMMARY CARD */}
@@ -1704,7 +1706,7 @@ const TableMasterPelanggan = ({
         className={
           dimensionScreenW <
             768 &&
-          check
+            check
             ? "bringToBack"
             : ""
         }
@@ -1982,25 +1984,26 @@ const TableMasterPelanggan = ({
 
                                 </li>
 
+                                {loginAccess?.role_id !== '06' && (
+                                  <li>
 
-                                <li>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        handleEdit(
+                                          item
+                                        )
+                                      }
+                                    >
 
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleEdit(
-                                        item
-                                      )
-                                    }
-                                  >
+                                      <FaPencilAlt />
 
-                                    <FaPencilAlt />
+                                      Edit Data
 
-                                    Edit Data
+                                    </button>
 
-                                  </button>
-
-                                </li>
+                                  </li>
+                                )}
 
 
                                 {/* <li>
@@ -2048,7 +2051,7 @@ const TableMasterPelanggan = ({
                                 currentPage -
                                 1
                               ) *
-                                perPage +
+                              perPage +
                               index +
                               1
                             }

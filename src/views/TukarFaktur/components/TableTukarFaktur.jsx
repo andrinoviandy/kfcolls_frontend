@@ -397,9 +397,9 @@ const TableTukarFaktur = ({
         const listData = Array.isArray(responseData)
           ? responseData
           : responseData?.list_data ||
-            responseData?.data ||
-            responseData?.rows ||
-            [];
+          responseData?.data ||
+          responseData?.rows ||
+          [];
 
         const mappedCustomerOptions = listData
           .map((item) => {
@@ -407,9 +407,8 @@ const TableTukarFaktur = ({
             const namaCustomer = item?.name;
 
             return {
-              label: `${kodeCustomer ?? ""}${
-                namaCustomer ? ` - ${namaCustomer}` : ""
-              }`,
+              label: `${kodeCustomer ?? ""}${namaCustomer ? ` - ${namaCustomer}` : ""
+                }`,
               value: kodeCustomer,
             };
           })
@@ -825,11 +824,11 @@ const TableTukarFaktur = ({
 
       await swal.success(
         res?.message ||
-          (aksiVerifikasiFaktur === "A"
-            ? "Faktur berhasil diterima."
-            : aksiVerifikasiFaktur === "C"
-              ? "Faktur berhasil ditolak."
-              : "Faktur Kembali berhasil disimpan.")
+        (aksiVerifikasiFaktur === "A"
+          ? "Faktur berhasil diterima."
+          : aksiVerifikasiFaktur === "C"
+            ? "Faktur berhasil ditolak."
+            : "Faktur Kembali berhasil disimpan.")
       );
       setShowFakturKembaliModal(false);
       setAlasanFakturKembali("");
@@ -1150,8 +1149,8 @@ const TableTukarFaktur = ({
         {(!sudahDitukar || ditolak || faktur.status_verifikasi_tukar === "MENUNGGU_VERIFIKASI") && (
           <label
             className={`flex items-center justify-center w-9 h-9 rounded-full border cursor-pointer transition ${checked
-                ? "bg-blue-50 border-primary text-primary"
-                : "bg-white border-gray-300 text-gray-400 hover:bg-blue-50 hover:text-primary"
+              ? "bg-blue-50 border-primary text-primary"
+              : "bg-white border-gray-300 text-gray-400 hover:bg-blue-50 hover:text-primary"
               }`}
             title={checked ? "Batalkan pilihan" : "Pilih faktur"}
           >
@@ -1195,7 +1194,7 @@ const TableTukarFaktur = ({
             className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-full border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100 transition whitespace-nowrap"
             title="Verifikasi Faktur"
           >
-            <FaCheckCircle size={14} className="text-green-500"/>/<FaTimesCircle size={14} className="text-red-500"/>
+            <FaCheckCircle size={14} className="text-green-500" />/<FaTimesCircle size={14} className="text-red-500" />
           </button>
         )}
       </div>
@@ -1215,10 +1214,10 @@ const TableTukarFaktur = ({
   // ===================================================
 
   const headerTable = [
-    {
+    ...(loginAccess?.role_id !== '06' ? [{
       label: "Aksi",
       icon: <FaExchangeAlt />,
-    },
+    }] : []),
     {
       label: "Detail",
       icon: <FaHashtag />,
@@ -1279,59 +1278,59 @@ const TableTukarFaktur = ({
   const alasanVerifikasiWajib = !isVerifikasiFaktur || aksiVerifikasiFaktur === "C";
   const warnaModal = aksiVerifikasiFaktur === "A"
     ? {
-        header: "bg-green-600",
-        subText: "text-green-100",
-        panel: "border-green-100 bg-green-50",
-        panelTitle: "text-green-900",
-        panelText: "text-green-700",
-        badge: "badge-success",
-        itemBorder: "border-green-100",
-        number: "bg-green-100 text-green-700",
-        billing: "text-green-900",
-        submit: "bg-green-600 hover:bg-green-700",
-        icon: <FaCheckCircle />,
-      }
+      header: "bg-green-600",
+      subText: "text-green-100",
+      panel: "border-green-100 bg-green-50",
+      panelTitle: "text-green-900",
+      panelText: "text-green-700",
+      badge: "badge-success",
+      itemBorder: "border-green-100",
+      number: "bg-green-100 text-green-700",
+      billing: "text-green-900",
+      submit: "bg-green-600 hover:bg-green-700",
+      icon: <FaCheckCircle />,
+    }
     : aksiVerifikasiFaktur === "C"
       ? {
-          header: "bg-red-600",
-          subText: "text-red-100",
-          panel: "border-red-100 bg-red-50",
-          panelTitle: "text-red-900",
-          panelText: "text-red-700",
-          badge: "badge-error",
-          itemBorder: "border-red-100",
-          number: "bg-red-100 text-red-700",
-          billing: "text-red-900",
-          submit: "bg-red-600 hover:bg-red-700",
-          icon: <FaTimesCircle />,
-        }
+        header: "bg-red-600",
+        subText: "text-red-100",
+        panel: "border-red-100 bg-red-50",
+        panelTitle: "text-red-900",
+        panelText: "text-red-700",
+        badge: "badge-error",
+        itemBorder: "border-red-100",
+        number: "bg-red-100 text-red-700",
+        billing: "text-red-900",
+        submit: "bg-red-600 hover:bg-red-700",
+        icon: <FaTimesCircle />,
+      }
       : modeVerifikasiFaktur
         ? {
-            header: "bg-indigo-600",
-            subText: "text-indigo-100",
-            panel: "border-indigo-100 bg-indigo-50",
-            panelTitle: "text-indigo-900",
-            panelText: "text-indigo-700",
-            badge: "badge-info",
-            itemBorder: "border-indigo-100",
-            number: "bg-indigo-100 text-indigo-700",
-            billing: "text-indigo-900",
-            submit: "bg-indigo-600 hover:bg-indigo-700",
-            icon: <FaCheckCircle />,
-          }
+          header: "bg-indigo-600",
+          subText: "text-indigo-100",
+          panel: "border-indigo-100 bg-indigo-50",
+          panelTitle: "text-indigo-900",
+          panelText: "text-indigo-700",
+          badge: "badge-info",
+          itemBorder: "border-indigo-100",
+          number: "bg-indigo-100 text-indigo-700",
+          billing: "text-indigo-900",
+          submit: "bg-indigo-600 hover:bg-indigo-700",
+          icon: <FaCheckCircle />,
+        }
         : {
-            header: "bg-orange-600",
-            subText: "text-orange-100",
-            panel: "border-orange-100 bg-orange-50",
-            panelTitle: "text-orange-900",
-            panelText: "text-orange-700",
-            badge: "badge-warning",
-            itemBorder: "border-orange-100",
-            number: "bg-orange-100 text-orange-700",
-            billing: "text-orange-900",
-            submit: "bg-orange-600 hover:bg-orange-700",
-            icon: <FaUndoAlt />,
-          };
+          header: "bg-orange-600",
+          subText: "text-orange-100",
+          panel: "border-orange-100 bg-orange-50",
+          panelTitle: "text-orange-900",
+          panelText: "text-orange-700",
+          badge: "badge-warning",
+          itemBorder: "border-orange-100",
+          number: "bg-orange-100 text-orange-700",
+          billing: "text-orange-900",
+          submit: "bg-orange-600 hover:bg-orange-700",
+          icon: <FaUndoAlt />,
+        };
 
   return (
 
@@ -1422,8 +1421,8 @@ const TableTukarFaktur = ({
                 !filterCabang.length
                   ? "Pilih Cabang Dahulu"
                   : loadingCustomerOptions
-                  ? "Memuat Data..."
-                  : "Semua Customer"
+                    ? "Memuat Data..."
+                    : "Semua Customer"
               }
               isDisabled={!filterCabang.length || loadingCustomerOptions}
               isLoading={loadingCustomerOptions}
@@ -1750,8 +1749,9 @@ const TableTukarFaktur = ({
       {/* BULK ACTION */}
       {/* ================================================= */}
 
-      <div
-        className="
+      {loginAccess?.role_id !== '06' && (
+        <div
+          className="
           flex
           flex-col
           sm:flex-row
@@ -1766,10 +1766,10 @@ const TableTukarFaktur = ({
           px-4
           py-3
         "
-      >
-        <div className="flex items-center gap-3">
-          <div
-            className="
+        >
+          <div className="flex items-center gap-3">
+            <div
+              className="
               flex
               items-center
               justify-center
@@ -1779,46 +1779,46 @@ const TableTukarFaktur = ({
               bg-blue-100
               text-primary
             "
-          >
-            <FaClipboardList />
+            >
+              <FaClipboardList />
+            </div>
+
+            <div>
+              <p className="text-sm font-semibold text-gray-700">
+                Pilih Faktur untuk Tukar Faktur
+              </p>
+              <p className="text-xs text-gray-500">
+                {selectedIds.length > 0
+                  ? `${selectedIds.length} faktur dipilih`
+                  : "Anda dapat memilih lebih dari satu faktur sekaligus."}
+              </p>
+            </div>
           </div>
 
-          <div>
-            <p className="text-sm font-semibold text-gray-700">
-              Pilih Faktur untuk Tukar Faktur
-            </p>
-            <p className="text-xs text-gray-500">
-              {selectedIds.length > 0
-                ? `${selectedIds.length} faktur dipilih`
-                : "Anda dapat memilih lebih dari satu faktur sekaligus."}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-2">
-          <button
-            type="button"
-            onClick={() => openFakturKembali()}
-            disabled={selectedFakturKembaliList.length === 0}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-orange-200 bg-white text-orange-700 text-sm font-semibold shadow-sm hover:bg-orange-50 transition disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed whitespace-nowrap"
-          >
-            <FaUndoAlt />
-            Faktur Kembali {selectedFakturKembaliList.length > 0 ? `${selectedFakturKembaliList.length} Faktur` : ""}
-          </button>
-          <button
-            type="button"
-            onClick={() => openVerifikasiFaktur()}
-            disabled={selectedVerifikasiFakturList.length === 0}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-indigo-200 bg-white text-indigo-700 text-sm font-semibold shadow-sm hover:bg-indigo-50 transition disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed whitespace-nowrap"
-          >
-            <FaCheckCircle />
-            Verifikasi {selectedVerifikasiFakturList.length > 0 ? `${selectedVerifikasiFakturList.length} Faktur` : "Faktur"}
-          </button>
-          <button
-            type="button"
-            onClick={openBulkTukarFaktur}
-            disabled={selectedIds.length === 0}
-            className="
+          <div className="flex flex-col sm:flex-row gap-2">
+            <button
+              type="button"
+              onClick={() => openFakturKembali()}
+              disabled={selectedFakturKembaliList.length === 0}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-orange-200 bg-white text-orange-700 text-sm font-semibold shadow-sm hover:bg-orange-50 transition disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed whitespace-nowrap"
+            >
+              <FaUndoAlt />
+              Faktur Kembali {selectedFakturKembaliList.length > 0 ? `${selectedFakturKembaliList.length} Faktur` : ""}
+            </button>
+            <button
+              type="button"
+              onClick={() => openVerifikasiFaktur()}
+              disabled={selectedVerifikasiFakturList.length === 0}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-indigo-200 bg-white text-indigo-700 text-sm font-semibold shadow-sm hover:bg-indigo-50 transition disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed whitespace-nowrap"
+            >
+              <FaCheckCircle />
+              Verifikasi {selectedVerifikasiFakturList.length > 0 ? `${selectedVerifikasiFakturList.length} Faktur` : "Faktur"}
+            </button>
+            <button
+              type="button"
+              onClick={openBulkTukarFaktur}
+              disabled={selectedIds.length === 0}
+              className="
             inline-flex
             items-center
             justify-center
@@ -1837,12 +1837,13 @@ const TableTukarFaktur = ({
             disabled:cursor-not-allowed
             whitespace-nowrap
           "
-          >
-            <FaExchangeAlt />
-            Tukar {selectedIds.length > 0 ? `${selectedIds.length} Faktur` : "Faktur"}
-          </button>
+            >
+              <FaExchangeAlt />
+              Tukar {selectedIds.length > 0 ? `${selectedIds.length} Faktur` : "Faktur"}
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
 
       {/* ================================================= */}
@@ -1918,17 +1919,20 @@ const TableTukarFaktur = ({
 
                           {i === 0 ? (
                             <div className="flex items-center gap-2 font-semibold">
-                              <input
-                                type="checkbox"
-                                className="checkbox checkbox-sm border-white/70 bg-white/10 checked:bg-white checked:text-primary"
-                                checked={
-                                  selectableData.length > 0 &&
-                                  selectableData.every(item => selectedIds.includes(item.id))
-                                }
-                                onChange={toggleSelectAll}
-                                disabled={selectableData.length === 0}
-                                title="Pilih semua faktur yang belum ditukar"
-                              />
+                              {loginAccess?.role_id !== '06' && (
+
+                                <input
+                                  type="checkbox"
+                                  className="checkbox checkbox-sm border-white/70 bg-white/10 checked:bg-white checked:text-primary"
+                                  checked={
+                                    selectableData.length > 0 &&
+                                    selectableData.every(item => selectedIds.includes(item.id))
+                                  }
+                                  onChange={toggleSelectAll}
+                                  disabled={selectableData.length === 0}
+                                  title="Pilih semua faktur yang belum ditukar"
+                                />
+                              )}
                               <span>{h.icon}</span>
                               {h.label}
                             </div>
@@ -2022,9 +2026,11 @@ const TableTukarFaktur = ({
                         >
 
                           {/* AKSI */}
-                          <td className="px-4 py-3">
-                            {renderAction(v)}
-                          </td>
+                          {loginAccess?.role_id !== '06' && (
+                            <td className="px-4 py-3">
+                              {renderAction(v)}
+                            </td>
+                          )}
 
                           {/* DETAIL: LIHAT DETAIL, DOKUMEN, DAN PETA */}
                           <td className="px-4 py-3">
@@ -3332,11 +3338,10 @@ const TableTukarFaktur = ({
                       type="button"
                       onClick={() => { setAksiVerifikasiFaktur("A"); setAlasanFakturKembali(""); }}
                       disabled={loadingFakturKembali}
-                      className={`flex items-center gap-3 rounded-xl border p-4 text-left transition ${
-                        aksiVerifikasiFaktur === "A"
-                          ? "border-green-500 bg-green-50 ring-2 ring-green-100"
-                          : "border-gray-200 bg-white hover:border-green-300"
-                      }`}
+                      className={`flex items-center gap-3 rounded-xl border p-4 text-left transition ${aksiVerifikasiFaktur === "A"
+                        ? "border-green-500 bg-green-50 ring-2 ring-green-100"
+                        : "border-gray-200 bg-white hover:border-green-300"
+                        }`}
                     >
                       <FaCheckCircle className="text-xl text-green-600" />
                       <span>
@@ -3348,11 +3353,10 @@ const TableTukarFaktur = ({
                       type="button"
                       onClick={() => setAksiVerifikasiFaktur("C")}
                       disabled={loadingFakturKembali}
-                      className={`flex items-center gap-3 rounded-xl border p-4 text-left transition ${
-                        aksiVerifikasiFaktur === "C"
-                          ? "border-red-500 bg-red-50 ring-2 ring-red-100"
-                          : "border-gray-200 bg-white hover:border-red-300"
-                      }`}
+                      className={`flex items-center gap-3 rounded-xl border p-4 text-left transition ${aksiVerifikasiFaktur === "C"
+                        ? "border-red-500 bg-red-50 ring-2 ring-red-100"
+                        : "border-gray-200 bg-white hover:border-red-300"
+                        }`}
                     >
                       <FaTimesCircle className="text-xl text-red-600" />
                       <span>
@@ -3386,11 +3390,10 @@ const TableTukarFaktur = ({
                     minLength={10}
                     className="w-full resize-y rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 disabled:bg-gray-100"
                   />
-                  <p className={`mt-1 text-xs ${
-                    alasanFakturKembali.trim().length < 10
-                      ? "text-gray-500"
-                      : "text-green-600"
-                  }`}>
+                  <p className={`mt-1 text-xs ${alasanFakturKembali.trim().length < 10
+                    ? "text-gray-500"
+                    : "text-green-600"
+                    }`}>
                     Minimal 10 karakter ({alasanFakturKembali.trim().length}/10)
                   </p>
                 </div>

@@ -1712,20 +1712,22 @@ const TableKreasiFaktur = ({
                 <tr>
                   <th className="whitespace-nowrap px-4 py-3 text-center">
                     <div className="flex items-center justify-center gap-2">
-                      <input
-                        type="checkbox"
-                        aria-label="Pilih semua faktur di halaman ini"
-                        checked={
-                          tableData.length > 0 &&
-                          tableData.every((item) =>
-                            selectedFakturIds.includes(
-                              getBillingKey(item)
+                      {loginAccess?.role_id !== '06' && (
+                        <input
+                          type="checkbox"
+                          aria-label="Pilih semua faktur di halaman ini"
+                          checked={
+                            tableData.length > 0 &&
+                            tableData.every((item) =>
+                              selectedFakturIds.includes(
+                                getBillingKey(item)
+                              )
                             )
-                          )
-                        }
-                        onChange={handleSelectAllFaktur}
-                        className="h-4 w-4 cursor-pointer accent-white"
-                      />
+                          }
+                          onChange={handleSelectAllFaktur}
+                          className="h-4 w-4 cursor-pointer accent-white"
+                        />
+                      )}
                       <span>Aksi</span>
                     </div>
                   </th>
@@ -1858,18 +1860,20 @@ const TableKreasiFaktur = ({
                         <tr className="border-b transition duration-200 hover:bg-blue-50">
                           <td className="px-3 py-3">
                             <div className="flex min-w-[150px] items-center justify-center gap-2 whitespace-nowrap">
-                              <input
-                                type="checkbox"
-                                aria-label={`Pilih faktur ${getBillingKey(item)}`}
-                                checked={selectedFakturIds.includes(
-                                  getBillingKey(item)
-                                )}
-                                disabled={Number(item?.diterima) === 1}
-                                onChange={() =>
-                                  handleSelectFaktur(item)
-                                }
-                                className="checkbox checkbox-primary checkbox-sm"
-                              />
+                              {loginAccess?.role_id !== '06' && (
+                                <input
+                                  type="checkbox"
+                                  aria-label={`Pilih faktur ${getBillingKey(item)}`}
+                                  checked={selectedFakturIds.includes(
+                                    getBillingKey(item)
+                                  )}
+                                  disabled={Number(item?.diterima) === 1}
+                                  onChange={() =>
+                                    handleSelectFaktur(item)
+                                  }
+                                  className="checkbox checkbox-primary checkbox-sm"
+                                />
+                              )}
 
                               <button
                                 type="button"
@@ -1898,16 +1902,18 @@ const TableKreasiFaktur = ({
                                 )}
                               </button>
 
-                              <button
-                                type="button"
-                                onClick={() => openTerimaFaktur(item)}
-                                className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary px-3 text-xs font-semibold text-white hover:opacity-90"
-                                title="Buat / konfirmasi penerimaan faktur"
-                                disabled={Number(item?.diterima) === 1}
-                              >
-                                <FaCheckCircle size={10} />
-                                Konfirm
-                              </button>
+                              {loginAccess?.role_id !== '06' && (
+                                <button
+                                  type="button"
+                                  onClick={() => openTerimaFaktur(item)}
+                                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary px-3 text-xs font-semibold text-white hover:opacity-90"
+                                  title="Buat / konfirmasi penerimaan faktur"
+                                  disabled={Number(item?.diterima) === 1}
+                                >
+                                  <FaCheckCircle size={10} />
+                                  Konfirm
+                                </button>
+                              )}
                             </div>
                           </td>
 

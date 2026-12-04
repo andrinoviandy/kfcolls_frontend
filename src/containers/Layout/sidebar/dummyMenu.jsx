@@ -32,7 +32,7 @@ export const dummyMenu = [
         name: "Dashboard V2",
         path: "/dashboardv2",
         icon: FaTachometerAlt,
-        roles: ['00'],
+        roles: ['00', '06'],
         submenu: [],
     },
     {
@@ -40,7 +40,7 @@ export const dummyMenu = [
         name: "Data Penjualan",
         path: "/data-penjualan",
         icon: FaFileInvoice,
-        roles: ['00', '01'],
+        roles: ['00', '01', '06'],
         submenu: [],
     },
     {
@@ -48,7 +48,7 @@ export const dummyMenu = [
         name: "Data Piutang",
         path: "/data-piutang",
         icon: FaFileInvoice,
-        roles: ['00', '01'],
+        roles: ['00', '01', '06'],
         submenu: [],
     },
     {
@@ -56,7 +56,7 @@ export const dummyMenu = [
         name: "Data COD",
         path: "/data-cod",
         icon: FaFileInvoice,
-        roles: ['00', '01', '02', '03'],
+        roles: ['00', '01', '02', '03', '06'],
         submenu: [],
     },
     {
@@ -64,7 +64,7 @@ export const dummyMenu = [
         name: "Kreasi Faktur",
         path: "/kreasi-faktur",
         icon: FaFileCircleCheck,
-        roles: ['00', '02'],
+        roles: ['00', '02', '06'],
         submenu: [],
     },
     {
@@ -72,7 +72,7 @@ export const dummyMenu = [
         name: "Penugasan Faktur",
         path: "/penugasan-faktur",
         icon: FaUserCheck,
-        roles: ['03', '00'],
+        roles: ['03', '00', '06'],
         submenu: [],
     },
     {
@@ -80,7 +80,7 @@ export const dummyMenu = [
         name: "Tukar Faktur",
         path: "/tukar-faktur",
         icon: FaExchangeAlt,
-        roles: ['04', '00'],
+        roles: ['04', '00', '06'],
         submenu: [],
     },
     {
@@ -88,7 +88,7 @@ export const dummyMenu = [
         name: "Verifikasi Tukar Faktur",
         path: "/verifikasi-tukar-faktur",
         icon: FaCheckCircle,
-        roles: ['03', '00'],
+        roles: ['03', '00', '06'],
         submenu: [],
     },
     {
@@ -96,7 +96,7 @@ export const dummyMenu = [
         name: "Bayar Faktur",
         path: "/bayar-faktur",
         icon: FaFileInvoiceDollar,
-        roles: ['04', '03', '00', '02'],
+        roles: ['04', '03', '00', '02', '06'],
         submenu: [],
     },
     {
@@ -104,7 +104,7 @@ export const dummyMenu = [
         name: "Verifikasi Pembayaran",
         path: "/verifikasi-pembayaran",
         icon: FaMoneyCheckAlt,
-        roles: ['03', '00', '02'],
+        roles: ['03', '00', '02', '06'],
         submenu: [],
     },
     // {
@@ -120,7 +120,7 @@ export const dummyMenu = [
         name: "Monit. Penugasan",
         path: "/monitoring-penugasan",
         icon: FaTasks,
-        roles: ['03', '01', '00'],
+        roles: ['03', '01', '00', '06'],
         submenu: [],
     },
     {
@@ -128,7 +128,7 @@ export const dummyMenu = [
         name: "Report Sales",
         path: "/report-sales",
         icon: FaChartBar,
-        roles: ['04', '00'],
+        roles: ['04', '00', '06'],
         submenu: [],
     },
     // {
@@ -144,7 +144,7 @@ export const dummyMenu = [
         name: "Kirim Konf. Piutang",
         path: "/konfirmasi-piutang",
         icon: MdOutlineRequestQuote,
-        roles: ['01', '00', '02'],
+        roles: ['01', '00', '02', '06'],
         submenu: [],
     },
     {
@@ -152,7 +152,7 @@ export const dummyMenu = [
         name: "DOAR",
         path: "/doar",
         icon: FaFileAlt,
-        roles: ['01', '00'],
+        roles: ['01', '00', '06'],
         submenu: [],
     },
     {
@@ -160,7 +160,7 @@ export const dummyMenu = [
         name: "Laporan",
         path: "/laporan",
         icon: FaChartBar,
-        roles: ['00', '01', '02', '03'],
+        roles: ['00', '01', '02', '03', '06'],
         submenu: [],
     },
     {
@@ -168,7 +168,7 @@ export const dummyMenu = [
         name: "Manajemen User",
         path: "/manajemen-user",
         icon: FaUsersCog,
-        roles: ['00'],
+        roles: ['00', '06'],
         submenu: [],
     },
     {
@@ -176,18 +176,18 @@ export const dummyMenu = [
         name: "Data Master",
         path: "/data-master",
         icon: FaDatabase,
-        roles: ['00', '01'],
+        roles: ['00', '01', '06'],
         submenu: [
             {
                 name: "Master Pelanggan",
                 path: "/data-pelanggan",
-                roles: ['00', '01'],
+                roles: ['00', '01', '06'],
                 // roles: [],
             },
             {
                 name: "Master Target",
                 path: "/master-target",
-                roles: ['00', '01'],
+                roles: ['00', '01', '06'],
                 // roles: [],
             },
             // {

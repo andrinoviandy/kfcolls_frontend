@@ -387,9 +387,9 @@ const TableManajemenUser = ({
       setTotalPage(
         Number(
           responseData?.total_halaman ||
-            responseData?.total_page ||
-            responseData?.total_pages ||
-            0
+          responseData?.total_page ||
+          responseData?.total_pages ||
+          0
         )
       );
     } catch (error) {
@@ -702,19 +702,19 @@ const TableManajemenUser = ({
       setIsSaving(true);
       const response = showAddUser
         ? await storeSchema.actions.insertUser({
-            ...payload,
-            password: editData.password,
-          })
+          ...payload,
+          password: editData.password,
+        })
         : await storeSchema.actions.updateUser({
-            ...payload,
-            user_id: editData.user_id || editData.id,
-          });
+          ...payload,
+          user_id: editData.user_id || editData.id,
+        });
 
       if (response?.status !== true) {
         await swal.error(
           response?.message ||
-            response?.data?.message ||
-            `Data user gagal ${showAddUser ? "ditambahkan" : "diperbarui"}.`
+          response?.data?.message ||
+          `Data user gagal ${showAddUser ? "ditambahkan" : "diperbarui"}.`
         );
         return;
       }
@@ -730,8 +730,8 @@ const TableManajemenUser = ({
     } catch (error) {
       await swal.error(
         error?.response?.data?.message ||
-          error?.message ||
-          `Terjadi kesalahan saat ${showAddUser ? "menambahkan" : "memperbarui"} user.`
+        error?.message ||
+        `Terjadi kesalahan saat ${showAddUser ? "menambahkan" : "memperbarui"} user.`
       );
     } finally {
       setIsSaving(false);
@@ -765,8 +765,8 @@ const TableManajemenUser = ({
       if (response?.status !== true) {
         await swal.error(
           response?.message ||
-            response?.data?.message ||
-            "Data user gagal dihapus."
+          response?.data?.message ||
+          "Data user gagal dihapus."
         );
         return;
       }
@@ -778,8 +778,8 @@ const TableManajemenUser = ({
     } catch (error) {
       await swal.error(
         error?.response?.data?.message ||
-          error?.message ||
-          "Terjadi kesalahan saat menghapus user."
+        error?.message ||
+        "Terjadi kesalahan saat menghapus user."
       );
     } finally {
       setIsDeleting(false);
@@ -1446,48 +1446,48 @@ const TableManajemenUser = ({
 
                                 </li>
 
+                                {loginAccess?.role_id !== '06' && (
+                                  <>
+                                    <li>
 
-                                <li>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleEdit(
+                                            item
+                                          )
+                                        }
+                                      >
 
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleEdit(
-                                        item
-                                      )
-                                    }
-                                  >
+                                        <FaPencilAlt />
 
-                                    <FaPencilAlt />
+                                        Edit Data
 
-                                    Edit Data
+                                      </button>
 
-                                  </button>
-
-                                </li>
-
-
-                                <li>
-
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleDelete(
-                                        item
-                                      )
-                                    }
-                                    className="
+                                    </li>
+                                    <li>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleDelete(
+                                            item
+                                          )
+                                        }
+                                        className="
                                       text-red-500
                                     "
-                                  >
+                                      >
 
-                                    <FaTrash />
+                                        <FaTrash />
 
-                                    Hapus
+                                        Hapus
 
-                                  </button>
+                                      </button>
 
-                                </li>
+                                    </li>
+                                  </>
+                                )}
 
                               </ul>
 

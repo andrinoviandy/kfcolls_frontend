@@ -451,9 +451,9 @@ const TableVerifikasiPembayaran = ({
         const listData = Array.isArray(responseData)
           ? responseData
           : responseData?.list_data ||
-            responseData?.data ||
-            responseData?.rows ||
-            [];
+          responseData?.data ||
+          responseData?.rows ||
+          [];
 
         const mappedCustomerOptions = listData
           .map((item) => {
@@ -461,9 +461,8 @@ const TableVerifikasiPembayaran = ({
             const namaCustomer = item?.name;
 
             return {
-              label: `${kodeCustomer ?? ""}${
-                namaCustomer ? ` - ${namaCustomer}` : ""
-              }`,
+              label: `${kodeCustomer ?? ""}${namaCustomer ? ` - ${namaCustomer}` : ""
+                }`,
               value: kodeCustomer,
             };
           })
@@ -1018,10 +1017,10 @@ const TableVerifikasiPembayaran = ({
             (item) =>
               item.id === id
                 ? {
-                    ...item,
-                    [field]:
-                      value,
-                  }
+                  ...item,
+                  [field]:
+                    value,
+                }
                 : item
           )
       );
@@ -1046,7 +1045,7 @@ const TableVerifikasiPembayaran = ({
         (item) =>
           item &&
           item.status ===
-            "MENUNGGU_VERIFIKASI"
+          "MENUNGGU_VERIFIKASI"
       );
 
     if (itemsToVerify.length === 0) {
@@ -1211,7 +1210,7 @@ const TableVerifikasiPembayaran = ({
   ) => {
     const config =
       statusConfig[
-        status
+      status
       ];
 
     if (!config) {
@@ -1251,7 +1250,7 @@ const TableVerifikasiPembayaran = ({
   ) => {
     const config =
       paymentMethodConfig[
-        method
+      method
       ];
 
     if (!config) {
@@ -1292,10 +1291,10 @@ const TableVerifikasiPembayaran = ({
   // ===================================================
 
   const headerTable = [
-    {
+    ...(loginAccess?.role_id !== '06' ? [{
       label: "Pilih",
       icon: null,
-    },
+    }] : []),
     {
       label: "Aksi",
       icon:
@@ -1352,17 +1351,17 @@ const TableVerifikasiPembayaran = ({
   const startIndex =
     totalData > 0
       ? (
-          currentPage -
-          1
-        ) *
-          perPage +
-          1
+        currentPage -
+        1
+      ) *
+      perPage +
+      1
       : 0;
 
   const endIndex =
     Math.min(
       currentPage *
-        perPage,
+      perPage,
       totalData
     );
 
@@ -1392,7 +1391,7 @@ const TableVerifikasiPembayaran = ({
         ),
       0
     );
-      // ===================================================
+  // ===================================================
   // RENDER
   // ===================================================
 
@@ -1886,15 +1885,14 @@ const TableVerifikasiPembayaran = ({
                           px-4
                           py-3
                           whitespace-nowrap
-                          ${
+                          ${header.label ===
+                            "No" ||
                             header.label ===
-                              "No" ||
+                            "Aksi" ||
                             header.label ===
-                              "Aksi" ||
-                            header.label ===
-                              "Pilih"
-                              ? "text-center"
-                              : "text-left"
+                            "Pilih"
+                            ? "text-center"
+                            : "text-left"
                           }
                         `}
                       >
@@ -1903,15 +1901,14 @@ const TableVerifikasiPembayaran = ({
                             flex
                             items-center
                             gap-2
-                            ${
+                            ${header.label ===
+                              "No" ||
                               header.label ===
-                                "No" ||
+                              "Aksi" ||
                               header.label ===
-                                "Aksi" ||
-                              header.label ===
-                                "Pilih"
-                                ? "justify-center"
-                                : ""
+                              "Pilih"
+                              ? "justify-center"
+                              : ""
                             }
                           `}
                         >
@@ -1935,7 +1932,7 @@ const TableVerifikasiPembayaran = ({
             </thead>
 
             <tbody>
-                            {
+              {
                 loading ? (
                   <tr>
                     <td
@@ -1989,7 +1986,7 @@ const TableVerifikasiPembayaran = ({
                           currentPage -
                           1
                         ) *
-                          perPage +
+                        perPage +
                         index +
                         1;
 
@@ -2011,28 +2008,30 @@ const TableVerifikasiPembayaran = ({
                           className="hover:bg-blue-50 transition duration-200 border-b"
                         >
                           {/* CHECKBOX - KOLOM PERTAMA */}
-                          <td className="px-4 py-3 text-center">
-                            {
-                              isWaiting ? (
-                                <input
-                                  type="checkbox"
-                                  className="checkbox checkbox-sm checkbox-primary"
-                                  checked={
-                                    isSelected
-                                  }
-                                  onChange={() =>
-                                    handleSelectOne(
-                                      item.id
-                                    )
-                                  }
-                                />
-                              ) : (
-                                <span className="text-gray-300">
-                                  -
-                                </span>
-                              )
-                            }
-                          </td>
+                          {loginAccess?.role_id !== '06' && (
+                            <td className="px-4 py-3 text-center">
+                              {
+                                isWaiting ? (
+                                  <input
+                                    type="checkbox"
+                                    className="checkbox checkbox-sm checkbox-primary"
+                                    checked={
+                                      isSelected
+                                    }
+                                    onChange={() =>
+                                      handleSelectOne(
+                                        item.id
+                                      )
+                                    }
+                                  />
+                                ) : (
+                                  <span className="text-gray-300">
+                                    -
+                                  </span>
+                                )
+                              }
+                            </td>
+                          )}
 
                           {/* AKSI */}
                           <td className="px-4 py-3">
@@ -2051,7 +2050,7 @@ const TableVerifikasiPembayaran = ({
                               </button>
 
                               {
-                                isWaiting && (
+                                isWaiting && loginAccess?.role_id !== '06' && (
                                   <button
                                     type="button"
                                     onClick={() =>
@@ -2275,7 +2274,7 @@ const TableVerifikasiPembayaran = ({
             {/* PAGINATION */}
             {
               totalPage >
-                0 && (
+              0 && (
                 <ReactPaginate
                   breakLabel="..."
                   previousLabel="←"
@@ -2315,7 +2314,7 @@ const TableVerifikasiPembayaran = ({
       {/* ================================================= */}
       {/* VERIFICATION MODAL */}
       {/* ================================================= */}
-            {
+      {
         showVerificationModal && (
           <div
             className="fixed inset-0 z-[999] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4"
@@ -2553,7 +2552,7 @@ const TableVerifikasiPembayaran = ({
                                 Nomor Create Document
                                 {
                                   item.status ===
-                                    "MENUNGGU_VERIFIKASI" && (
+                                  "MENUNGGU_VERIFIKASI" && (
                                     <span className="text-red-500 ml-1">
                                       *
                                     </span>
@@ -2563,7 +2562,7 @@ const TableVerifikasiPembayaran = ({
 
                               {
                                 item.status ===
-                                "MENUNGGU_VERIFIKASI"
+                                  "MENUNGGU_VERIFIKASI"
                                   ? (
                                     <input
                                       type="text"

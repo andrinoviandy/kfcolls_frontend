@@ -73,7 +73,7 @@ const ManajemenUser = () => {
           );
 
         } catch (
-          error
+        error
         ) {
 
           console.error(
@@ -195,17 +195,18 @@ const ManajemenUser = () => {
 
         {/* ACTION */}
 
-        <div
-          className="
+        {loginAccess?.role_id !== '06' && (
+          <div
+            className="
             flex
             justify-end
           "
-        >
+          >
 
-          <button
-            type="button"
-            onClick={handleAddUser}
-            className="
+            <button
+              type="button"
+              onClick={handleAddUser}
+              className="
               btn
               bg-primary
               text-white
@@ -215,15 +216,16 @@ const ManajemenUser = () => {
               gap-2
               shadow-md
             "
-          >
+            >
 
-            <FaPlusCircle />
+              <FaPlusCircle />
 
-            Tambah User
+              Tambah User
 
-          </button>
+            </button>
 
-        </div>
+          </div>
+        )}
 
       </div>
 

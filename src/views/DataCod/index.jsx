@@ -179,7 +179,7 @@ const DataCod = () => {
       if (response?.status === true) {
         // Tutup modal
         setShowInput(false);
-        
+
         await swal.success('Data Berhasil Disimpan !')
 
         // Reset form
@@ -196,7 +196,7 @@ const DataCod = () => {
       } else {
         swal.error(
           response?.message ||
-            "Data COD gagal disimpan."
+          "Data COD gagal disimpan."
         );
       }
     } catch (error) {
@@ -207,8 +207,8 @@ const DataCod = () => {
 
       swal.error(
         error?.response?.data?.message ||
-          error?.message ||
-          "Terjadi kesalahan saat menyimpan Data COD."
+        error?.message ||
+        "Terjadi kesalahan saat menyimpan Data COD."
       );
     } finally {
       setLoadingSubmit(false);
@@ -565,11 +565,12 @@ const DataCod = () => {
           {/* BUTTON INPUT COD */}
           {/* ================================================ */}
 
-          <div className="flex flex-wrap justify-end gap-3">
-            <button
-              type="button"
-              onClick={openInput}
-              className="
+          {loginAccess?.role_id !== '06' && (
+            <div className="flex flex-wrap justify-end gap-3">
+              <button
+                type="button"
+                onClick={openInput}
+                className="
                 btn
                 rounded-full
                 bg-primary
@@ -579,11 +580,12 @@ const DataCod = () => {
                 gap-2
                 shadow-md
               "
-            >
-              <FaPlusCircle />
-              Input Data COD
-            </button>
-          </div>
+              >
+                <FaPlusCircle />
+                Input Data COD
+              </button>
+            </div>
+          )}
         </div>
 
         {/* =================================================== */}

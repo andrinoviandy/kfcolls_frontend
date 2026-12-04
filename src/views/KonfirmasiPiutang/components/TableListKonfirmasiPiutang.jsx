@@ -2459,15 +2459,16 @@ const TableListKonfirmasiPiutang = ({
   // ===================================================
 
   const headerTable = [
-
-    {
-      label: "Pilih Billing",
-      icon: <FaCheckCircle />,
-    },
-    {
-      label: "Aksi",
-      icon: <FaEllipsisV />,
-    },
+    ...(loginAccess?.role_id !== '06' ? [
+      {
+        label: "Pilih Billing",
+        icon: <FaCheckCircle />,
+      },
+      {
+        label: "Aksi",
+        icon: <FaEllipsisV />,
+      },
+    ] : []),
     {
       label: "No. Billing",
       icon: <FaFileAlt />,
@@ -3319,48 +3320,50 @@ const TableListKonfirmasiPiutang = ({
                           >
 
                             {/* PILIH BILLING INDIVIDUAL */}
-                            <td className="px-4 py-2 text-center">
-                              <input
-                                type="checkbox"
-                                className="checkbox checkbox-primary checkbox-sm"
-                                checked={selectedBillingIds.includes(getRowId(v))}
-                                disabled={v.status_pengiriman_konfirmasi !== "BELUM_DIKIRIM" || (selectedBillings.length > 0 && !selectedBillingIds.includes(getRowId(v)) && getCustomerKey(v) !== getCustomerKey(selectedBillings[0]))}
-                                onChange={() => toggleBillingSelection(v)}
-                                aria-label={`Pilih billing ${v.no_billing || v.no_faktur || ""}`}
-                              />
-                            </td>
+                            {loginAccess?.role_id !== '06' && (
+                              <>
+                                <td className="px-4 py-2 text-center">
+                                  <input
+                                    type="checkbox"
+                                    className="checkbox checkbox-primary checkbox-sm"
+                                    checked={selectedBillingIds.includes(getRowId(v))}
+                                    disabled={v.status_pengiriman_konfirmasi !== "BELUM_DIKIRIM" || (selectedBillings.length > 0 && !selectedBillingIds.includes(getRowId(v)) && getCustomerKey(v) !== getCustomerKey(selectedBillings[0]))}
+                                    onChange={() => toggleBillingSelection(v)}
+                                    aria-label={`Pilih billing ${v.no_billing || v.no_faktur || ""}`}
+                                  />
+                                </td>
 
-                            {/* AKSI */}
+                                {/* AKSI */}
 
-                            <td
-                              className="
+                                <td
+                                  className="
                                 px-4
                                 py-2
                                 whitespace-nowrap
                               "
-                            >
+                                >
 
-                              <div
-                                className="
+                                  <div
+                                    className="
                                   flex
                                   items-center
                                   gap-2
                                 "
-                              >
+                                  >
 
-                                {
-                                  v.status_pengiriman_konfirmasi ===
-                                    "BELUM_DIKIRIM"
-                                    ? (
+                                    {
+                                      v.status_pengiriman_konfirmasi ===
+                                        "BELUM_DIKIRIM"
+                                        ? (
 
-                                      <button
-                                        type="button"
-                                        onClick={() =>
-                                          handleSendConfirmation(
-                                            v
-                                          )
-                                        }
-                                        className="
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              handleSendConfirmation(
+                                                v
+                                              )
+                                            }
+                                            className="
                                           inline-flex
                                           items-center
                                           gap-2
@@ -3375,25 +3378,25 @@ const TableListKonfirmasiPiutang = ({
                                           transition
                                           shadow-sm
                                         "
-                                      >
+                                          >
 
-                                        <FaWhatsapp />
+                                            <FaWhatsapp />
 
-                                        Kirim Konfirmasi
+                                            Kirim Konfirmasi
 
-                                      </button>
+                                          </button>
 
-                                    )
-                                    : (
+                                        )
+                                        : (
 
-                                      <button
-                                        type="button"
-                                        onClick={() =>
-                                          openDetail(
-                                            v
-                                          )
-                                        }
-                                        className="
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              openDetail(
+                                                v
+                                              )
+                                            }
+                                            className="
                                           inline-flex
                                           items-center
                                           gap-2
@@ -3408,20 +3411,22 @@ const TableListKonfirmasiPiutang = ({
                                           font-semibold
                                           hover:bg-gray-50
                                         "
-                                      >
+                                          >
 
-                                        <FaEye />
+                                            <FaEye />
 
-                                        Detail
+                                            Detail
 
-                                      </button>
+                                          </button>
 
-                                    )
-                                }
+                                        )
+                                    }
 
-                              </div>
+                                  </div>
 
-                            </td>
+                                </td>
+                              </>
+                            )}
 
                             {/* NO BILLING */}
                             <td className="px-4 py-2 whitespace-nowrap">
@@ -4973,7 +4978,8 @@ const TableListKonfirmasiPiutang = ({
               ) : selectedBulkCustomer ? (
                 <div className="overflow-x-auto rounded-xl border border-gray-200">
                   <table className="table table-sm w-full">
-                    <thead className="bg-slate-50 text-gray-600"><tr><th className="w-12">Pilih</th><th>No. Billing</th><th>No. Faktur</th><th className="text-right">DPP</th><th className="text-right">PPN</th><th className="text-right">Total Invoice</th></tr></thead>
+                    <thead className="bg-slate-50 text-gray-600">
+                      <tr><th className="w-12">Pilih</th><th>No. Billing</th><th>No. Faktur</th><th className="text-right">DPP</th><th className="text-right">PPN</th><th className="text-right">Total Invoice</th></tr></thead>
                     <tbody>
                       {customerBillingRows.filter((item) => { const q = customerBillingSearch.trim().toLowerCase(); return !q || `${item.no_billing || ""} ${item.no_faktur || ""}`.toLowerCase().includes(q); }).map((item) => (
                         <tr key={getRowId(item)} className="hover:bg-blue-50">
