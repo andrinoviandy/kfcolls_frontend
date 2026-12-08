@@ -286,7 +286,7 @@ const PiutangGaugeCard = ({
           </div>
         </div>
 
-        <div className={`rounded-full px-2 py-1 text-[9px] font-bold ${isAboveTarget ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>
+        <div className={`rounded-full px-2 py-1 text-[9px] font-bold ${isAboveTarget ? 'bg-white/15 text-white ring-1 ring-white/20 shadow-inner' : 'bg-slate-100 text-slate-500'}`}>
           {isAboveTarget ? 'On Target' : `Target ${target}%`}
         </div>
       </div>
@@ -2982,7 +2982,7 @@ const Dashboard = () => {
                 <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Customer</th>
                 <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Channel</th>
                 <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Principal</th>
-                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-right font-extrabold">Saldo Piutang</th>
+                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-right font-extrabold">Total Piutang</th>
                 {agingColumns.map((column) => (
                   <th key={column.label} className="whitespace-nowrap border-b border-r border-[#dfe8f3] px-3 py-3 text-right font-extrabold">
                     {column.label}
@@ -3379,7 +3379,7 @@ const Dashboard = () => {
     },
     {
       icon: <FaBuilding />,
-      color: 'bg-blue-50 text-blue-600',
+      color: 'bg-white/15 text-white ring-1 ring-white/20 shadow-inner',
       text: branchScoreData.length
         ? `${branchScoreData[0].branch} berada pada peringkat teratas berdasarkan skor piutang.`
         : 'Data peringkat cabang belum tersedia.',
@@ -3717,10 +3717,10 @@ const Dashboard = () => {
         <section className="grid grid-cols-1 gap-4 xl:grid-cols-12">
           <div className={`${chartCardClass} xl:col-span-5`}>
             <DashboardCardLoading loading={cardLoading.piutangCabang} />
-            <div className="mb-4 flex items-center justify-between gap-2">
+            <div className="mb-4 -mx-4 -mt-4 flex items-center justify-between gap-2 rounded-t-2xl border-b border-blue-300/20 bg-gradient-to-r from-[#174f8f] via-[#12447e] to-[#0d315d] px-4 py-3">
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600"><FaBuilding /></span>
-                <div><h2 className={chartTitleClass}>Peringkat Cabang</h2><p className={chartSubtitleClass}>Berdasarkan skor kinerja piutang</p></div>
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/20 shadow-inner"><FaBuilding /></span>
+                <div><h2 className="text-sm font-extrabold tracking-tight text-white">Peringkat Cabang</h2><p className="mt-0.5 text-[10px] text-blue-100">Berdasarkan skor kinerja piutang</p></div>
               </div>
             </div>
             <div className="h-[210px] overflow-y-auto overflow-x-hidden pr-1">
@@ -3746,12 +3746,12 @@ const Dashboard = () => {
 
           <div className={`${chartCardClass} xl:col-span-7`}>
             <DashboardCardLoading loading={cardLoading.performaDimension} />
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-3 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-blue-300/20 bg-gradient-to-r from-[#174f8f] via-[#12447e] to-[#0d315d] px-4 py-3">
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><FaChartBar /></span>
-                <div><h2 className={chartTitleClass}>Performa Piutang per {currentPerformanceConfig.label}</h2><p className={chartSubtitleClass}>Perbandingan nilai piutang pada dimensi terpilih</p></div>
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/20 shadow-inner"><FaChartBar /></span>
+                <div><h2 className="text-sm font-extrabold tracking-tight text-white">Performa Piutang per {currentPerformanceConfig.label}</h2><p className="mt-0.5 text-[10px] text-blue-100">Perbandingan nilai piutang pada dimensi terpilih</p></div>
               </div>
-              <select value={performanceDimension} onChange={(e) => setPerformanceDimension(e.target.value)} className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-[10px] font-semibold text-slate-600 outline-none focus:border-blue-400">
+              <select value={performanceDimension} onChange={(e) => setPerformanceDimension(e.target.value)} className="h-8 rounded-lg border border-white/40 bg-white px-2 text-[10px] font-semibold text-slate-700 outline-none focus:border-blue-200">
                 {Object.entries(performanceDimensionConfig).map(([key, config]) => <option key={key} value={key}>{config.label}</option>)}
               </select>
             </div>
@@ -3779,9 +3779,9 @@ const Dashboard = () => {
         <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           <div className={chartCardClass}>
             <DashboardCardLoading loading={cardLoading.agingPiutang} />
-            <div className="mb-3 flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-500"><FaClock /></span>
-              <div><h2 className={chartTitleClass}>Distribusi Aging Piutang</h2><p className={chartSubtitleClass}>Saldo outstanding menurut kelompok umur piutang</p></div>
+            <div className="mb-3 -mx-4 -mt-4 flex items-center gap-2 rounded-t-2xl border-b border-blue-300/20 bg-gradient-to-r from-[#174f8f] via-[#12447e] to-[#0d315d] px-4 py-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/20 shadow-inner"><FaClock /></span>
+              <div><h2 className="text-sm font-extrabold tracking-tight text-white">Distribusi Aging Piutang</h2><p className="mt-0.5 text-[10px] text-blue-100">Saldo outstanding menurut kelompok umur piutang</p></div>
             </div>
             <div className="h-[230px] w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -3801,12 +3801,12 @@ const Dashboard = () => {
 
           <div className={chartCardClass}>
             <DashboardCardLoading loading={cardLoading.collectionDimension} />
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-3 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-blue-300/20 bg-gradient-to-r from-[#174f8f] via-[#12447e] to-[#0d315d] px-4 py-3">
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><FaMoneyBillWave /></span>
-                <div><h2 className={chartTitleClass}>Collection per {currentCollectionConfig.label}</h2><p className={chartSubtitleClass}>Dimensi collection dapat diubah</p></div>
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/20 shadow-inner"><FaMoneyBillWave /></span>
+                <div><h2 className="text-sm font-extrabold tracking-tight text-white">Collection per {currentCollectionConfig.label}</h2><p className="mt-0.5 text-[10px] text-blue-100">Dimensi collection dapat diubah</p></div>
               </div>
-              <select value={collectionDimension} onChange={(e) => setCollectionDimension(e.target.value)} className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-[10px] font-semibold text-slate-600 outline-none focus:border-blue-400">
+              <select value={collectionDimension} onChange={(e) => setCollectionDimension(e.target.value)} className="h-8 rounded-lg border border-white/40 bg-white px-2 text-[10px] font-semibold text-slate-700 outline-none focus:border-blue-200">
                 {Object.entries(collectionDimensionConfig).map(([key, config]) => <option key={key} value={key}>{config.label}</option>)}
               </select>
             </div>
@@ -3829,7 +3829,576 @@ const Dashboard = () => {
           </div>
         </section>
 
-        {/* DETAIL TABLE TETAP TERSEDIA DI BAGIAN BAWAH */}
+        <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.65fr)_minmax(360px,1fr)] gap-5 mb-5">
+
+          {/* ===============================================
+              TABEL CHANNEL
+              TBODY SAJA YANG SCROLL
+          =============================================== */}
+
+          <div className="relative overflow-hidden rounded-2xl border border-[#d7e4f5] bg-white p-4 shadow-[0_4px_18px_rgba(15,55,105,0.07)] h-[520px] min-h-[420px] flex flex-col">
+            <DashboardCardLoading loading={cardLoading.detailChart} />
+
+            <div className="mb-3 -mx-4 -mt-4 flex items-center justify-between flex-shrink-0 rounded-t-2xl border-b border-blue-300/20 bg-gradient-to-r from-[#174f8f] via-[#12447e] to-[#0d315d] px-4 py-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 shadow-inner">
+                  <FaBuilding size={16} />
+                </div>
+
+                <div>
+                  <h3 className="text-sm font-extrabold tracking-tight text-white">
+                    Channel
+                  </h3>
+
+                  <p className="text-[10px] text-blue-100">
+                    Ringkasan piutang berdasarkan channel
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* TABLE AREA */}
+            <div className="min-h-0 flex overflow-hidden rounded-xl border border-[#dce7f5] bg-slate-50/60">
+
+              {/* 
+      Wrapper ini yang mengatur:
+      - vertical overflow
+      - horizontal overflow
+      - tinggi mengikuti sisa card
+    */}
+              <div className="h-full overflow-auto w-full">
+
+                <table className="w-full min-w-[920px] border-separate border-spacing-0 text-[10px]">
+
+                  {/* =========================
+            HEADER
+        ========================= */}
+                  <thead className="sticky top-0 z-20 bg-slate-50 text-slate-600">
+
+                    <tr>
+                      <th
+                        rowSpan={2}
+                        className="px-3 py-2 text-left border-r border-slate-200 whitespace-nowrap bg-slate-50"
+                      >
+                        Channel
+                      </th>
+
+                      <th
+                        rowSpan={2}
+                        className="px-3 py-3 text-right font-extrabold tracking-wide text-slate-600 border-r border-b border-slate-200 whitespace-nowrap bg-slate-100"
+                      >
+                        TOTAL
+                      </th>
+
+                      <th
+                        rowSpan={2}
+                        className="px-3 py-3 text-right font-extrabold tracking-wide text-slate-600 border-r border-b border-slate-200 whitespace-nowrap bg-slate-100"
+                      >
+                        %
+                      </th>
+
+                      <th
+                        colSpan={2}
+                        className="px-3 py-1 text-center border-r border-slate-200 whitespace-nowrap bg-slate-50"
+                      >
+                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-blue-100 px-3 py-1 text-blue-800"><span className="h-1.5 w-1.5 rounded-full bg-blue-600" />2026</span>
+                      </th>
+
+                      <th
+                        colSpan={2}
+                        className="px-3 py-1 text-center border-r border-slate-200 whitespace-nowrap bg-slate-50"
+                      >
+                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-violet-100 px-3 py-1 text-violet-800"><span className="h-1.5 w-1.5 rounded-full bg-violet-600" />2025</span>
+                      </th>
+
+                      <th
+                        rowSpan={2}
+                        className="px-3 py-2 text-right border-r border-slate-200 whitespace-nowrap bg-slate-50"
+                      >
+                        &lt; 2024
+                        <br />
+                        SDH JTO
+                      </th>
+
+                      <th
+                        rowSpan={2}
+                        className="px-3 py-2 text-right whitespace-nowrap bg-slate-50"
+                      >
+                        % SDH
+                        <br />
+                        JTO
+                      </th>
+                    </tr>
+
+                    <tr>
+                      <th
+                        className="px-3 py-2 text-right font-bold text-blue-800 border-r border-b border-blue-100 bg-blue-50 whitespace-nowrap"
+                      >
+                        BLM JTO
+                      </th>
+
+                      <th
+                        className="px-3 py-2 text-right font-bold text-rose-700 border-r border-b border-rose-100 bg-rose-50 whitespace-nowrap"
+                      >
+                        SDH JTO
+                      </th>
+
+                      <th
+                        className="px-3 py-2 text-right font-bold text-violet-800 border-r border-b border-violet-100 bg-violet-50 whitespace-nowrap"
+                      >
+                        BLM JTO
+                      </th>
+
+                      <th
+                        className="px-3 py-2 text-right font-bold text-rose-700 border-r border-b border-rose-100 bg-rose-50 whitespace-nowrap"
+                      >
+                        SDH JTO
+                      </th>
+                    </tr>
+
+                  </thead>
+
+
+                  {/* =========================
+            BODY
+        ========================= */}
+                  <tbody className="divide-y divide-slate-100">
+
+                    {channelTableRows.map((row) => {
+
+                      return (
+                        <tr
+                          key={row.channel}
+                          className="group transition-colors hover:bg-blue-50/70"
+                        >
+                          <td className="sticky left-0 z-[1] border-r border-slate-100 bg-white px-3 py-3 font-semibold whitespace-nowrap group-hover:bg-blue-50/70">
+                            <div className="flex items-center gap-2.5">
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-700 shadow-sm">
+                                {String(row.channel).toLowerCase().includes('online') ? <FaHospital size={12} /> :
+                                  String(row.channel).toLowerCase().includes('market') ? <FaBox size={12} /> :
+                                  String(row.channel).toLowerCase().includes('direct') ? <FaUsers size={12} /> :
+                                  String(row.channel).toLowerCase().includes('corporate') ? <FaBuilding size={12} /> :
+                                  <FaFolderOpen size={12} />}
+                              </span>
+                              <span className="text-[10px] font-bold text-slate-700">{row.channel}</span>
+                            </div>
+                          </td>
+
+                          <td className="border-r border-slate-100 px-3 py-3 text-right whitespace-nowrap">
+                            <span className="text-[10px] font-extrabold tabular-nums text-slate-800">{formatNumber(row.total)}</span>
+                          </td>
+
+                          <td className="border-r border-slate-100 px-3 py-3 text-right whitespace-nowrap">
+                            <div className="flex min-w-[66px] flex-col items-end gap-1">
+                              <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[9px] font-extrabold text-blue-700">{row.percentage.toFixed(1)}%</span>
+                              <span className="h-1 w-14 overflow-hidden rounded-full bg-slate-100">
+                                <span className="block h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500" style={{ width: `${Math.max(0, Math.min(100, row.percentage))}%` }} />
+                              </span>
+                            </div>
+                          </td>
+
+                          <td className="border-r border-slate-100 bg-sky-50/30 px-3 py-3 text-right text-[10px] font-semibold tabular-nums text-slate-700 whitespace-nowrap">
+                            {formatNumber(row.blmJto2026)}
+                          </td>
+
+                          <td className="border-r border-slate-100 bg-rose-50/30 px-3 py-3 text-right text-[10px] font-bold tabular-nums text-rose-600 whitespace-nowrap">
+                            {row.sdhJto2026 > 0 ? `(${formatNumber(row.sdhJto2026)})` : <span className="text-slate-300">—</span>}
+                          </td>
+
+                          <td className="border-r border-slate-100 bg-indigo-50/20 px-3 py-3 text-right text-[10px] font-semibold tabular-nums text-slate-700 whitespace-nowrap">
+                            {formatNumber(row.blmJto2025)}
+                          </td>
+
+                          <td className="border-r border-slate-100 bg-rose-50/20 px-3 py-3 text-right text-[10px] font-bold tabular-nums text-rose-600 whitespace-nowrap">
+                            {row.sdhJto2025 > 0 ? `(${formatNumber(row.sdhJto2025)})` : <span className="text-slate-300">—</span>}
+                          </td>
+
+                          <td className="border-r border-slate-100 px-3 py-3 text-right text-[10px] font-semibold tabular-nums text-slate-700 whitespace-nowrap">
+                            {formatNumber(row.sdhJtoBefore2025)}
+                          </td>
+
+                          <td className="px-3 py-3 text-right whitespace-nowrap">
+                            <span className={`rounded-full px-2 py-1 text-[9px] font-extrabold tabular-nums ${row.percentageSdhJto >= 75 ? 'bg-rose-100 text-rose-700' : row.percentageSdhJto >= 40 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
+                              {row.percentageSdhJto.toFixed(1)}%
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })}
+
+                  </tbody>
+
+
+                  {/* =========================
+            TOTAL FOOTER
+        ========================= */}
+                  <tfoot className="sticky bottom-0 z-30">
+
+                    {channelSummaryData
+                      .filter((row) => row.channel === 'TOTAL')
+                      .map((row) => (
+
+                        <tr
+                          key={row.channel}
+                          className="font-bold bg-gradient-to-r from-blue-100 via-indigo-50 to-sky-50 border-t-2 border-blue-200"
+                        >
+
+                          <td className="px-3 py-2 font-extrabold whitespace-nowrap border-r border-blue-100 text-blue-900">
+                            {row.channel}
+                          </td>
+
+                          <td className="px-3 py-2 text-right font-extrabold whitespace-nowrap border-r border-blue-100 text-blue-900">
+                            {formatNumber(row.total)}
+                          </td>
+
+                          <td className="px-3 py-2 text-right font-extrabold whitespace-nowrap border-r border-blue-100 text-blue-900">
+                            {row.percentage.toFixed(1)}%
+                          </td>
+
+                          <td className="px-3 py-2 text-right font-extrabold whitespace-nowrap border-r border-blue-100 text-blue-900">
+                            {formatNumber(row.blmJto2026)}
+                          </td>
+
+                          <td className="px-3 py-2 text-right font-extrabold whitespace-nowrap text-red-600 border-r border-blue-100">
+                            {row.sdhJto2026 > 0
+                              ? `(${formatNumber(row.sdhJto2026)})`
+                              : '-'}
+                          </td>
+
+                          <td className="px-3 py-2 text-right font-extrabold whitespace-nowrap border-r border-blue-100 text-blue-900">
+                            {formatNumber(row.blmJto2025)}
+                          </td>
+
+                          <td className="px-3 py-2 text-right font-extrabold whitespace-nowrap text-red-600 border-r border-blue-100">
+                            {row.sdhJto2025 > 0
+                              ? `(${formatNumber(row.sdhJto2025)})`
+                              : '-'}
+                          </td>
+
+                          <td className="px-3 py-2 text-right font-extrabold whitespace-nowrap border-r border-blue-100 text-blue-900">
+                            {formatNumber(row.sdhJtoBefore2025)}
+                          </td>
+
+                          <td className="px-3 py-2 text-right font-extrabold whitespace-nowrap text-blue-900">
+                            {row.percentageSdhJto.toFixed(1)}%
+                          </td>
+
+                        </tr>
+
+                      ))}
+
+                  </tfoot>
+
+                </table>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          {/* ===============================================
+              TOP PIUTANG JATUH TEMPO BERDASARKAN CHANNEL
+          =============================================== */}
+
+          <div className="
+            relative
+            overflow-hidden
+            rounded-2xl
+            border
+            border-[#d7e4f5]
+            bg-white
+            shadow-[0_4px_18px_rgba(15,55,105,0.07)]
+            h-[520px]
+            flex
+            flex-col
+          ">
+            <DashboardCardLoading loading={cardLoading.piutangCabang} />
+
+            <div className="flex items-center gap-3 border-b border-blue-300/20 bg-gradient-to-r from-[#174f8f] via-[#12447e] to-[#0d315d] px-4 py-3 flex-shrink-0">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20 shadow-inner">
+                <FaExclamationTriangle size={16} />
+              </div>
+              <div>
+                <h3 className="text-sm font-extrabold tracking-tight text-white">Top Piutang Jatuh Tempo</h3>
+                <p className="text-[10px] text-blue-100">Berdasarkan Channel · Rp Ribu</p>
+              </div>
+            </div>
+
+            <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+              {topJatuhTempoChannelData?.length > 0 &&
+                topJatuhTempoChannelData.some(
+                  (group) => group.rows?.length > 0
+                ) ? (
+                topJatuhTempoChannelData.map((group) => (
+                  <div key={group.label} className="border-b border-slate-100 pb-3 last:border-b-0">
+                    <div className="mx-3 my-3 flex items-center justify-between gap-3 rounded-2xl border border-rose-100 bg-gradient-to-r from-rose-50 via-orange-50 to-white px-3 py-3 shadow-sm">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-orange-400 text-white shadow-md shadow-rose-100">
+                          <FaExclamationTriangle size={14} />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-[9px] font-bold uppercase tracking-wider text-rose-500">{group.label}</p>
+                          <p className="text-[10px] font-semibold text-slate-500">Total overdue</p>
+                          <p className="text-sm font-extrabold tracking-tight text-rose-700">Rp {formatNumber(group.total / 1000)} <span className="text-[9px] font-semibold text-rose-500">ribu</span></p>
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[9px] font-extrabold text-rose-600 ring-1 ring-rose-100 shadow-sm">TOP 10</span>
+                    </div>
+
+                    {/* Header */}
+                    <div className="
+          grid
+          grid-cols-[minmax(0,1fr)_48px_75px_60px]
+          bg-slate-50
+          text-slate-500
+          text-[9px]
+          font-extrabold
+          uppercase
+          tracking-wide
+          px-3
+          py-2
+          gap-1
+          sticky
+          top-0
+          z-10
+        ">
+                      <div>{group.label} (TOP 10 Terbesar)</div>
+                      <div className="text-center">Tahun</div>
+                      <div className="text-right">Rp Ribu</div>
+                      <div className="text-right">Aging</div>
+                    </div>
+
+                    {group.rows.map((row, index) => {
+                      const critical = row.aging > 360;
+
+                      return (
+                        <div
+                          key={`${group.label}-${row.customer}-${index}`}
+                          className={`
+                grid
+                grid-cols-[minmax(0,1fr)_48px_75px_60px]
+                px-3
+                py-2.5
+                gap-1
+                text-[9px]
+                border-b
+                border-slate-100
+                items-center
+                ${index % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}
+                hover:bg-rose-50/50
+                transition-colors
+              `}
+                        >
+                          <div className="flex min-w-0 items-center gap-2.5" title={row.customer}>
+                            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[9px] font-extrabold ${index < 3 ? 'bg-amber-100 text-amber-700 ring-1 ring-amber-200' : 'bg-slate-100 text-slate-500'}`}>
+                              {index + 1}
+                            </span>
+                            <span className={`truncate font-bold ${critical ? 'text-rose-700' : 'text-slate-700'}`}>
+                              {row.customer}
+                            </span>
+                          </div>
+
+                          <div
+                            className={`
+                  text-center
+                  ${critical ? 'text-red-600 font-bold' : 'text-gray-600'}
+                `}
+                          >
+                            <span className="inline-flex rounded-md bg-slate-100 px-1.5 py-1 text-[8px] font-bold text-slate-600">{row.tahun}</span>
+                          </div>
+
+                          <div
+                            className={`
+                  text-right
+                  font-extrabold tabular-nums
+                  ${critical ? 'text-rose-700' : 'text-slate-700'}
+                `}
+                          >
+                            {formatNumber(row.value / 1000)}
+                          </div>
+
+                          <div
+                            className={`
+                  text-right
+                  ${critical ? 'text-red-600 font-bold' : 'text-gray-600'}
+                `}
+                          >
+                            <span className={`inline-flex min-w-[54px] justify-center rounded-full px-2 py-1 text-[8px] font-extrabold ${critical ? 'bg-rose-100 text-rose-700 ring-1 ring-rose-200' : row.aging > 180 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-50 text-emerald-700'}`}>
+                              {critical ? '>360 hari' : `${row.aging} hari`}
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))
+              ) : (
+                <div className="flex h-full min-h-[250px] flex-col items-center justify-center gap-2 text-gray-400">
+                  <FaFolderOpen size={42} className="text-gray-300" />
+                  <span className="text-xs font-semibold">
+                    Tidak Ada Data
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+
+        </div>
+
+
+
+
+                {/* DETAIL TABLE TETAP TERSEDIA DI BAGIAN BAWAH */}
+        {/* =================================================
+            TOP PIUTANG BY PRINCIPAL & COLLECTIONS BY METODE PEMBAYARAN
+        ================================================= */}
+        <div className="mb-5 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2">
+
+          {/* TOP PIUTANG BY PRINCIPAL */}
+          <section className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex items-center gap-3 bg-gradient-to-r from-[#123f73] to-[#1d5b9b] px-4 py-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white">
+                <FaFileInvoiceDollar size={17} />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-white">Top Piutang By Principal</h3>
+                <p className="mt-0.5 text-[10px] text-blue-100">Principal dengan saldo piutang terbesar</p>
+              </div>
+              <span className="ml-auto rounded-full bg-white/15 px-2.5 py-1 text-[9px] font-bold text-white">TOP 10</span>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-blue-50/50 px-4 py-3">
+              <div>
+                <p className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Total Piutang Top 10</p>
+                <p className="mt-1 text-lg font-extrabold text-slate-800">
+                  {formatShortRupiah(topPiutangPrincipalData.reduce((total, item) => total + item.value, 0))}
+                </p>
+              </div>
+              <div className="rounded-xl border border-blue-100 bg-white px-3 py-2 text-right">
+                <p className="text-[9px] text-slate-400">Principal</p>
+                <p className="text-sm font-bold text-blue-700">{topPiutangPrincipalData.length}</p>
+              </div>
+            </div>
+
+            <div className="max-h-[370px] min-h-[280px] flex-1 space-y-2.5 overflow-y-auto p-4">
+              {cardLoading.topPiutangPrincipal ? (
+                <div className="flex h-full min-h-[240px] items-center justify-center text-xs font-medium text-slate-400">
+                  <span className="mr-2 h-5 w-5 animate-spin rounded-full border-2 border-blue-100 border-t-blue-600" />
+                  Memuat data principal...
+                </div>
+              ) : topPiutangPrincipalData.length > 0 ? (
+                topPiutangPrincipalData.map((item, index) => {
+                  const maxValue = Math.max(...topPiutangPrincipalData.map((row) => row.value), 0);
+                  const barWidth = maxValue > 0 ? (item.value / maxValue) * 100 : 0;
+                  const share = item.percentage > 0
+                    ? item.percentage
+                    : (() => {
+                        const total = topPiutangPrincipalData.reduce((sum, row) => sum + row.value, 0);
+                        return total > 0 ? (item.value / total) * 100 : 0;
+                      })();
+
+                  return (
+                    <div key={`${item.name}-${index}`} className="rounded-xl border border-slate-100 p-3 transition hover:border-blue-200 hover:bg-blue-50/40">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-extrabold ${
+                            index === 0 ? 'bg-amber-100 text-amber-700' :
+                            index === 1 ? 'bg-slate-200 text-slate-700' :
+                            index === 2 ? 'bg-orange-100 text-orange-700' :
+                            'bg-blue-50 text-blue-700'
+                          }`}>{index + 1}</span>
+                          <div className="min-w-0">
+                            <p className="truncate text-[11px] font-bold text-slate-700" title={item.name}>{item.name}</p>
+                            <p className="mt-0.5 text-[9px] text-slate-400">{share.toFixed(1)}% dari total</p>
+                          </div>
+                        </div>
+                        <p className="shrink-0 text-right text-[11px] font-extrabold tabular-nums text-slate-800">{formatShortRupiah(item.value)}</p>
+                      </div>
+                      <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                        <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all" style={{ width: `${Math.max(0, Math.min(100, barWidth))}%` }} />
+                      </div>
+                    </div>
+                  );
+                })
+              ) : (
+                <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 text-center">
+                  <FaBuilding className="mb-3 text-2xl text-slate-300" />
+                  <p className="text-xs font-semibold text-slate-500">Data principal belum tersedia</p>
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* COLLECTIONS BY METODE PEMBAYARAN */}
+          <section className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex items-center gap-3 bg-gradient-to-r from-[#123f73] to-[#1d5b9b] px-4 py-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white">
+                <FaMoneyBillWave size={17} />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-white">Collections By Metode Pembayaran</h3>
+                <p className="mt-0.5 text-[10px] text-blue-100">Total collection berdasarkan metode pembayaran</p>
+              </div>
+              <span className="ml-auto rounded-full bg-white/15 px-2.5 py-1 text-[9px] font-bold text-white">COLLECTION</span>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-emerald-50/50 px-4 py-3">
+              <div>
+                <p className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Total Collection</p>
+                <p className="mt-1 text-lg font-extrabold text-emerald-700">
+                  {formatShortRupiah(collectionByMetodeData.reduce((total, item) => total + item.collection, 0))}
+                </p>
+              </div>
+              <div className="rounded-xl border border-emerald-100 bg-white px-3 py-2 text-right">
+                <p className="text-[9px] text-slate-400">Metode</p>
+                <p className="text-sm font-bold text-emerald-700">{collectionByMetodeData.length}</p>
+              </div>
+            </div>
+
+            <div className="h-[370px] min-h-[300px] flex-1 p-3 sm:p-4">
+              {collectionByMetodeLoading ? (
+                <div className="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-emerald-100 bg-emerald-50/40">
+                  <span className="h-7 w-7 animate-spin rounded-full border-[3px] border-emerald-100 border-t-emerald-600" />
+                  <p className="mt-3 text-xs font-semibold text-slate-500">Memuat data collection...</p>
+                </div>
+              ) : collectionByMetodeData.length > 0 ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={collectionByMetodeData} margin={{ top: 24, right: 12, left: 4, bottom: 42 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e8eef5" />
+                    <XAxis
+                      dataKey="name"
+                      interval={0}
+                      angle={-18}
+                      textAnchor="end"
+                      height={62}
+                      tick={{ fontSize: 9, fill: '#64748b', fontWeight: 600 }}
+                      axisLine={{ stroke: '#dbe4ef' }}
+                      tickLine={false}
+                    />
+                    <YAxis tick={{ fontSize: 9, fill: '#94a3b8' }} axisLine={false} tickLine={false} tickFormatter={formatShortRupiah} width={62} />
+                    <Tooltip content={<CustomTooltip />} formatter={(value) => [formatRupiah(value), 'Collection']} cursor={{ fill: '#ecfdf5', opacity: 0.7 }} />
+                    <Bar dataKey="collection" name="Collection" radius={[8, 8, 0, 0]} maxBarSize={58}>
+                      {collectionByMetodeData.map((entry, index) => (
+                        <Cell key={`metode-${entry.name}-${index}`} fill={['#0f9f78', '#2563eb', '#8b5cf6', '#f59e0b', '#06b6d4', '#f43f5e'][index % 6]} />
+                      ))}
+                      <LabelList dataKey="collection" position="top" formatter={formatShortRupiah} style={{ fontSize: 8, fill: '#475569', fontWeight: 700 }} />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 text-center">
+                  <FaMoneyBillWave className="mb-3 text-2xl text-slate-300" />
+                  <p className="text-xs font-semibold text-slate-500">Data collection belum tersedia</p>
+                </div>
+              )}
+            </div>
+          </section>
+
+        </div>
+
         <DetailPiutangTable
           data={detailRows}
           page={detailPage}
