@@ -1268,6 +1268,7 @@ const Dashboard = () => {
           billingNo: item?.billing_no ?? item?.billingNo ?? '',
           descSalesOffice: item?.nama_cabang ?? item?.ur_ref ?? item?.desc_s_office ?? item?.sales_office ?? '',
           principal: item?.nama_principle ?? item?.principal_name ?? item?.principle ?? '',
+          nama_principle: item?.nama_principle ?? '',
           namaProduk: item?.nama_produk ?? item?.text_material ?? item?.namaProduk ?? '',
           customer: item?.customer ?? item?.name_bill_to ?? item?.customer_name ?? '',
           channel: item?.channel ?? item?.desc_cust_grp4 ?? '',
@@ -2973,14 +2974,15 @@ const Dashboard = () => {
         </div>
 
         <div className="max-h-[480px] overflow-auto">
-          <table className="w-full min-w-[1200px] border-collapse text-[11px]">
+          <table className="w-full min-w-[1300px] border-collapse text-[11px]">
             <thead className="sticky top-0 z-20">
               <tr className="bg-[#f1f6fd] text-[#17345d]">
                 <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-center font-extrabold">No</th>
                 <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Cabang</th>
                 <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Customer</th>
                 <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Channel</th>
-                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-right font-extrabold">Total Piutang</th>
+                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Principal</th>
+                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-right font-extrabold">Saldo Piutang</th>
                 {agingColumns.map((column) => (
                   <th key={column.label} className="whitespace-nowrap border-b border-r border-[#dfe8f3] px-3 py-3 text-right font-extrabold">
                     {column.label}
@@ -2992,14 +2994,14 @@ const Dashboard = () => {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={12} className="px-4 py-14 text-center font-semibold text-blue-600">
+                  <td colSpan={13} className="px-4 py-14 text-center font-semibold text-blue-600">
                     <span className="mr-2 inline-block h-4 w-4 animate-spin rounded-full border-2 border-blue-100 border-t-blue-600 align-middle" />
                     Memuat data...
                   </td>
                 </tr>
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={12} className="px-4 py-14 text-center text-slate-400">
+                  <td colSpan={13} className="px-4 py-14 text-center text-slate-400">
                     Tidak ada data Detail Piutang
                   </td>
                 </tr>
@@ -3016,6 +3018,7 @@ const Dashboard = () => {
                       <td className="whitespace-nowrap border-b border-r border-[#e5edf6] px-3 py-3 font-medium text-slate-700">{row.descSalesOffice || '-'}</td>
                       <td className="border-b border-r border-[#e5edf6] px-3 py-3 font-medium text-slate-700">{row.customer || '-'}</td>
                       <td className="whitespace-nowrap border-b border-r border-[#e5edf6] px-3 py-3 text-slate-600">{row.channel || '-'}</td>
+                      <td className="whitespace-nowrap border-b border-r border-[#e5edf6] px-3 py-3 text-slate-700">{row.nama_principle || '-'}</td>
                       <td className="whitespace-nowrap border-b border-r border-[#e5edf6] px-3 py-3 text-right font-bold text-[#173f79]">
                         {formatRupiah(rowTotal)}
                       </td>
@@ -3032,7 +3035,7 @@ const Dashboard = () => {
 
             <tfoot className="sticky bottom-0 z-20">
               <tr className="bg-[#e5efff] text-[#103b78] shadow-[0_-2px_7px_rgba(15,55,105,0.08)]">
-                <td colSpan={4} className="border-t border-r border-[#cbdcf2] px-4 py-3 font-extrabold">Total</td>
+                <td colSpan={5} className="border-t border-r border-[#cbdcf2] px-4 py-3 font-extrabold">Total</td>
                 <td className="whitespace-nowrap border-t border-r border-[#cbdcf2] px-3 py-3 text-right font-extrabold">
                   {formatRupiah(Number(summary?.total_outstanding ?? summary?.totalOutstanding ?? 0))}
                 </td>
