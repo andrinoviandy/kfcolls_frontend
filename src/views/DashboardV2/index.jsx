@@ -631,6 +631,8 @@ const Dashboard = () => {
     { name: 'Segera JTO', value: 0 },
     { name: 'Sudah JTO', value: 0 },
   ]);
+  // Total saldo diambil langsung dari field total_saldo API.
+  const [totalSaldoJatuhTempoApi, setTotalSaldoJatuhTempoApi] = useState(0);
   const [agingPiutangApiData, setAgingPiutangApiData] = useState(
     agingLabels.map((label) => ({ label, value: 0, percentage: 0 }))
   );
@@ -752,7 +754,6 @@ const Dashboard = () => {
         if (response?.status === false) throw new Error(response?.message || 'Gagal mengambil Summary Piutang');
         if (active) {
           setSummaryApiData(response);
-          updateCardLoading("salesSummary", false);
         }
       } catch (error) {
         console.error('ERROR API getSummaryPiutangDashboard:', error);
@@ -848,16 +849,30 @@ const Dashboard = () => {
     };
 
     const loadSalesOpenInvoice = async () => {
+      // Keenam KPI tetap loading sampai endpoint Sales & Open Invoice
+      // benar-benar mengembalikan response.
       updateCardLoading("salesSummary", true);
       try {
-        const response = await storeSchema.actions.getSalesOpenInvoiceDashboard(payload);
-        if (response?.status === false) throw new Error(response?.message || 'Gagal mengambil Sales & Open Invoice');
-        if (active) setSalesOpenInvoiceApiData(response);
+        const action = storeSchema.actions.getSalesOpenInvoiceDashboard;
+        if (typeof action !== 'function') {
+          throw new Error('Action getSalesOpenInvoiceDashboard belum tersedia');
+        }
+
+        const response = await action(payload);
+
+        if (response?.status === false) {
+          throw new Error(response?.message || 'Gagal mengambil Sales & Open Invoice');
+        }
+
+        if (active) {
+          setSalesOpenInvoiceApiData(response);
+          updateCardLoading("salesSummary", false);
+        }
       } catch (error) {
         console.error('ERROR API getSalesOpenInvoiceDashboard:', error);
         if (active) setSalesOpenInvoiceApiData(null);
-      } finally {
-        if (active) updateCardLoading("salesSummary", false);
+        // Jika request belum mengembalikan response (misalnya koneksi gagal
+        // atau masih pending), loading tidak dihentikan.
       }
     };
 
@@ -1066,6 +1081,7 @@ const Dashboard = () => {
           { name: 'Segera JTO', value: 0 },
           { name: 'Sudah JTO', value: 0 },
         ]);
+        setTotalSaldoJatuhTempoApi(0);
         updateCardLoading("saldoJatuhTempo", false);
         return;
       }
@@ -1076,7 +1092,18 @@ const Dashboard = () => {
           throw new Error(response?.message || 'Gagal mengambil Saldo Akhir by Jatuh Tempo');
         }
 
-        const body = response?.data?.data ?? response?.data ?? response;
+        // Mendukung response Axios maupun response yang sudah berupa payload API.
+        // Payload endpoint: { total_saldo, data: [{ name, value }, ...] }.
+        const responseBody = response?.data ?? response;
+        const body = responseBody?.total_saldo !== undefined
+          ? responseBody
+          : responseBody?.data?.total_saldo !== undefined
+            ? responseBody.data
+            : responseBody?.data ?? responseBody;
+
+        // Total saldo diambil dari properti total_saldo pada payload API.
+        const totalSaldo = Number(body?.total_saldo ?? body?.totalSaldo ?? 0) || 0;
+
         let rows = Array.isArray(body)
           ? body
           : Array.isArray(body?.list_data)
@@ -1098,7 +1125,7 @@ const Dashboard = () => {
         const normalizeCategory = (value) => String(value ?? '').trim().toUpperCase();
         const getAmount = (item) => Number(
           item?.value ?? item?.saldo ?? item?.total_outstanding ??
-          item?.total_saldo ?? item?.outstanding ?? item?.jumlah ?? 0
+          item?.outstanding ?? item?.jumlah ?? 0
         ) || 0;
 
         if (rows) {
@@ -1124,7 +1151,10 @@ const Dashboard = () => {
           result[2].value = Number(body.sudah_jto ?? body.sudahJTO ?? body.saldo_sudah_jto ?? body.overdue ?? 0) || 0;
         }
 
-        if (active) setSaldoJatuhTempoApiData(result);
+        if (active) {
+          setSaldoJatuhTempoApiData(result);
+          setTotalSaldoJatuhTempoApi(totalSaldo);
+        }
       } catch (error) {
         console.error('ERROR API getSaldoAkhirJatuhTempoDashboard:', error);
         if (active) {
@@ -1133,6 +1163,7 @@ const Dashboard = () => {
             { name: 'Segera JTO', value: 0 },
             { name: 'Sudah JTO', value: 0 },
           ]);
+          setTotalSaldoJatuhTempoApi(0);
         }
       } finally {
         if (active) updateCardLoading("saldoJatuhTempo", false);
@@ -1662,16 +1693,8 @@ const Dashboard = () => {
 
   const saldoJatuhTempoData = saldoJatuhTempoApiData;
 
-  const totalSaldoJatuhTempo =
-    useMemo(() => {
-
-      return saldoJatuhTempoData.reduce(
-        (sum, item) =>
-          sum + item.value,
-        0
-      );
-
-    }, [saldoJatuhTempoData]);
+  // Menggunakan total_saldo dari API getSaldoAkhirJatuhTempoDashboard.
+  const totalSaldoJatuhTempo = totalSaldoJatuhTempoApi;
 
 
   /* =======================================================
@@ -3360,7 +3383,7 @@ const Dashboard = () => {
 
   const totalChannelOutstanding = channelDonutRows.reduce((sum, row) => sum + row.value, 0);
   const totalAgingOutstanding = agingChartRows.reduce((sum, row) => sum + row.value, 0);
-  const totalStatusOutstanding = statusJtoChartRows.reduce((sum, row) => sum + row.value, 0);
+  const totalStatusOutstanding = totalSaldoJatuhTempo;
 
   const insightItems = [
     {
@@ -3608,7 +3631,7 @@ const Dashboard = () => {
               </svg>
             </div>
           ))}
-          <DashboardCardLoading loading={cardLoading.salesSummary || cardLoading.card1} />
+          <DashboardCardLoading loading={cardLoading.salesSummary} />
         </section>
 
         {/* BARIS UTAMA: STATUS AGING, TREND, OUTSTANDING CHANNEL */}
@@ -3632,7 +3655,7 @@ const Dashboard = () => {
                 </ResponsiveContainer>
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                   <span className="text-[9px] font-bold uppercase tracking-wide text-slate-400">Total Saldo</span>
-                  <span className="text-base font-extrabold text-[#16345e]">{formatShortRupiah(totalStatusOutstanding || summary.saldoPiutang)}</span>
+                  <span className="text-base font-extrabold text-[#16345e]">{formatShortRupiah(totalStatusOutstanding)}</span>
                 </div>
               </div>
               <div className="w-full space-y-3">
