@@ -3001,13 +3001,13 @@ const Dashboard = () => {
             <thead className="sticky top-0 z-20">
               <tr className="bg-[#f1f6fd] text-[#17345d]">
                 <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-center font-extrabold">No</th>
-                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Cabang</th>
-                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Customer</th>
-                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Channel</th>
-                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-left font-extrabold">Principal</th>
-                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-right font-extrabold">Total Piutang</th>
+                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-center font-extrabold">Cabang</th>
+                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-center font-extrabold">Customer</th>
+                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-center font-extrabold">Channel</th>
+                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-center font-extrabold">Principal</th>
+                <th className="border-b border-r border-[#dfe8f3] px-3 py-3 text-center font-extrabold">Total Piutang</th>
                 {agingColumns.map((column) => (
-                  <th key={column.label} className="whitespace-nowrap border-b border-r border-[#dfe8f3] px-3 py-3 text-right font-extrabold">
+                  <th key={column.label} className="whitespace-nowrap border-b border-r border-[#dfe8f3] px-3 py-3 text-center font-extrabold">
                     {column.label}
                   </th>
                 ))}
@@ -3034,7 +3034,7 @@ const Dashboard = () => {
                   const rowTotal = agingValues.reduce((sum, value) => sum + (Number(value) || 0), 0);
 
                   return (
-                    <tr key={row.id ?? `${row.descSalesOffice}-${row.customer}-${index}`} className="transition-colors hover:bg-[#f5f9ff]">
+                    <tr key={row.id ?? `${row.descSalesOffice}-${row.customer}-${index}`} className="transition-colors hover:bg-[#f5f9ff] text-nowrap">
                       <td className="border-b border-r border-[#e5edf6] px-3 py-3 text-center text-slate-500">
                         {((page - 1) * pageSize) + index + 1}
                       </td>
@@ -3901,21 +3901,21 @@ const Dashboard = () => {
                     <tr>
                       <th
                         rowSpan={2}
-                        className="px-3 py-2 text-left border-r border-slate-200 whitespace-nowrap bg-slate-50"
+                        className="px-3 py-2 text-center border-r border-slate-200 whitespace-nowrap bg-slate-50"
                       >
                         Channel
                       </th>
 
                       <th
                         rowSpan={2}
-                        className="px-3 py-3 text-right font-extrabold tracking-wide text-slate-600 border-r border-b border-slate-200 whitespace-nowrap bg-slate-100"
+                        className="px-3 py-3 text-center font-extrabold tracking-wide text-slate-600 border-r border-b border-slate-200 whitespace-nowrap bg-slate-100"
                       >
                         TOTAL
                       </th>
 
                       <th
                         rowSpan={2}
-                        className="px-3 py-3 text-right font-extrabold tracking-wide text-slate-600 border-r border-b border-slate-200 whitespace-nowrap bg-slate-100"
+                        className="px-3 py-3 text-center font-extrabold tracking-wide text-slate-600 border-r border-b border-slate-200 whitespace-nowrap bg-slate-100"
                       >
                         %
                       </th>
@@ -3936,7 +3936,7 @@ const Dashboard = () => {
 
                       <th
                         rowSpan={2}
-                        className="px-3 py-2 text-right border-r border-slate-200 whitespace-nowrap bg-slate-50"
+                        className="px-3 py-2 text-center border-r border-slate-200 whitespace-nowrap bg-slate-50"
                       >
                         &lt; 2024
                         <br />
@@ -3945,7 +3945,7 @@ const Dashboard = () => {
 
                       <th
                         rowSpan={2}
-                        className="px-3 py-2 text-right whitespace-nowrap bg-slate-50"
+                        className="px-3 py-2 text-center whitespace-nowrap bg-slate-50"
                       >
                         % SDH
                         <br />
@@ -3955,25 +3955,25 @@ const Dashboard = () => {
 
                     <tr>
                       <th
-                        className="px-3 py-2 text-right font-bold text-blue-800 border-r border-b border-blue-100 bg-blue-50 whitespace-nowrap"
+                        className="px-3 py-2 text-center font-bold text-blue-800 border-r border-b border-blue-100 bg-blue-50 whitespace-nowrap"
                       >
                         BLM JTO
                       </th>
 
                       <th
-                        className="px-3 py-2 text-right font-bold text-rose-700 border-r border-b border-rose-100 bg-rose-50 whitespace-nowrap"
+                        className="px-3 py-2 text-center font-bold text-rose-700 border-r border-b border-rose-100 bg-rose-50 whitespace-nowrap"
                       >
                         SDH JTO
                       </th>
 
                       <th
-                        className="px-3 py-2 text-right font-bold text-violet-800 border-r border-b border-violet-100 bg-violet-50 whitespace-nowrap"
+                        className="px-3 py-2 text-center font-bold text-violet-800 border-r border-b border-violet-100 bg-violet-50 whitespace-nowrap"
                       >
                         BLM JTO
                       </th>
 
                       <th
-                        className="px-3 py-2 text-right font-bold text-rose-700 border-r border-b border-rose-100 bg-rose-50 whitespace-nowrap"
+                        className="px-3 py-2 text-center font-bold text-rose-700 border-r border-b border-rose-100 bg-rose-50 whitespace-nowrap"
                       >
                         SDH JTO
                       </th>
