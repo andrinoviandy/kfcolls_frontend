@@ -3664,7 +3664,7 @@ const TableBayarFaktur = ({
                 </button>
               </>
             )}
-            {loginAccess?.role_id !== '06' && (
+            {!['06', '04', '01'].includes(loginAccess?.role_id) && (
               <button type="button" onClick={openBiayaLain} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800 transition shadow-sm whitespace-nowrap">
                 <FaFileInvoiceDollar /> Biaya Lain
               </button>
