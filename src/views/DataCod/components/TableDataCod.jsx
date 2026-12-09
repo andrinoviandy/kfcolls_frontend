@@ -38,6 +38,7 @@ const TableDataCod = ({
   const [limit, setLimit] = useState(10);
   const [totalData, setTotalData] = useState(0);
   const [totalPage, setTotalPage] = useState(0);
+  const [summary, setSummary] = useState({ total_cod_hari_ini: 0 });
   const [loading, setLoading] = useState(false);
 
   const [selectedData, setSelectedData] = useState(null);
@@ -84,6 +85,12 @@ const TableDataCod = ({
       }
 
       const responseData = response?.data || {};
+      setSummary({
+        total_cod_hari_ini: Number(
+          responseData?.summary?.total_cod_hari_ini || 0
+        ),
+      });
+
       const listData =
         responseData?.list_data ||
         responseData?.listData ||
@@ -155,6 +162,7 @@ const TableDataCod = ({
     } catch (error) {
       console.error("ERROR GET LIST DATA COD:", error);
       setData([]);
+      setSummary({ total_cod_hari_ini: 0 });
       setTotalData(0);
       setTotalPage(0);
     } finally {
@@ -394,11 +402,6 @@ const TableDataCod = ({
 
   const endIndex = Math.min(currentPage * limit, totalData);
 
-  const summaryNominal = data.reduce(
-    (total, item) => total + Number(item?.nominal_billing || 0),
-    0
-  );
-
   return (
     <div className="w-full">
       {/* ================================================= */}
@@ -409,10 +412,10 @@ const TableDataCod = ({
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs text-gray-500 mb-1">
-                Total Penjualan COD Hari Ini
+                Total COD Hari Ini
               </p>
               <p className="text-xl font-bold text-gray-800">
-                {formatCurrency(summaryNominal)}
+                {formatCurrency(summary.total_cod_hari_ini)}
               </p>
               <p className="text-[10px] text-blue-600 mt-1">
                 {totalData} Billing
