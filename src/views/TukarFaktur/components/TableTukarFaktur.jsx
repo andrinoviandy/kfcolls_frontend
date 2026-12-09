@@ -35,6 +35,7 @@ import ReactPaginate from "react-paginate";
 import Select, { components as selectComponents } from "react-select";
 import { swal } from "global/helper/swal";
 import storeSchema from "global/store";
+import { useLocation } from "react-router-dom";
 
 
 // =====================================================
@@ -244,12 +245,15 @@ const TableTukarFaktur = ({
   // STATE
   // ===================================================
 
+  const location = useLocation();
+  const notificationNoBilling = location.state?.no_billing || "";
+
   const [tableData, setTableData] = useState([]);
   const [summaryData, setSummaryData] = useState({ total: 0, belum: 0, sudah: 0 });
   const [totalData, setTotalData] = useState(0);
   const [totalPage, setTotalPage] = useState(0);
-  const [keyword, setKeyword] = useState("");
-  const [searchKeyword, setSearchKeyword] = useState("");
+  const [keyword, setKeyword] = useState(notificationNoBilling);
+  const [searchKeyword, setSearchKeyword] = useState(notificationNoBilling);
   const [filterCabang, setFilterCabang] = useState([]);
   const [filterCustomer, setFilterCustomer] = useState([]);
   const [selectedStatusTukar, setSelectedStatusTukar] = useState("ALL");

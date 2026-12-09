@@ -29,6 +29,7 @@ import {
   FaSyncAlt,
 } from "react-icons/fa";
 import ReactPaginate from "react-paginate";
+import { useLocation } from "react-router-dom";
 import Select, {
   components as selectComponents,
 } from "react-select";
@@ -314,11 +315,14 @@ const TableVerifikasiPembayaran = ({
   const [totalPage, setTotalPage] =
     useState(0);
 
+  const location = useLocation();
+  const notificationNoBilling = location.state?.no_billing || "";
+
   const [keyword, setKeyword] =
-    useState("");
+    useState(notificationNoBilling);
 
   const [searchKeyword, setSearchKeyword] =
-    useState("");
+    useState(notificationNoBilling);
 
   const [filterCabang, setFilterCabang] =
     useState([]);

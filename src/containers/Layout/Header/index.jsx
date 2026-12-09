@@ -477,9 +477,10 @@ const Header = () => {
 
         navigation(
           data?.kegiatan ===
-            "TUKAR_FAKTUR"
-            ? "/tukar-faktur"
-            : "/bayar-faktur",
+            "SALES_TUKAR_FAKTUR"
+            ? "/verifikasi-tukar-faktur"
+            : data?.kegiatan === "SALES_PEMBAYARAN_FAKTUR" ? "/verifikasi-pembayaran" : ["VERIFIKASI_TUKAR_FAKTUR", "TUKAR_FAKTUR"].includes(data?.kegiatan) 
+            ? "/tukar-faktur" : "/bayar-faktur",
           {
             state: {
 
@@ -487,9 +488,10 @@ const Header = () => {
 
               project:
                 data?.kegiatan ===
-                  "TUKAR_FAKTUR"
-                  ? "Tukar Faktur"
-                  : "Bayar Faktur",
+            "SALES_TUKAR_FAKTUR"
+            ? "Verifikasi Tukar Faktur"
+            : data?.kegiatan === "SALES_PEMBAYARAN_FAKTUR" ? "Verifikasi Pembayaran" : ["VERIFIKASI_TUKAR_FAKTUR", "TUKAR_FAKTUR"].includes(data?.kegiatan) 
+            ? "Tukar Faktur" : "Bayar Faktur",
 
               no_billing:
                 data?.no_billing,
@@ -1053,11 +1055,9 @@ const Header = () => {
 
                               <button
                                 type="button"
-                                // onClick={() =>
-                                //   handleFlag(
-                                //     item
-                                //   )
-                                // }
+                                onClick={() =>
+                                  handleFlag(item)
+                                }
                                 className={`
                                 w-full
                                 text-left
