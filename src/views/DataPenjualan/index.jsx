@@ -218,7 +218,7 @@ const DataPenjualan = () => {
 
             {/* UPLOAD */}
 
-            {/* <button
+            <button
               type="button"
               onClick={
                 handleUpload
@@ -240,7 +240,7 @@ const DataPenjualan = () => {
 
               Upload Penjualan
 
-            </button> */}
+            </button>
 
 
             {/* TAMBAH */}
