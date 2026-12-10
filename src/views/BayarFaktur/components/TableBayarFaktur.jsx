@@ -268,6 +268,7 @@ const getHistoryPembayaran = (item) => {
       const tanggalVerifikasi = firstValue(row, "tanggal_verifikasi", "verification_date", "verified_at");
       const keterangan = firstValue(row, "keterangan") || "-";
       const created_by = firstValue(row, "created_by") || "-";
+      const role_user = firstValue(row, "role_user") || "-";
 
       result.push({
         id: row?.id ?? row?.pembayaran_id ?? `${source}-${index}`,
@@ -278,6 +279,7 @@ const getHistoryPembayaran = (item) => {
         tanggal_verifikasi: tanggalVerifikasi,
         keterangan,
         created_by,
+        role_user,
         source,
       });
     });
@@ -1606,9 +1608,9 @@ const TableBayarFaktur = ({
 
     // Gunakan cache berdasarkan no_billing agar billing yang sama
     // tidak perlu meminta history berulang kali.
-    if (Object.prototype.hasOwnProperty.call(historyPembayaranByBilling, noBilling)) {
-      return;
-    }
+    // if (Object.prototype.hasOwnProperty.call(historyPembayaranByBilling, noBilling)) {
+    //   return;
+    // }
 
     if (loadingHistoryPembayaran[noBilling]) return;
 
@@ -4821,6 +4823,9 @@ const TableBayarFaktur = ({
                                               <th className="px-4 py-3 text-left font-semibold text-gray-600 whitespace-nowrap">
                                                 Verifikator Terakhir
                                               </th>
+                                              <th className="px-4 py-3 text-left font-semibold text-gray-600 whitespace-nowrap">
+                                                Role Verifikator
+                                              </th>
                                               <th className="px-4 py-3 text-right font-semibold text-gray-600 whitespace-nowrap">
                                                 Nominal
                                               </th>
@@ -4861,6 +4866,9 @@ const TableBayarFaktur = ({
                                                   </td>
                                                   <td className="px-4 py-3 whitespace-nowrap text-gray-700">
                                                     {history?.created_by}
+                                                  </td>
+                                                  <td className="px-4 py-3 whitespace-nowrap text-gray-700">
+                                                    {history?.role_user}
                                                   </td>
                                                   <td className="px-4 py-3 whitespace-nowrap text-right font-semibold text-green-600">
                                                     {formatRupiah(history?.nominal || 0)}
