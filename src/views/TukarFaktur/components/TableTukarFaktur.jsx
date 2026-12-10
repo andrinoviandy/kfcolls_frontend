@@ -248,6 +248,10 @@ const TableTukarFaktur = ({
   const location = useLocation();
   const notificationNoBilling = location.state?.no_billing || "";
 
+  const canUseTukarFakturAction = (item) =>
+    loginAccess?.role_id !== "04" ||
+    String(item?.status_verifikasi_faktur || "").toUpperCase() === "DITERIMA";
+
   const [tableData, setTableData] = useState([]);
   const [summaryData, setSummaryData] = useState({ total: 0, belum: 0, sudah: 0 });
   const [totalData, setTotalData] = useState(0);
@@ -561,6 +565,7 @@ const TableTukarFaktur = ({
   const selectedFakturList = Object.values(selectedRowData).filter(
     (item) =>
       selectedIds.includes(getId(item)) &&
+      canUseTukarFakturAction(item) &&
       (
         getStatus(item) === "BELUM_DITUKAR" ||
         item?.status_verifikasi_tukar === "DITOLAK"
@@ -571,6 +576,7 @@ const TableTukarFaktur = ({
   const selectedFakturKembaliList = Object.values(selectedRowData).filter(
     (item) =>
       selectedIds.includes(getId(item)) &&
+      canUseTukarFakturAction(item) &&
       getStatus(item) === "BELUM_DITUKAR"
   );
 
@@ -631,6 +637,8 @@ const TableTukarFaktur = ({
   // ===================================================
 
   const openTukarFaktur = (faktur) => {
+    if (!canUseTukarFakturAction(faktur)) return;
+
     setSelectedFaktur(faktur);
     setSelectedIds([getId(faktur)]);
     setSelectedRowData({ [getId(faktur)]: faktur });
@@ -649,16 +657,22 @@ const TableTukarFaktur = ({
 
   const selectableData = tableData.filter(
     (item) =>
-      getStatus(item) === "BELUM_DITUKAR" ||
-      item?.status_verifikasi_tukar === "DITOLAK" ||
-      item?.status_verifikasi_tukar === "MENUNGGU_VERIFIKASI"
+      canUseTukarFakturAction(item) &&
+      (
+        getStatus(item) === "BELUM_DITUKAR" ||
+        item?.status_verifikasi_tukar === "DITOLAK" ||
+        item?.status_verifikasi_tukar === "MENUNGGU_VERIFIKASI"
+      )
   );
   const toggleSelectFaktur = (faktur) => {
     const id = getId(faktur);
     const canSelect =
-      getStatus(faktur) === "BELUM_DITUKAR" ||
-      faktur?.status_verifikasi_tukar === "DITOLAK" ||
-      faktur?.status_verifikasi_tukar === "MENUNGGU_VERIFIKASI";
+      // canUseTukarFakturAction(faktur) &&
+      (
+        getStatus(faktur) === "BELUM_DITUKAR" ||
+        faktur?.status_verifikasi_tukar === "DITOLAK" ||
+        faktur?.status_verifikasi_tukar === "MENUNGGU_VERIFIKASI"
+      );
     if (!id || !canSelect) return;
     if (selectedIds.includes(id)) {
       const nextIds = selectedIds.filter((x) => x !== id);
@@ -733,7 +747,7 @@ const TableTukarFaktur = ({
 
   const openFakturKembali = (faktur = null) => {
     const list = faktur
-      ? (getStatus(faktur) === "BELUM_DITUKAR" ? [faktur] : [])
+      ? (canUseTukarFakturAction(faktur) && getStatus(faktur) === "BELUM_DITUKAR" ? [faktur] : [])
       : selectedFakturKembaliList;
 
     if (!list.length) {
@@ -787,7 +801,9 @@ const TableTukarFaktur = ({
 
     if (!modeVerifikasiFaktur) {
       const fakturBelumDitukar = fakturTerpilih.filter(
-        (item) => getStatus(item) === "BELUM_DITUKAR"
+        (item) =>
+          canUseTukarFakturAction(item) &&
+          getStatus(item) === "BELUM_DITUKAR"
       );
 
       if (fakturBelumDitukar.length !== fakturTerpilih.length) {
@@ -983,8 +999,11 @@ const TableTukarFaktur = ({
   const handleTukarFaktur = async () => {
     const fakturTerpilih = selectedFakturList.filter(
       (item) =>
-        getStatus(item) === "BELUM_DITUKAR" ||
-        item?.status_verifikasi_tukar === "DITOLAK"
+        canUseTukarFakturAction(item) &&
+        (
+          getStatus(item) === "BELUM_DITUKAR" ||
+          item?.status_verifikasi_tukar === "DITOLAK"
+        )
     );
 
     if (fakturTerpilih.length === 0) {
@@ -1144,12 +1163,36 @@ const TableTukarFaktur = ({
   };
 
   const renderAction = (faktur) => {
+    const canUseTukarFaktur = canUseTukarFakturAction(faktur);
     const sudahDitukar = faktur.status === "SUDAH_DITUKAR";
     const ditolak = faktur.status_verifikasi_tukar === "DITOLAK";
     const checked = selectedIds.includes(faktur.id);
 
     return (
       <div className="flex items-center gap-2 whitespace-nowrap">
+        {faktur.status_verifikasi_tukar === "MENUNGGU_VERIFIKASI" && (
+          <button
+            type="button"
+            onClick={() => openVerifikasiFaktur(faktur)}
+            className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-full border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100 transition whitespace-nowrap"
+            title="Verifikasi Faktur"
+          >
+            {faktur?.status_verifikasi_faktur === "DITERIMA" ? (
+              <div className="flex items-center gap-1">
+                <FaCheckCircle size={14} className="text-green-500" /> Diterima
+              </div>
+            ) : faktur?.status_verifikasi_faktur === "DITOLAK" ? (
+              <div className="flex items-center gap-1">
+                <FaTimesCircle size={14} className="text-red-500" /> Ditolak
+              </div>
+            ) : (
+              <>
+                <FaCheckCircle size={14} className="text-green-500" /> / <FaTimesCircle size={14} className="text-red-500" />
+              </>
+            )}
+          </button>
+        )}
+
         {(!sudahDitukar || ditolak || faktur.status_verifikasi_tukar === "MENUNGGU_VERIFIKASI") && (
           <label
             className={`flex items-center justify-center w-9 h-9 rounded-full border cursor-pointer transition ${checked
@@ -1168,7 +1211,7 @@ const TableTukarFaktur = ({
           </label>
         )}
 
-        {(!sudahDitukar || ditolak) && (
+        {canUseTukarFaktur && (!sudahDitukar || ditolak) && (
           <button
             type="button"
             onClick={() => openTukarFaktur(faktur)}
@@ -1179,7 +1222,7 @@ const TableTukarFaktur = ({
           </button>
         )}
 
-        {!sudahDitukar && (
+        {canUseTukarFaktur && !sudahDitukar && (
           <button
             type="button"
             onClick={() => openFakturKembali(faktur)}
@@ -1191,16 +1234,6 @@ const TableTukarFaktur = ({
           </button>
         )}
 
-        {faktur.status_verifikasi_tukar === "MENUNGGU_VERIFIKASI" && (
-          <button
-            type="button"
-            onClick={() => openVerifikasiFaktur(faktur)}
-            className="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-full border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100 transition whitespace-nowrap"
-            title="Verifikasi Faktur"
-          >
-            <FaCheckCircle size={14} className="text-green-500" />/<FaTimesCircle size={14} className="text-red-500" />
-          </button>
-        )}
       </div>
     );
   };
@@ -1821,7 +1854,7 @@ const TableTukarFaktur = ({
             <button
               type="button"
               onClick={openBulkTukarFaktur}
-              disabled={selectedIds.length === 0}
+              disabled={selectedFakturList.length === 0}
               className="
             inline-flex
             items-center
@@ -1843,7 +1876,7 @@ const TableTukarFaktur = ({
           "
             >
               <FaExchangeAlt />
-              Tukar {selectedIds.length > 0 ? `${selectedIds.length} Faktur` : "Faktur"}
+              Tukar {selectedFakturList.length > 0 ? `${selectedFakturList.length} Faktur` : "Faktur"}
             </button>
           </div>
         </div>

@@ -511,6 +511,10 @@ const TableBayarFaktur = ({
   const location = useLocation();
   const notificationNoBilling = location.state?.no_billing || "";
 
+  const canUseFakturPaymentAction = (item) =>
+    loginAccess?.role_id !== "04" ||
+    String(item?.status_verifikasi_faktur || "").toUpperCase() === "DITERIMA";
+
   const [allData, setAllData] = useState([]);
   const [summaryData, setSummaryData] = useState({
     total_faktur: 0,
@@ -1458,7 +1462,16 @@ const TableBayarFaktur = ({
 
   const selectedPayableInvoiceList = allData.filter(
     (item) =>
-      selectedIds.includes(item.id) && isPayableInvoice(item)
+      selectedIds.includes(item.id) &&
+      canUseFakturPaymentAction(item) &&
+      isPayableInvoice(item)
+  );
+
+  const selectedFakturKembaliActionList = allData.filter(
+    (item) =>
+      selectedIds.includes(item.id) &&
+      canUseFakturPaymentAction(item) &&
+      !hasPendingVerifikasiPembayaran(item)
   );
 
   const selectedVerifikasiFakturList = allData.filter(
@@ -1658,7 +1671,9 @@ const TableBayarFaktur = ({
       data
         ? [data]
         : allData.filter((item) => selectedIds.includes(item.id))
-    ).filter(isPayableInvoice);
+    ).filter(
+      (item) => canUseFakturPaymentAction(item) && isPayableInvoice(item)
+    );
 
     // Faktur dengan saldo piutang 0 atau sudah lunas tidak dapat dibayar kembali.
     if (!selectedPaymentData.length) {
@@ -2488,6 +2503,8 @@ const TableBayarFaktur = ({
   const openPartialPayment = async (
     data = null
   ) => {
+    if (data && !canUseFakturPaymentAction(data)) return;
+
     const customerId = data?.customer_id ? data.customer_id : "";
     setPartialPaymentAmount("");
     setPartialPaymentFile(null);
@@ -3295,9 +3312,11 @@ const TableBayarFaktur = ({
   // ===================================================
 
   const openFakturKembali = async (faktur = null) => {
-    const selectedList = faktur
-      ? [faktur]
-      : allData.filter((item) => selectedIds.includes(item.id));
+    const selectedList = (
+      faktur
+        ? [faktur]
+        : allData.filter((item) => selectedIds.includes(item.id))
+    ).filter(canUseFakturPaymentAction);
     // Faktur Kembali tidak dapat diproses jika masih ada verifikasi pembayaran yang menunggu.
     const list = selectedList.filter((item) => !hasPendingVerifikasiPembayaran(item));
     const invalidList = selectedList.filter((item) => hasPendingVerifikasiPembayaran(item));
@@ -3946,10 +3965,11 @@ const TableBayarFaktur = ({
             </button>
 
 
-            <button
-              type="button"
-              onClick={() => openFakturKembali()}
-              className="
+            {selectedFakturKembaliActionList.length > 0 && (
+              <button
+                type="button"
+                onClick={() => openFakturKembali()}
+                className="
                 inline-flex
                 items-center
                 gap-2
@@ -3964,10 +3984,11 @@ const TableBayarFaktur = ({
                 hover:bg-orange-100
                 transition
               "
-            >
-              <FaUndoAlt />
-              Faktur Kembali ({selectedIds.length})
-            </button>
+              >
+                <FaUndoAlt />
+                Faktur Kembali ({selectedFakturKembaliActionList.length})
+              </button>
+            )}
 
             <button
               type="button"
@@ -3979,13 +4000,14 @@ const TableBayarFaktur = ({
               Verifikasi {selectedVerifikasiFakturList.length > 0 ? `${selectedVerifikasiFakturList.length} Faktur` : "Faktur"}
             </button>
 
-            <button
-              type="button"
-              onClick={() =>
-                openPayment()
-              }
-              disabled={selectedPayableInvoiceList.length === 0}
-              className="
+            {selectedPayableInvoiceList.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  openPayment()
+                }
+                disabled={selectedPayableInvoiceList.length === 0}
+                className="
                 inline-flex
                 items-center
                 gap-2
@@ -4002,17 +4024,17 @@ const TableBayarFaktur = ({
                 disabled:cursor-not-allowed
                 disabled:opacity-40
               "
-            >
+              >
 
-              <FaMoneyBillWave />
+                <FaMoneyBillWave />
 
-              Bayar Faktur (
-              {
-                selectedPayableInvoiceList.length
-              }
-              )
-
-            </button>
+                Bayar Faktur (
+                {
+                  selectedPayableInvoiceList.length
+                }
+                )
+              </button>
+            )}
 
           </div>
 
@@ -4262,7 +4284,31 @@ const TableBayarFaktur = ({
 
                                             <div className="flex items-center justify-center gap-2">
 
-                                              {hasPenagih && !hasPendingVerifikasiPembayaran(v) && (
+                                              {getStatusVerifikasiTukar(v) === "MENUNGGU_VERIFIKASI" && (
+                                                <button
+                                                  type="button"
+                                                  onClick={() => openVerifikasiFaktur(v)}
+                                                  className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+                                                  title="Verifikasi Faktur"
+                                                  aria-label="Verifikasi Faktur"
+                                                >
+                                                  {v?.status_verifikasi_faktur === "DITERIMA" ? (
+                                                    <div className="flex items-center gap-1">
+                                                      <FaCheckCircle size={14} className="text-green-500" /> Diterima
+                                                    </div>
+                                                  ) : v?.status_verifikasi_faktur === "DITOLAK" ? (
+                                                    <div className="flex items-center gap-1">
+                                                      <FaTimesCircle size={14} className="text-red-500" /> Ditolak
+                                                    </div>
+                                                  ) : (
+                                                    <>
+                                                      <FaCheckCircle size={14} className="text-green-500" /> / <FaTimesCircle size={14} className="text-red-500" />
+                                                    </>
+                                                  )}
+                                                </button>
+                                              )}
+
+                                              {canUseFakturPaymentAction(v) && hasPenagih && !hasPendingVerifikasiPembayaran(v) && (
                                                 <button
                                                   type="button"
                                                   onClick={() => openFakturKembali(v)}
@@ -4275,26 +4321,15 @@ const TableBayarFaktur = ({
                                                 </button>
                                               )}
 
-                                              {getStatusVerifikasiTukar(v) === "MENUNGGU_VERIFIKASI" && (
-                                                <button
-                                                  type="button"
-                                                  onClick={() => openVerifikasiFaktur(v)}
-                                                  className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
-                                                  title="Verifikasi Faktur"
-                                                  aria-label="Verifikasi Faktur"
-                                                >
-                                                  <FaCheckCircle size={14} className="text-green-500" />/<FaTimesCircle size={14} className="text-red-500" />
-                                                </button>
-                                              )}
-
                                               {v?.saldo_piutang < 1 && v?.saldo_piutang >= 0 ?
                                                 <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-green-100 text-green-700`}>
                                                   <FaCheckCircle /> Sudah Lunas
                                                 </span> : <>
-                                                  <button
-                                                    type="button"
-                                                    onClick={() => openPayment(v)}
-                                                    className="
+                                                  {canUseFakturPaymentAction(v) && (
+                                                    <button
+                                                      type="button"
+                                                      onClick={() => openPayment(v)}
+                                                      className="
                                         inline-flex
                                         items-center
                                         gap-2
@@ -4309,18 +4344,19 @@ const TableBayarFaktur = ({
                                         transition
                                         shadow-sm
                                       "
-                                                  >
+                                                    >
 
-                                                    <FaMoneyBillWave />
+                                                      <FaMoneyBillWave />
 
-                                                    Bayar
+                                                      Bayar
+                                                    </button>
+                                                  )}
 
-                                                  </button>
-
-                                                  <button
-                                                    type="button"
-                                                    onClick={() => openPartialPayment(v)}
-                                                    className="
+                                                  {canUseFakturPaymentAction(v) && (
+                                                    <button
+                                                      type="button"
+                                                      onClick={() => openPartialPayment(v)}
+                                                      className="
                                         inline-flex
                                         items-center
                                         justify-center
@@ -4332,12 +4368,12 @@ const TableBayarFaktur = ({
                                         hover:bg-orange-100
                                         transition
                                       "
-                                                    title="Partial Payment"
-                                                  >
+                                                      title="Partial Payment"
+                                                    >
 
-                                                    <FaCreditCard />
-
-                                                  </button>
+                                                      <FaCreditCard />
+                                                    </button>
+                                                  )}
                                                 </>}
 
                                             </div>
