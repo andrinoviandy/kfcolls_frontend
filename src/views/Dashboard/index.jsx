@@ -3859,14 +3859,16 @@ const Dashboard = () => {
 
           <PiutangKpiSimpleCard
             title="SKOR PIUTANG"
-            value={formatNumber(dashboardCard1.skorPiutang)}
+            // value={formatNumber(dashboardCard1.skorPiutang)}
+            value={0}
             delta={formatComparisonDelta(
               dashboardCard1.selisihSkorPiutang,
               dashboardCard1.persentaseSkorPiutang,
               'Point'
             )}
             footer={`Bulan lalu: ${formatNumber(
-              dashboardCard1.skorPiutangBulanLalu
+              // dashboardCard1.skorPiutangBulanLalu
+              0
             )}`}
             icon={<FaChartLine size={18} />}
             iconBg="bg-purple-50"

@@ -1045,14 +1045,16 @@ const TableVerifikasiPembayaran = ({
         : [selectedData];
 
     const itemsToVerify =
-      dataToVerify.filter(
-        (item) =>
-          item &&
-          item.status ===
-          "MENUNGGU_VERIFIKASI"
-      );
+      ['01', '00'].includes(loginAccess?.role_id) ?
+        dataToVerify :
+        dataToVerify.filter(
+          (item) =>
+            item &&
+            item.status ===
+            "MENUNGGU_VERIFIKASI"
+        );
 
-    if (itemsToVerify.length === 0) {
+    if (itemsToVerify.length === 0 && !['01', '00'].includes(loginAccess?.role_id)) {
       return;
     }
 
@@ -2015,7 +2017,7 @@ const TableVerifikasiPembayaran = ({
                           {loginAccess?.role_id !== '06' && (
                             <td className="px-4 py-3 text-center">
                               {
-                                isWaiting ? (
+                                isWaiting || ['01', '00'].includes(loginAccess?.role_id) ? (
                                   <input
                                     type="checkbox"
                                     className="checkbox checkbox-sm checkbox-primary"
@@ -2054,7 +2056,7 @@ const TableVerifikasiPembayaran = ({
                               </button>
 
                               {
-                                isWaiting && loginAccess?.role_id !== '06' && (
+                                ((isWaiting && loginAccess?.role_id !== '06') || (['01', '00'].includes(loginAccess?.role_id))) && (
                                   <button
                                     type="button"
                                     onClick={() =>
@@ -2063,9 +2065,9 @@ const TableVerifikasiPembayaran = ({
                                       )
                                     }
                                     title="Verifikasi"
-                                    className="px-3 py-2 rounded-full bg-primary text-white text-xs font-semibold hover:opacity-90 transition shadow-sm"
+                                    className="px-3 py-2 text-nowrap rounded-full bg-primary text-white text-xs font-semibold hover:opacity-90 transition shadow-sm"
                                   >
-                                    Verifikasi
+                                    {['01', '00'].includes(loginAccess?.role_id) ? 'Verifikasi Ulang' : 'Verifikasi'}
                                   </button>
                                 )
                               }
@@ -2646,11 +2648,11 @@ const TableVerifikasiPembayaran = ({
 
                 {/* KETERANGAN */}
                 {
-                  verificationItems.some(
+                  (verificationItems.some(
                     (item) =>
                       item.status ===
                       "MENUNGGU_VERIFIKASI"
-                  ) && (
+                  ) || ['01', '00'].includes(loginAccess?.role_id)) && (
                     <div className="rounded-2xl bg-gray-50 border border-gray-200 p-5">
                       <label className="text-sm font-semibold text-gray-700 mb-2 block">
                         Keterangan Verifikasi
@@ -2717,11 +2719,11 @@ const TableVerifikasiPembayaran = ({
                 </button>
 
                 {
-                  verificationItems.some(
+                  (verificationItems.some(
                     (item) =>
                       item.status ===
                       "MENUNGGU_VERIFIKASI"
-                  ) && (
+                  ) || (['01', '00'].includes(loginAccess?.role_id))) && (
                     <>
                       {/* TOLAK */}
                       <button

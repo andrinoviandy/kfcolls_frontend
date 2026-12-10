@@ -267,6 +267,7 @@ const getHistoryPembayaran = (item) => {
       const statusVerifikasi = firstValue(row, "status_verifikasi", "verification_status", "status_verifikasi_pembayaran", "status") || "-";
       const tanggalVerifikasi = firstValue(row, "tanggal_verifikasi", "verification_date", "verified_at");
       const keterangan = firstValue(row, "keterangan") || "-";
+      const created_by = firstValue(row, "created_by") || "-";
 
       result.push({
         id: row?.id ?? row?.pembayaran_id ?? `${source}-${index}`,
@@ -276,6 +277,7 @@ const getHistoryPembayaran = (item) => {
         status_verifikasi: statusVerifikasi,
         tanggal_verifikasi: tanggalVerifikasi,
         keterangan,
+        created_by,
         source,
       });
     });
@@ -4787,7 +4789,7 @@ const TableBayarFaktur = ({
                                   colSpan={headerTable.length + 2}
                                   className="px-5 py-4"
                                 >
-                                  <div className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+                                  <div className="w-fit rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
                                     <div className="flex items-center gap-2 px-4 py-3 bg-blue-50 border-b border-blue-100">
                                       <FaClipboardList className="text-primary" />
                                       <span className="text-sm font-semibold text-blue-900">
@@ -4810,11 +4812,14 @@ const TableBayarFaktur = ({
                                       </div>
                                     ) : (
                                       <div className="overflow-x-auto">
-                                        <table className="w-full text-sm">
+                                        <table className="w-fit text-sm">
                                           <thead className="bg-gray-50">
                                             <tr>
                                               <th className="px-4 py-3 text-left font-semibold text-gray-600 whitespace-nowrap">
                                                 Tanggal
+                                              </th>
+                                              <th className="px-4 py-3 text-left font-semibold text-gray-600 whitespace-nowrap">
+                                                Verifikator Terakhir
                                               </th>
                                               <th className="px-4 py-3 text-right font-semibold text-gray-600 whitespace-nowrap">
                                                 Nominal
@@ -4853,6 +4858,9 @@ const TableBayarFaktur = ({
                                                 >
                                                   <td className="px-4 py-3 whitespace-nowrap text-gray-700">
                                                     {formatDate(history?.tanggal)}
+                                                  </td>
+                                                  <td className="px-4 py-3 whitespace-nowrap text-gray-700">
+                                                    {history?.created_by}
                                                   </td>
                                                   <td className="px-4 py-3 whitespace-nowrap text-right font-semibold text-green-600">
                                                     {formatRupiah(history?.nominal || 0)}
