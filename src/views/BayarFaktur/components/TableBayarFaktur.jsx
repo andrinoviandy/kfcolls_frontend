@@ -3350,9 +3350,10 @@ const TableBayarFaktur = ({
 
   const openVerifikasiFaktur = (faktur = null) => {
     const list = faktur ? [faktur] : selectedVerifikasiFakturList;
-    const listMenunggu = list.filter(
-      (item) => getStatusVerifikasiTukar(item) === "MENUNGGU_VERIFIKASI"
-    );
+    const listMenunggu = list
+    // const listMenunggu = list.filter(
+    //   (item) => getStatusVerifikasiTukar(item) === "MENUNGGU_VERIFIKASI"
+    // );
 
     if (!list.length || listMenunggu.length !== list.length) {
       swal.error("Pilih minimal satu faktur dengan status Menunggu Verifikasi.");
@@ -3997,7 +3998,7 @@ const TableBayarFaktur = ({
             <button
               type="button"
               onClick={() => openVerifikasiFaktur()}
-              disabled={selectedVerifikasiFakturList.length === 0}
+              // disabled={selectedVerifikasiFakturList.length === 0}
               className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-5 py-2 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <FaCheckCircle />
@@ -4362,17 +4363,17 @@ const TableBayarFaktur = ({
                                                       type="button"
                                                       onClick={() => openPartialPayment(v)}
                                                       className="
-                                        inline-flex
-                                        items-center
-                                        justify-center
-                                        w-9
-                                        h-9
-                                        rounded-full
-                                        bg-orange-50
-                                        text-orange-600
-                                        hover:bg-orange-100
-                                        transition
-                                      "
+                                                        inline-flex
+                                                        items-center
+                                                        justify-center
+                                                        w-9
+                                                        h-9
+                                                        rounded-full
+                                                        bg-orange-50
+                                                        text-orange-600
+                                                        hover:bg-orange-100
+                                                        transition
+                                                      "
                                                       title="Partial Payment"
                                                     >
 
