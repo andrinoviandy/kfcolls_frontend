@@ -4120,7 +4120,7 @@ const TableBayarFaktur = ({
 
                   {/* AKSI PALING PERTAMA */}
 
-                  {loginAccess?.role_id !== '06' && (
+                  {!['06', '02'].includes(loginAccess?.role_id) && (
                     <>
                       <th
                         className="
@@ -4137,28 +4137,29 @@ const TableBayarFaktur = ({
                       </th>
 
                       {/* CHECKBOX */}
-
-                      <th
-                        className="
+                      {!['06', '02'].includes(loginAccess?.role_id) && (
+                        <th
+                          className="
                       px-4
                       py-3
                       w-12
                     "
-                      >
+                        >
 
-                        <input
-                          type="checkbox"
-                          className="
+                          <input
+                            type="checkbox"
+                            className="
                         checkbox
                         checkbox-sm
                         checkbox-white
                       "
-                          checked={isAllSelected}
-                          disabled={currentPageSelectableIds.length === 0}
-                          onChange={handleSelectAll}
-                        />
+                            checked={isAllSelected}
+                            disabled={currentPageSelectableIds.length === 0}
+                            onChange={handleSelectAll}
+                          />
 
-                      </th>
+                        </th>
+                      )}
                     </>
                   )}
 
@@ -4272,7 +4273,7 @@ const TableBayarFaktur = ({
                             >
 
                               {/* AKSI - PALING PERTAMA */}
-                              {loginAccess?.role_id !== '06' && (
+                              {!['06', '02'].includes(loginAccess?.role_id) && (
                                 <>
                                   <td
                                     className="
@@ -4291,27 +4292,27 @@ const TableBayarFaktur = ({
 
                                               {/* {getStatusVerifikasiTukar(v) === "MENUNGGU_VERIFIKASI" && ( */}
                                               {/* {v?.saldo_piutang < 1 && v?.saldo_piutang >= 0 && ( */}
-                                                <button
-                                                  type="button"
-                                                  onClick={() => openVerifikasiFaktur(v)}
-                                                  className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
-                                                  title="Verifikasi Faktur"
-                                                  aria-label="Verifikasi Faktur"
-                                                >
-                                                  {v?.status_verifikasi_faktur === "DITERIMA" ? (
-                                                    <div className="flex items-center gap-1">
-                                                      <FaCheckCircle size={14} className="text-green-500" /> Diterima
-                                                    </div>
-                                                  ) : v?.status_verifikasi_faktur === "DITOLAK" ? (
-                                                    <div className="flex items-center gap-1">
-                                                      <FaTimesCircle size={14} className="text-red-500" /> Ditolak
-                                                    </div>
-                                                  ) : (
-                                                    <>
-                                                      <FaCheckCircle size={14} className="text-green-500" /> / <FaTimesCircle size={14} className="text-red-500" />
-                                                    </>
-                                                  )}
-                                                </button>
+                                              <button
+                                                type="button"
+                                                onClick={() => openVerifikasiFaktur(v)}
+                                                className="inline-flex h-9 items-center justify-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+                                                title="Verifikasi Faktur"
+                                                aria-label="Verifikasi Faktur"
+                                              >
+                                                {v?.status_verifikasi_faktur === "DITERIMA" ? (
+                                                  <div className="flex items-center gap-1">
+                                                    <FaCheckCircle size={14} className="text-green-500" /> Diterima
+                                                  </div>
+                                                ) : v?.status_verifikasi_faktur === "DITOLAK" ? (
+                                                  <div className="flex items-center gap-1">
+                                                    <FaTimesCircle size={14} className="text-red-500" /> Ditolak
+                                                  </div>
+                                                ) : (
+                                                  <>
+                                                    <FaCheckCircle size={14} className="text-green-500" /> / <FaTimesCircle size={14} className="text-red-500" />
+                                                  </>
+                                                )}
+                                              </button>
                                               {/* )} */}
 
                                               {canUseFakturPaymentAction(v) && hasPenagih && !hasPendingVerifikasiPembayaran(v) && (
