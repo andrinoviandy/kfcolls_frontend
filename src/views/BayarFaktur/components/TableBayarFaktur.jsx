@@ -4288,7 +4288,8 @@ const TableBayarFaktur = ({
 
                                             <div className="flex items-center justify-center gap-2">
 
-                                              {getStatusVerifikasiTukar(v) === "MENUNGGU_VERIFIKASI" && (
+                                              {/* {getStatusVerifikasiTukar(v) === "MENUNGGU_VERIFIKASI" && ( */}
+                                              {v?.saldo_piutang < 1 && v?.saldo_piutang >= 0 && (
                                                 <button
                                                   type="button"
                                                   onClick={() => openVerifikasiFaktur(v)}
