@@ -378,7 +378,7 @@ const PiutangKpiSimpleCard = ({
           )}
 
           {footer && (
-            <div className="mt-1 text-[9px] text-slate-400">
+            <div className="mt-2 text-[9px] text-slate-400">
               {footer}
             </div>
           )}
@@ -3901,13 +3901,7 @@ const Dashboard = () => {
           <PiutangKpiSimpleCard
             title="PIUTANG JATUH TEMPO"
             value={formatNumber(dashboardCard1.piutangJatuhTempo)}
-            delta={formatComparisonDelta(
-              dashboardCard1.selisihPiutangJatuhTempo,
-              dashboardCard1.persentasePiutangJatuhTempo
-            )}
-            footer={`Bulan lalu: ${formatShortRupiah(
-              dashboardCard1.piutangJatuhTempoBulanLalu
-            )}`}
+            footer="Total piutang jatuh tempo pada cabang Anda"
             icon={<FaExclamationTriangle size={18} />}
             iconBg="bg-orange-50"
             iconColor="text-orange-600"
