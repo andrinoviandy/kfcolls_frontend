@@ -76,6 +76,41 @@ const formatDate = (value) => {
     year: "numeric",
   });
 };
+
+const getDueDateRowClass = (value) => {
+  if (!value) return "";
+
+  // Parse tanggal sebagai tanggal kalender agar tidak bergeser karena timezone.
+  const rawDate = String(value).trim();
+  const dateOnly = /^\d{4}-\d{2}-\d{2}/.test(rawDate)
+    ? rawDate.slice(0, 10)
+    : null;
+
+  const dueDate = dateOnly
+    ? new Date(`${dateOnly}T00:00:00`)
+    : new Date(value);
+
+  if (Number.isNaN(dueDate.getTime())) return "";
+
+  const today = new Date();
+  const todayUtc = Date.UTC(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  );
+  const dueUtc = Date.UTC(
+    dueDate.getFullYear(),
+    dueDate.getMonth(),
+    dueDate.getDate()
+  );
+  const diffDays = Math.round((dueUtc - todayUtc) / 86400000);
+
+  if (diffDays < 0) return "bg-red-100/80 hover:bg-red-200/80";
+  if (diffDays <= 7) return "bg-amber-100/80 hover:bg-amber-200/80";
+
+  return "";
+};
+
 const formatRupiah = (value) =>
   new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -1269,10 +1304,12 @@ const TablePenugasanFaktur = ({
                     return (
                       <tr
                         key={id || i}
-                        className={`transition duration-200 border-b ${selectedIds.includes(id)
-                          ? "bg-blue-50"
-                          : "hover:bg-blue-50"
-                          }`}
+                        className={`transition duration-200 border-b ${
+                          getDueDateRowClass(v.jatuh_tempo) ||
+                          (selectedIds.includes(id)
+                            ? "bg-blue-50"
+                            : "hover:bg-blue-50")
+                        }`}
                       >
                         <td className="px-4 py-3">
                           <div className="flex flex-row items-center gap-1 justify-center">
