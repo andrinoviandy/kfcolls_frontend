@@ -1237,7 +1237,7 @@ const TablePenugasanFaktur = ({
             <div className="inline-flex items-center gap-2 rounded-lg border border-red-300 bg-red-100 px-3 py-2">
               <span className="h-4 w-4 shrink-0 rounded border-2 border-red-500 bg-red-300" />
               <span className="text-sm font-bold text-red-800">
-                Merah: Sudah melewati tanggal jatuh tempo
+                Merah: Sudah melewati tanggal jatuh tempo 
               </span>
             </div>
 

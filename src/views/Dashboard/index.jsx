@@ -3749,6 +3749,60 @@ const Dashboard = () => {
 
           */}
 
+          {/* RINGKASAN FILTER AKTIF */}
+          <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3">
+            <div className="mb-2 flex items-center gap-2">
+              <FaFilter className="text-blue-600" size={12} />
+              <span className="text-xs font-bold text-blue-900">
+                Filter yang akan diterapkan
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {filter.cabang.length > 0 && (
+                <span className="rounded-full border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-800">
+                  Cabang: {getSelectedFilterLabels(apiCabangOptions, filter.cabang)}
+                </span>
+              )}
+
+              {filter.principal.length > 0 && (
+                <span className="rounded-full border border-indigo-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-800">
+                  Principal: {getSelectedFilterLabels(apiPrincipalOptions, filter.principal)}
+                </span>
+              )}
+
+              {filter.channel.length > 0 && (
+                <span className="rounded-full border border-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-orange-800">
+                  Channel: {getSelectedFilterLabels(apiChannelOptions, filter.channel)}
+                </span>
+              )}
+
+              {filter.customer.length > 0 && (
+                <span className="max-w-full truncate rounded-full border border-emerald-200 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-800">
+                  Customer: {getSelectedFilterLabels(apiCustomerOptions, filter.customer)}
+                </span>
+              )}
+
+              {filter.produk.length > 0 && (
+                <span className="max-w-full truncate rounded-full border border-cyan-200 bg-white px-3 py-1.5 text-xs font-semibold text-cyan-800">
+                  Produk: {getSelectedFilterLabels(apiProductOptions, filter.produk)}
+                </span>
+              )}
+
+              <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+                Periode: {formatDate(filter.tanggalMulai)} - {formatDate(filter.tanggalAkhir)}
+              </span>
+
+              {!filter.cabang.length && !filter.principal.length &&
+                !filter.channel.length && !filter.customer.length &&
+                !filter.produk.length && (
+                  <span className="text-xs font-medium text-slate-500">
+                    Tidak ada filter dimensi; menampilkan semua data pada periode tersebut.
+                  </span>
+                )}
+            </div>
+          </div>
+
           {/* BUTTON */}
 
           <div className="
