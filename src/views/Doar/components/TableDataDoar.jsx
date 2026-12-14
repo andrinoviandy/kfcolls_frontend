@@ -132,6 +132,43 @@ const formatNumber = (value) => {
   }).format(Number(value) || 0);
 };
 
+const formatCurrency = (value) => {
+  if (value === null || value === undefined || value === "") return "0";
+
+  return new Intl.NumberFormat("id-ID", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(Number(value) || 0);
+};
+
+const getDoarAverageBalance = (item) => {
+  const saldoAwal = Number(
+    item?.debug_saldo_awal ?? item?.piutang_akhir_tahun ?? 0
+  );
+  const saldoAkhir = Number(
+    item?.debug_saldo_akhir ?? item?.piutang_bulan_ini ?? 0
+  );
+
+  return (saldoAwal + saldoAkhir) / 2;
+};
+
+const getDoarRaw = (item) => {
+  const raw = item?.debug_doar_raw;
+  if (raw !== null && raw !== undefined && raw !== "") {
+    return Number(raw) || 0;
+  }
+
+  const rataRataSaldo = getDoarAverageBalance(item);
+  const jumlahHari = Number(item?.debug_jumlah_hari ?? 0);
+  const totalPiutangYtd = Number(
+    item?.debug_total_piutang_ytd ?? item?.penjualan_mtd ?? 0
+  );
+
+  return totalPiutangYtd > 0
+    ? (rataRataSaldo * jumlahHari) / totalPiutangYtd
+    : 0;
+};
+
 const displayValue = (value) => {
   if (
     value === null ||
@@ -158,6 +195,30 @@ const TableDataDoar = ({
   reloadData,
   setReloadData,
 }) => {
+
+  const tanggalAcuan = new Date();
+  const tahunBerjalan = tanggalAcuan.getFullYear();
+  const tahunSebelumnya = tahunBerjalan - 1;
+  const namaBulan = [
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember",
+  ];
+  const bulanBerjalan = namaBulan[tanggalAcuan.getMonth()];
+  const tanggalAkhirBulan = new Date(
+    tahunBerjalan,
+    tanggalAcuan.getMonth() + 1,
+    0
+  ).getDate();
 
   // ===================================================
   // STATE
@@ -931,6 +992,24 @@ const TableDataDoar = ({
                     Lini
                   </th>
 
+                  <th className="px-4 py-3 whitespace-nowrap text-right">
+                    Saldo Awal (per 31 Desember {tahunSebelumnya})
+                  </th>
+                  <th className="px-4 py-3 whitespace-nowrap text-right">
+                    Saldo Akhir (per {tanggalAkhirBulan} {bulanBerjalan} {tahunBerjalan})
+                  </th>
+                  <th className="px-4 py-3 whitespace-nowrap text-right">
+                    Rata-rata Saldo
+                  </th>
+                  <th className="px-4 py-3 whitespace-nowrap text-center">
+                    Jumlah Hari
+                  </th>
+                  <th className="px-4 py-3 whitespace-nowrap text-right">
+                    Total Penjualan YTD (Jan–{bulanBerjalan} {tahunBerjalan})
+                  </th>
+                  <th className="px-4 py-3 whitespace-nowrap text-right">
+                    DOAR (Sebelum Pembulatan)
+                  </th>
                   <th className="px-4 py-3 whitespace-nowrap text-center">
                     DOAR
                   </th>
@@ -941,7 +1020,7 @@ const TableDataDoar = ({
                 {tableData.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={8}
+                      colSpan={14}
                       className="text-center py-16 text-gray-500"
                     >
                       <FaFileAlt className="text-4xl text-gray-300 mx-auto mb-3" />
@@ -1049,6 +1128,48 @@ const TableDataDoar = ({
                             item?.desc_cust_grp4 ??
                             item?.customer_group
                           )}
+                        </span>
+                      </td>
+
+                      {/* SALDO AWAL */}
+                      <td className="px-4 py-3 whitespace-nowrap text-right">
+                        <span className="text-sm text-gray-700 tabular-nums">
+                          {formatCurrency(item?.debug_saldo_awal ?? item?.piutang_akhir_tahun)}
+                        </span>
+                      </td>
+
+                      {/* SALDO AKHIR */}
+                      <td className="px-4 py-3 whitespace-nowrap text-right">
+                        <span className="text-sm text-gray-700 tabular-nums">
+                          {formatCurrency(item?.debug_saldo_akhir ?? item?.piutang_bulan_ini)}
+                        </span>
+                      </td>
+
+                      {/* RATA-RATA SALDO */}
+                      <td className="px-4 py-3 whitespace-nowrap text-right">
+                        <span className="text-sm text-gray-700 tabular-nums">
+                          {formatCurrency(getDoarAverageBalance(item))}
+                        </span>
+                      </td>
+
+                      {/* JUMLAH HARI */}
+                      <td className="px-4 py-3 whitespace-nowrap text-center">
+                        <span className="text-sm text-gray-700 tabular-nums">
+                          {formatNumber(item?.debug_jumlah_hari ?? 0)}
+                        </span>
+                      </td>
+
+                      {/* TOTAL PIUTANG YTD */}
+                      <td className="px-4 py-3 whitespace-nowrap text-right">
+                        <span className="text-sm text-gray-700 tabular-nums">
+                          {formatCurrency(item?.debug_total_piutang_ytd ?? item?.penjualan_mtd)}
+                        </span>
+                      </td>
+
+                      {/* DOAR SEBELUM PEMBULATAN */}
+                      <td className="px-4 py-3 whitespace-nowrap text-right">
+                        <span className="text-sm font-semibold text-amber-700 tabular-nums">
+                          {formatNumber(getDoarRaw(item))}
                         </span>
                       </td>
 
