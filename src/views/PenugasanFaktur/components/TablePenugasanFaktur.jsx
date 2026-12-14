@@ -1229,6 +1229,25 @@ const TablePenugasanFaktur = ({
       )}
       <div className={dimensionScreenW < 768 && check ? "bringToBack" : ""}>
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
+          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-gray-200 bg-white px-4 py-4 shadow-sm">
+            <span className="text-sm font-bold text-gray-800">
+              KETERANGAN WARNA:
+            </span>
+
+            <div className="inline-flex items-center gap-2 rounded-lg border border-red-300 bg-red-100 px-3 py-2">
+              <span className="h-4 w-4 shrink-0 rounded border-2 border-red-500 bg-red-300" />
+              <span className="text-sm font-bold text-red-800">
+                Merah: Sudah melewati tanggal jatuh tempo
+              </span>
+            </div>
+
+            <div className="inline-flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-100 px-3 py-2">
+              <span className="h-4 w-4 shrink-0 rounded border-2 border-amber-500 bg-amber-300" />
+              <span className="text-sm font-bold text-amber-800">
+                Kuning: Jatuh tempo dalam 7 hari ke depan
+              </span>
+            </div>
+          </div>
           <div className="overflow-auto max-h-[65vh]">
             <table className="table w-full">
               <thead className="bg-primary text-white sticky top-0 text-[13px] z-10">
@@ -1304,12 +1323,11 @@ const TablePenugasanFaktur = ({
                     return (
                       <tr
                         key={id || i}
-                        className={`transition duration-200 border-b ${
-                          getDueDateRowClass(v.jatuh_tempo) ||
+                        className={`transition duration-200 border-b ${getDueDateRowClass(v.jatuh_tempo) ||
                           (selectedIds.includes(id)
                             ? "bg-blue-50"
                             : "hover:bg-blue-50")
-                        }`}
+                          }`}
                       >
                         <td className="px-4 py-3">
                           <div className="flex flex-row items-center gap-1 justify-center">
