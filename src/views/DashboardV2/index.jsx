@@ -3520,6 +3520,59 @@ const Dashboard = () => {
               </button>
             </div>
           </div>
+
+          {/* RINGKASAN FILTER AKTIF */}
+          <div className="mx-4 mb-4 rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-3">
+            <div className="mb-2 flex items-center gap-2">
+              <FaFilter className="text-blue-700" size={12} />
+              <span className="text-xs font-extrabold text-blue-900">Filter aktif</span>
+              <span className="text-[10px] font-medium text-blue-700">Data yang sedang ditampilkan</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {appliedFilter.cabang.length > 0 && (
+                <span className="rounded-full border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-800">
+                  Cabang: {getSelectedFilterLabels(apiCabangOptions, appliedFilter.cabang)}
+                </span>
+              )}
+
+              {appliedFilter.principal.length > 0 && (
+                <span className="rounded-full border border-indigo-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-800">
+                  Principal: {getSelectedFilterLabels(apiPrincipalOptions, appliedFilter.principal)}
+                </span>
+              )}
+
+              {appliedFilter.channel.length > 0 && (
+                <span className="rounded-full border border-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-orange-800">
+                  Channel: {getSelectedFilterLabels(apiChannelOptions, appliedFilter.channel)}
+                </span>
+              )}
+
+              {appliedFilter.customer.length > 0 && (
+                <span className="max-w-full truncate rounded-full border border-emerald-200 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-800">
+                  Customer: {getSelectedFilterLabels(apiCustomerOptions, appliedFilter.customer)}
+                </span>
+              )}
+
+              {appliedFilter.produk.length > 0 && (
+                <span className="max-w-full truncate rounded-full border border-cyan-200 bg-white px-3 py-1.5 text-xs font-semibold text-cyan-800">
+                  Produk: {getSelectedFilterLabels(apiProductOptions, appliedFilter.produk)}
+                </span>
+              )}
+
+              <span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
+                Periode: {formatDate(appliedFilter.tanggalMulai)} - {formatDate(appliedFilter.tanggalAkhir)}
+              </span>
+
+              {!appliedFilter.cabang.length && !appliedFilter.principal.length &&
+                !appliedFilter.channel.length && !appliedFilter.customer.length &&
+                !appliedFilter.produk.length && (
+                  <span className="text-xs font-medium text-slate-600">
+                    Tidak ada filter dimensi; menampilkan semua data pada periode tersebut.
+                  </span>
+                )}
+            </div>
+          </div>
         </section>
 
         {/* KPI CARDS - STYLE MENGIKUTI REFERENSI */}
