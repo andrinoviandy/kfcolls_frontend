@@ -2459,7 +2459,7 @@ const TableListKonfirmasiPiutang = ({
   // ===================================================
 
   const headerTable = [
-    ...(loginAccess?.role_id !== '06' ? [
+    ...(!['06', '02'].includes(loginAccess?.role_id) ? [
       {
         label: "Pilih Billing",
         icon: <FaCheckCircle />,
@@ -2726,14 +2726,15 @@ const TableListKonfirmasiPiutang = ({
             </option>
 
           </select>
-
-          <button
-            type="button"
-            onClick={openCustomerBillingModal}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-90 whitespace-nowrap"
-          >
-            <FaUsers /> Konfirmasi per Customer
-          </button>
+          {!['06', '02'].includes(loginAccess?.role_id) && (
+            <button
+              type="button"
+              onClick={openCustomerBillingModal}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-90 whitespace-nowrap"
+            >
+              <FaUsers /> Konfirmasi per Customer
+            </button>
+          )}
           <button
             type="button"
             onClick={handleExportExcel}
@@ -3320,7 +3321,7 @@ const TableListKonfirmasiPiutang = ({
                           >
 
                             {/* PILIH BILLING INDIVIDUAL */}
-                            {loginAccess?.role_id !== '06' && (
+                            {!['06', '02'].includes(loginAccess?.role_id) && (
                               <>
                                 <td className="px-4 py-2 text-center">
                                   <input

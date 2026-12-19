@@ -143,17 +143,12 @@ const getTodayDateString = () => {
   return `${year}-${month}-${day}`;
 };
 
-// Default periode: satu bulan kalender ke belakang sampai tanggal hari ini.
+// Default periode: tanggal 1 bulan berjalan sampai tanggal hari ini.
 const getOneMonthAgoDateString = () => {
   const today = new Date();
-  const day = today.getDate();
-  const start = new Date(today.getFullYear(), today.getMonth() - 1, 1);
-  const lastDayOfPreviousMonth = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
-  start.setDate(Math.min(day, lastDayOfPreviousMonth));
-  const year = start.getFullYear();
-  const month = String(start.getMonth() + 1).padStart(2, '0');
-  const date = String(start.getDate()).padStart(2, '0');
-  return `${year}-${month}-${date}`;
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  return `${year}-${month}-01`;
 };
 
 const formatDate = (date) => {
@@ -1727,7 +1722,7 @@ const Dashboard = () => {
 
   const performanceChartData = useMemo(() => (
     performaPiutangDimensionApiData.map((item) => ({
-      name: String(item?.name ?? item?.label ?? item?.nama ?? item?.produk ?? item?.nama_produk ?? item?.text_material ?? item?.customer ?? item?.name_bill_to ?? item?.principal ?? item?.nama_principle ?? item?.principal_name ?? item?.channel ?? item?.customer_group ?? item?.desc_cust_grp4 ?? item?.cabang ?? item?.nama_cabang ?? 'Tidak diketahui'),
+      name: String(item?.name ?? item?.label ?? item?.nama ?? item?.produk ?? item?.nama_produk ?? item?.text_material ?? item?.customer ?? item?.name_bill_to ?? item?.principal ?? item?.nama_principle ?? item?.principal_name ?? item?.channel ?? item?.cabang ?? item?.nama_cabang ?? item?.branch ?? item?.branch_name ?? item?.customer_group ?? item?.desc_cust_grp4 ?? item?.cabang ?? item?.nama_cabang ?? 'Tidak diketahui'),
       piutang: getDashboardNumber(item, ['piutang', 'total_piutang', 'totalPiutang']),
       collection: getDashboardNumber(item, ['collection', 'total_collection', 'total_collections', 'totalCollections']),
       saldo: getDashboardNumber(item, ['saldo', 'outstanding', 'total_outstanding', 'saldo_piutang']),
@@ -1759,6 +1754,12 @@ const Dashboard = () => {
       label: 'Customer',
       field: 'customer',
       icon: <FaUsers size={13} />,
+    },
+
+    cabang: {
+      label: 'Cabang',
+      field: 'cabang',
+      icon: <FaBuilding size={13} />,
     },
 
   };
@@ -6349,7 +6350,12 @@ const Dashboard = () => {
                         Per Customer
                       </option>
 
+                      <option value="cabang">
+                        Per Cabang
+                      </option>
+
                     </select>
+
 
                   </div>
 

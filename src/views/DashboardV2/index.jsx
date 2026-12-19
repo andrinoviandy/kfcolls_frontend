@@ -144,17 +144,12 @@ const getTodayDateString = () => {
   return `${year}-${month}-${day}`;
 };
 
-// Default periode: satu bulan kalender ke belakang sampai tanggal hari ini.
+// Default periode: tanggal 1 bulan berjalan sampai tanggal hari ini.
 const getOneMonthAgoDateString = () => {
   const today = new Date();
-  const day = today.getDate();
-  const start = new Date(today.getFullYear(), today.getMonth() - 1, 1);
-  const lastDayOfPreviousMonth = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
-  start.setDate(Math.min(day, lastDayOfPreviousMonth));
-  const year = start.getFullYear();
-  const month = String(start.getMonth() + 1).padStart(2, '0');
-  const date = String(start.getDate()).padStart(2, '0');
-  return `${year}-${month}-${date}`;
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  return `${year}-${month}-01`;
 };
 
 const formatDate = (date) => {
@@ -1752,7 +1747,7 @@ const Dashboard = () => {
 
   const performanceChartData = useMemo(() => (
     performaPiutangDimensionApiData.map((item) => ({
-      name: String(item?.name ?? item?.label ?? item?.nama ?? item?.produk ?? item?.nama_produk ?? item?.text_material ?? item?.customer ?? item?.name_bill_to ?? item?.principal ?? item?.nama_principle ?? item?.principal_name ?? item?.channel ?? item?.customer_group ?? item?.desc_cust_grp4 ?? item?.cabang ?? item?.nama_cabang ?? 'Tidak diketahui'),
+      name: String(item?.name ?? item?.label ?? item?.nama ?? item?.produk ?? item?.nama_produk ?? item?.text_material ?? item?.customer ?? item?.name_bill_to ?? item?.principal ?? item?.nama_principle ?? item?.principal_name ?? item?.channel ?? item?.cabang ?? item?.nama_cabang ?? item?.branch ?? item?.branch_name ?? item?.customer_group ?? item?.desc_cust_grp4 ?? item?.cabang ?? item?.nama_cabang ?? 'Tidak diketahui'),
       piutang: getDashboardNumber(item, ['piutang', 'total_piutang', 'totalPiutang']),
       collection: getDashboardNumber(item, ['collection', 'total_collection', 'total_collections', 'totalCollections']),
       saldo: getDashboardNumber(item, ['saldo', 'outstanding', 'total_outstanding', 'saldo_piutang']),
@@ -1783,6 +1778,12 @@ const Dashboard = () => {
       label: 'Customer',
       field: 'customer',
       icon: <FaUsers size={13} />,
+    },
+
+    cabang: {
+      label: 'Cabang',
+      field: 'cabang',
+      icon: <FaBuilding size={13} />,
     },
 
   };
@@ -3882,9 +3883,11 @@ const Dashboard = () => {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/20 shadow-inner"><FaMoneyBillWave /></span>
                 <div><h2 className="text-sm font-extrabold tracking-tight text-white">Collection per {currentCollectionConfig.label}</h2><p className="mt-0.5 text-[10px] text-blue-100">Dimensi collection dapat diubah</p></div>
               </div>
-              <select value={collectionDimension} onChange={(e) => setCollectionDimension(e.target.value)} className="h-8 rounded-lg border border-white/40 bg-white px-2 text-[10px] font-semibold text-slate-700 outline-none focus:border-blue-200">
-                {Object.entries(collectionDimensionConfig).map(([key, config]) => <option key={key} value={key}>{config.label}</option>)}
-              </select>
+              <div className="flex flex-wrap items-center gap-2">
+                <select value={collectionDimension} onChange={(e) => setCollectionDimension(e.target.value)} className="h-8 rounded-lg border border-white/40 bg-white px-2 text-[10px] font-semibold text-slate-700 outline-none focus:border-blue-200">
+                  {Object.entries(collectionDimensionConfig).map(([key, config]) => <option key={key} value={key}>{config.label}</option>)}
+                </select>
+              </div>
             </div>
             <div className="h-[230px] w-full overflow-y-auto overflow-x-hidden pr-1">
               <div style={{ height: `${Math.max(230, Math.min(15, collectionChartData.length) * 34)}px`, minWidth: 0, width: '100%' }}>

@@ -478,6 +478,7 @@ const TableDataCod = ({
         <table className="table table-zebra w-full">
           <thead>
             <tr className="bg-blue-50 text-blue-900 text-xs">
+
               <th className="whitespace-nowrap text-center">Aksi</th>
               <th>No</th>
               <th className="whitespace-nowrap">Nomor Billing</th>
@@ -526,7 +527,7 @@ const TableDataCod = ({
                           <FaEye />
                         </button>
 
-                        {loginAccess?.role_id !== '06' && (
+                        {!['06', '02'].includes(loginAccess?.role_id) && (
                           <>
                             <button
                               type="button"

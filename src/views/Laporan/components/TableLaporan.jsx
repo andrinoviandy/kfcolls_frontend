@@ -568,6 +568,7 @@ const TableLaporan = ({ dimensionScreenW, check, loginAccess, reloadData, setRel
         "Posting Date": item?.posting_date || item?.tanggal_posting || null,
         "Jatuh Tempo": item?.jatuh_tempo || item?.due_date || null,
         "Umur Piutang (Hari)": item?.aging ?? getUmurPiutang(item),
+        "Tgl Faktur Diterima Inkaso/TU": item?.tgl_faktur_diterima || "",
         DPP: getDpp(item), PPN: getPpn(item), PPh: getPph(item),
         "Total Invoice": getDpp(item) + getPpn(item),
         Collection: getCollection(item), "Saldo Piutang": getOutstanding(item),
@@ -611,7 +612,7 @@ const TableLaporan = ({ dimensionScreenW, check, loginAccess, reloadData, setRel
       summarySheet["!cols"] = [{ wch: 28 }, { wch: 45 }];
       ["A1", "B1"].forEach((cell) => { if (summarySheet[cell]) summarySheet[cell].s = { font: { bold: true, color: { rgb: "FFFFFF" } }, fill: { fgColor: { rgb: "000080" } }, alignment: { horizontal: "center" } }; });
       XLSX.utils.book_append_sheet(workbook, summarySheet, "Filter");
-      XLSX.writeFile(workbook, `Laporan_Tukar_Faktur_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      XLSX.writeFile(workbook, `Laporan_${new Date().toISOString().slice(0, 10)}.xlsx`);
     } catch (error) {
       console.error("ERROR EXPORT LAPORAN:", error);
       await swal.error(error?.message || "Gagal export Excel");
@@ -683,6 +684,7 @@ const TableLaporan = ({ dimensionScreenW, check, loginAccess, reloadData, setRel
                 <th className="px-4 py-3 whitespace-nowrap text-right">Saldo Piutang</th>
                 <th className="px-4 py-3 whitespace-nowrap">Keterangan Outstanding</th>
                 <th className="px-4 py-3 whitespace-nowrap text-center">Aging</th>
+                <th className="px-4 py-3 whitespace-nowrap">Tgl Faktur Diterima Inkaso/TU</th>
                 <th className="px-4 py-3 whitespace-nowrap">Pengiriman Notifikasi</th>
                 <th className="px-4 py-3 whitespace-nowrap">Email Penerima</th>
                 <th className="px-4 py-3 whitespace-nowrap">Status Konfirmasi</th>
@@ -696,7 +698,7 @@ const TableLaporan = ({ dimensionScreenW, check, loginAccess, reloadData, setRel
                 <th className="px-4 py-3 whitespace-nowrap">Status Lunas</th>
               </tr></thead>
               <tbody>
-                {!tableData.length ? <tr><td colSpan={33} className="text-center py-16 text-gray-500"><FaFileInvoiceDollar className="text-4xl text-gray-300 mx-auto mb-3" /><p className="font-medium">Tidak ada data laporan</p><p className="text-xs text-gray-400 mt-1">Silakan ubah filter atau kata pencarian</p></td></tr> : tableData.map((item, index) => {
+                {!tableData.length ? <tr><td colSpan={34} className="text-center py-16 text-gray-500"><FaFileInvoiceDollar className="text-4xl text-gray-300 mx-auto mb-3" /><p className="font-medium">Tidak ada data laporan</p><p className="text-xs text-gray-400 mt-1">Silakan ubah filter atau kata pencarian</p></td></tr> : tableData.map((item, index) => {
                   const amounts = getInvoiceAmounts(item);
                   const docDate = item?.document_date || item?.documentDate || item?.tanggal_faktur || item?.posting_date;
                   const postingDate = item?.posting_date || item?.tanggal_posting;
@@ -735,6 +737,7 @@ const TableLaporan = ({ dimensionScreenW, check, loginAccess, reloadData, setRel
                     <td className="px-4 py-2 whitespace-nowrap text-right font-bold text-red-600">{formatRupiah(amounts.saldoPiutang)}</td>
                     <td className="px-4 py-2 whitespace-nowrap"><span className="inline-flex items-center rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">{displayValue(item?.keterangan_outstanding || item?.keterangan || amounts.keterangan)}</span></td>
                     <td className="px-4 py-2 whitespace-nowrap text-center">{displayValue(aging)}{typeof aging === "number" || /^\d+$/.test(String(aging)) ? " hari" : ""}</td>
+                    <td className="px-4 py-2 whitespace-nowrap">{displayValue(item?.tgl_faktur_diterima)}</td>
                     <td className="px-4 py-2 whitespace-nowrap">
                       <span className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold ${getStatusPengirimanNotifikasi(item) === "Sudah Dikirim" ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"}`}>
                         {getStatusPengirimanNotifikasi(item)}
@@ -783,7 +786,7 @@ const TableLaporan = ({ dimensionScreenW, check, loginAccess, reloadData, setRel
                   </tr>
                   {expandedRows[rowKey] && (
                     <tr className="border-b border-blue-100 bg-slate-50">
-                      <td colSpan={33} className="p-0">
+                      <td colSpan={34} className="p-0">
                         <div className="border-l-4 border-blue-500 px-4 py-4">
                           <div className="mb-3 flex items-center justify-between gap-3">
                             <div>

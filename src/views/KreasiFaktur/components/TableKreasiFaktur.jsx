@@ -1655,36 +1655,38 @@ const TableKreasiFaktur = ({
       </div>
 
       {/* TABLE ACTION */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="text-sm text-gray-600">
-          {selectedFakturIds.length > 0 ? (
-            <span>
-              <strong className="text-primary">
+      {!['06', '02'].includes(loginAccess?.role_id) && (
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-sm text-gray-600">
+            {selectedFakturIds.length > 0 ? (
+              <span>
+                <strong className="text-primary">
+                  {selectedFakturIds.length}
+                </strong>{" "}
+                faktur dipilih
+              </span>
+            ) : (
+              "Pilih faktur untuk melakukan penerimaan sekaligus."
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={openBulkTerimaFaktur}
+            disabled={selectedFakturIds.length === 0 || loading}
+            className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:self-auto"
+          >
+            <FaCheckDouble />
+            Terima Faktur Sekaligus
+
+            {selectedFakturIds.length > 0 && (
+              <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">
                 {selectedFakturIds.length}
-              </strong>{" "}
-              faktur dipilih
-            </span>
-          ) : (
-            "Pilih faktur untuk melakukan penerimaan sekaligus."
-          )}
+              </span>
+            )}
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={openBulkTerimaFaktur}
-          disabled={selectedFakturIds.length === 0 || loading}
-          className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:self-auto"
-        >
-          <FaCheckDouble />
-          Terima Faktur Sekaligus
-
-          {selectedFakturIds.length > 0 && (
-            <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">
-              {selectedFakturIds.length}
-            </span>
-          )}
-        </button>
-      </div>
+      )}
 
       <div
         className={
@@ -1712,7 +1714,7 @@ const TableKreasiFaktur = ({
                 <tr>
                   <th className="whitespace-nowrap px-4 py-3 text-center">
                     <div className="flex items-center justify-center gap-2">
-                      {loginAccess?.role_id !== '06' && (
+                      {!['06', '02'].includes(loginAccess?.role_id) && (
                         <input
                           type="checkbox"
                           aria-label="Pilih semua faktur di halaman ini"
@@ -1735,6 +1737,10 @@ const TableKreasiFaktur = ({
 
                   <th className="whitespace-nowrap px-4 py-3">
                     Status Penerimaan
+                  </th>
+
+                  <th className="whitespace-nowrap px-4 py-3">
+                    Tgl Diterima
                   </th>
 
                   <th className="whitespace-nowrap px-4 py-3">
@@ -1860,7 +1866,7 @@ const TableKreasiFaktur = ({
                         <tr className="border-b transition duration-200 hover:bg-blue-50">
                           <td className="px-3 py-3">
                             <div className="flex min-w-[150px] items-center justify-center gap-2 whitespace-nowrap">
-                              {loginAccess?.role_id !== '06' && (
+                              {!['06', '02'].includes(loginAccess?.role_id) && (
                                 <input
                                   type="checkbox"
                                   aria-label={`Pilih faktur ${getBillingKey(item)}`}
@@ -1902,7 +1908,7 @@ const TableKreasiFaktur = ({
                                 )}
                               </button>
 
-                              {loginAccess?.role_id !== '06' && (
+                              {!['06', '02'].includes(loginAccess?.role_id) && (
                                 <button
                                   type="button"
                                   onClick={() => openTerimaFaktur(item)}
@@ -1930,6 +1936,14 @@ const TableKreasiFaktur = ({
                                 Belum Diterima
                               </span>
                             )}
+                          </td>
+
+                          {/* TANGGAL DITERIMA */}
+                          <td className="whitespace-nowrap px-4 py-3">
+                            <div className="flex items-center gap-2 text-sm text-gray-500">
+                              <FaCalendarAlt className="text-gray-400" />
+                              {formatDate(item?.penerimaan_created_at)}
+                            </div>
                           </td>
 
                           {/* CATATAN BELUM DITERIMA */}

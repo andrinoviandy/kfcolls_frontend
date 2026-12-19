@@ -18,6 +18,7 @@ import {
   FaExclamationCircle,
   FaCheck,
   FaEye,
+  FaPrint,
 } from "react-icons/fa";
 import ReactPaginate from "react-paginate";
 import Select, { components as selectComponents } from "react-select";
@@ -206,8 +207,11 @@ const normalizeRow = (item, index, page, perPage) => ({
   total_invoice:
     Number(firstValue(item, "dpp", "DPP") || 0) +
     Number(firstValue(item, "ppn", "PPN") || 0),
+  saldo_piutang: Number(
+    firstValue(item, "saldo_piutang", "outstanding", "saldo") || 0
+  ),
   outstanding: Number(
-    firstValue(item, "outstanding", "saldo_piutang", "saldo") || 0
+    firstValue(item, "saldo_piutang", "outstanding", "saldo") || 0
   ),
   tukar_faktur_nama: getTukarFakturNama(item),
   tukar_faktur_nip: getTukarFakturNip(item),
@@ -268,6 +272,7 @@ const TablePenugasanFaktur = ({
   const [selectedCabang, setSelectedCabang] = useState(null);
   const [selectedRowData, setSelectedRowData] = useState({});
   const [selectedPetugas, setSelectedPetugas] = useState("");
+  const [selectedJenisPenugasan, setSelectedJenisPenugasan] = useState("");
   const [selectedAction, setSelectedAction] = useState("");
   const [showAssignmentPanel, setShowAssignmentPanel] = useState(false);
   const [petugasOptions, setPetugasOptions] = useState([]);
@@ -615,13 +620,196 @@ const TablePenugasanFaktur = ({
     if (selectedIds.length === 0) return;
     setSelectedAction(action);
     setSelectedPetugas("");
+    setSelectedJenisPenugasan("");
     setShowAssignmentPanel(true);
     await getListPetugas(selectedRows);
   };
   const closeAssignment = () => {
     setSelectedPetugas("");
+    setSelectedJenisPenugasan("");
     setSelectedAction("");
     setShowAssignmentPanel(false);
+  };
+
+  const handlePrintTandaTerima = () => {
+    if (!selectedJenisPenugasan || !selectedPetugas) return;
+
+    const petugas = petugasOptions.find(
+      (item) => String(item.value) === String(selectedPetugas)
+    );
+    if (!petugas) return;
+
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) {
+      swal.error("Tab cetak tidak dapat dibuka. Izinkan pop-up pada browser Anda.");
+      return;
+    }
+
+    const escapeHtml = (value) =>
+      String(value ?? "-").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      }[char]));
+
+    const formatPrintDate = (value, separator = "/") => {
+      if (!value) return "-";
+      const raw = String(value).trim();
+      const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      const date = match
+        ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+        : new Date(value);
+      if (Number.isNaN(date.getTime())) return escapeHtml(value);
+      const day = String(date.getDate()).padStart(2, "0");
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      return `${day}${separator}${month}${separator}${date.getFullYear()}`;
+    };
+
+    const formatPrintNumber = (value) =>
+      new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(
+        Number(value) || 0
+      );
+
+    const today = formatPrintDate(new Date(), ".");
+    const roleLabel = selectedJenisPenugasan === "TUKAR_FAKTUR"
+      ? "Petugas Tukar Faktur"
+      : "Penagih";
+    const branchName = getCabang(selectedRows[0]);
+    const inkasoName =
+      firstValue(loginAccess, "nama", "nama_user", "full_name", "username") ||
+      "-";
+
+    const rowsHtml = selectedRows.map((item, index) => `
+      <tr>
+        <td class="center">${index + 1}</td>
+        <td class="center">${escapeHtml(item.no_faktur)}</td>
+        <td class="center">${formatPrintDate(item.document_date)}</td>
+        <td class="right">${formatPrintNumber(item.total_invoice)}</td>
+        <td class="right">${formatPrintNumber(item.saldo_piutang)}</td>
+        <td></td>
+      </tr>
+    `).join("");
+
+    printWindow.document.open();
+    printWindow.document.write(`<!DOCTYPE html>
+      <html lang="id">
+      <head>
+        <meta charset="UTF-8" />
+        <title>Nota Inkaso</title>
+        <style>
+          @page { size: A4 portrait; margin: 20px; }
+          * { box-sizing: border-box; }
+          body { margin: 0; color: #111; font-family: Arial, sans-serif; font-size: 11px; }
+          .sheet { width: 100%; min-height: 0; padding: 0; }
+          .detail thead { display: table-header-group; }
+          .detail tr, .footer tr { break-inside: avoid; page-break-inside: avoid; }
+          .footer { break-inside: avoid; page-break-inside: avoid; }
+          h2 { margin: 0; text-align: center; font-size: 20px; text-decoration: underline; }
+          .heading { position: relative; min-height: 125px; }
+          .meta { width: 410px; margin: 16px 0 0 auto; display: grid; grid-template-columns: 145px 12px 1fr; row-gap: 6px; font-size: 12px; }
+          table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+          .detail th { border: 1px solid #111; padding: 10px 5px; }
+          .detail td { border: none; padding: 10px 5px; }
+          .detail th { font-weight: bold; text-align: center; height: 48px; }
+          .detail td { height: 30px; font-size: 9px; }
+          .detail th:nth-child(1) { width: 7%; }
+          .detail th:nth-child(2) { width: 12%; }
+          .detail th:nth-child(3) { width: 13%; }
+          .detail th:nth-child(4) { width: 14%; }
+          .detail th:nth-child(5) { width: 18%; }
+          .detail th:nth-child(6) { width: 36%; }
+          .center { text-align: center; }
+          .right { text-align: right; padding-right: 12px !important; }
+          .footer { margin-top: 24px; }
+          .footer td { border: 1px solid #111; vertical-align: top; padding: 9px 6px; }
+          .handover { height: 95px; }
+          .payment { height: 115px; }
+          .signature { width: 52%; }
+          .sign-grid { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+          .sign-cell { display: flex; flex-direction: column; justify-content: space-between; min-height: 80px; }
+          .sign-name { margin-top: 48px; }
+          .payment-grid { display: grid; grid-template-columns: 70px 1fr; line-height: 20px; }
+          .payment-line { display: grid; grid-template-columns: 1fr 65%; }
+          @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+        </style>
+      </head>
+      <body>
+        <main class="sheet">
+          <div class="heading">
+            <h2>NOTA INKASO</h2>
+            <div class="meta">
+              <span>Nama Cabang</span><span>:</span><span>${escapeHtml(branchName)}</span>
+              <span>Tanggal Penugasan</span><span>:</span><span>${today}</span>
+              <span>${roleLabel}</span><span>:</span><span>${escapeHtml(petugas.nama)}</span>
+            </div>
+          </div>
+          <table class="detail">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>No. Billing</th>
+                <th>Posting Date</th>
+                <th>Nilai Faktur</th>
+                <th>Sisa Saldo Piutang</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <table class="footer">
+            <tr class="handover">
+              <td style="width:48%">
+                Faktur yang diserahkan<br /><br />
+                Faktur yang dikembalikan
+              </td>
+              <td class="signature">
+                <div class="sign-grid">
+                  <div class="sign-cell">
+                    <span>Petugas Inkaso</span>
+                    <span class="sign-name">(${escapeHtml(inkasoName)})</span>
+                  </div>
+                  <div class="sign-cell">
+                    <span>${roleLabel}</span>
+                    <span class="sign-name">(${escapeHtml(petugas.nama)})</span>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr class="payment">
+              <td>
+                <div class="payment-grid">
+                  <span>Tertagih</span>
+                  <div>
+                    <div class="payment-line"><span>Uang Tunai</span><span>Rp.</span></div>
+                    <div class="payment-line"><span>Transfer Bank</span><span>Rp.</span></div>
+                    <div class="payment-line"><span>Giro/Cek Mundur</span><span>Rp.</span></div>
+                    <div class="payment-line"><span>SSP</span><span>Rp.</span></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="sign-grid">
+                  <div class="sign-cell">
+                    <span>TANDA TANGAN &amp; CAP KASIR</span>
+                  </div>
+                  <div class="sign-cell">
+                    <span>${roleLabel}</span>
+                    <span class="sign-name">(${escapeHtml(petugas.nama)})</span>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </main>
+        <script>
+          window.onafterprint = () => window.close();
+          window.onload = () => window.print();
+        </script>
+      </body>
+      </html>`);
+    printWindow.document.close();
   };
   const handleAssignment = async () => {
     if (!selectedPetugas || !selectedAction) return;
@@ -865,6 +1053,7 @@ const TablePenugasanFaktur = ({
     { label: "PPN", icon: <FaFileInvoiceDollar /> },
     { label: "PPh", icon: <FaFileInvoiceDollar /> },
     { label: "Total Invoice", icon: <FaFileInvoiceDollar /> },
+    { label: "Saldo Piutang", icon: <FaFileInvoiceDollar /> },
     { label: "Petugas Tukar Faktur", icon: <FaExchangeAlt /> },
     { label: "Petugas Penagihan", icon: <FaRoute /> },
     // { label: "Status", icon: <FaCheckCircle /> },
@@ -1224,6 +1413,14 @@ const TablePenugasanFaktur = ({
               <FaRoute />
               Tukar Faktur &amp; Penagihan ({selectedIds.length})
             </button>
+            <button
+              type="button"
+              onClick={() => openAssignment("CETAK_TANDA_TERIMA")}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-md"
+            >
+              <FaPrint />
+              Cetak Tanda Terima ({selectedIds.length})
+            </button>
           </div>
         </div>
       )}
@@ -1438,6 +1635,9 @@ const TablePenugasanFaktur = ({
                         <td className="px-4 py-3 whitespace-nowrap font-bold text-gray-800">
                           {formatRupiah(v.total_invoice)}
                         </td>
+                        <td className="px-4 py-3 whitespace-nowrap font-bold text-red-600">
+                          {formatRupiah(v.saldo_piutang)}
+                        </td>
                         <td className="px-4 py-3 whitespace-nowrap">
                           {v.tukar_faktur_nama ? (
                             <div className="flex items-center gap-2 min-w-[190px]">
@@ -1620,6 +1820,8 @@ const TablePenugasanFaktur = ({
                       <FaExchangeAlt />
                     ) : selectedAction === "tukar_faktur_penagihan" ? (
                       <span className="flex items-center gap-1"><FaExchangeAlt /><FaRoute /></span>
+                    ) : selectedAction === "CETAK_TANDA_TERIMA" ? (
+                      <FaPrint />
                     ) : (
                       <FaRoute />
                     )}
@@ -1630,10 +1832,12 @@ const TablePenugasanFaktur = ({
                         ? "Penugasan Tukar Faktur"
                         : selectedAction === "tukar_faktur_penagihan"
                           ? "Penugasan Tukar Faktur & Penagihan"
-                          : "Penugasan Penagihan"}
+                          : selectedAction === "CETAK_TANDA_TERIMA"
+                            ? "Cetak Tanda Terima"
+                            : "Penugasan Penagihan"}
                     </h3>
                     <p className="text-xs text-white/70">
-                      {selectedIds.length} faktur akan ditugaskan
+                      {selectedIds.length} faktur {selectedAction === "CETAK_TANDA_TERIMA" ? "akan dicetak" : "akan ditugaskan"}
                     </p>
                   </div>
                 </div>
@@ -1647,6 +1851,29 @@ const TablePenugasanFaktur = ({
               </div>
             </div>
             <div className="p-5 overflow-y-auto flex-1">
+              {selectedAction === "CETAK_TANDA_TERIMA" && (
+                <div className="mb-5">
+                  <label className="mb-2 block text-sm font-semibold text-gray-700">
+                    Jenis Penugasan
+                  </label>
+                  <Select
+                    options={[
+                      { label: "Penagihan", value: "PENAGIHAN" },
+                      { label: "Tukar Faktur", value: "TUKAR_FAKTUR" },
+                    ]}
+                    value={[
+                      { label: "Penagihan", value: "PENAGIHAN" },
+                      { label: "Tukar Faktur", value: "TUKAR_FAKTUR" },
+                    ].find((item) => item.value === selectedJenisPenugasan) || null}
+                    onChange={(selected) => {
+                      setSelectedJenisPenugasan(selected?.value || "");
+                      setSelectedPetugas("");
+                    }}
+                    placeholder="Pilih jenis penugasan..."
+                    styles={filterSelectStyles}
+                  />
+                </div>
+              )}
               <div className="mb-5">
                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Pilih Petugas
@@ -1661,7 +1888,7 @@ const TablePenugasanFaktur = ({
                   }
                   placeholder={loadingPetugas ? "Memuat petugas..." : "Pilih petugas..."}
                   isLoading={loadingPetugas}
-                  isDisabled={loadingPetugas}
+                  isDisabled={loadingPetugas || (selectedAction === "CETAK_TANDA_TERIMA" && !selectedJenisPenugasan)}
                   noOptionsMessage={() => "Tidak ada petugas untuk cabang yang dipilih"}
                   styles={filterSelectStyles}
                 />
@@ -1691,7 +1918,9 @@ const TablePenugasanFaktur = ({
                       ? "Faktur untuk Tukar Faktur"
                       : selectedAction === "tukar_faktur_penagihan"
                         ? "Faktur untuk Tukar Faktur & Penagihan"
-                        : "Faktur untuk Penagihan"}
+                        : selectedAction === "CETAK_TANDA_TERIMA"
+                          ? "Faktur dalam Tanda Terima"
+                          : "Faktur untuk Penagihan"}
                   </p>
                   <span className="text-xs font-semibold text-primary bg-blue-50 px-2.5 py-1 rounded-full">
                     {selectedIds.length} Faktur
@@ -1732,14 +1961,24 @@ const TablePenugasanFaktur = ({
               </button>
               <button
                 type="button"
-                disabled={!selectedPetugas || loading}
-                onClick={handleAssignment}
+                disabled={
+                  !selectedPetugas ||
+                  loading ||
+                  (selectedAction === "CETAK_TANDA_TERIMA" && !selectedJenisPenugasan)
+                }
+                onClick={
+                  selectedAction === "CETAK_TANDA_TERIMA"
+                    ? handlePrintTandaTerima
+                    : handleAssignment
+                }
                 className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90 shadow-md disabled:bg-gray-300 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
               >
                 {selectedAction === "TUKAR_FAKTUR" ? (
                   <FaExchangeAlt />
                 ) : selectedAction === "tukar_faktur_penagihan" ? (
                   <span className="flex items-center gap-1"><FaExchangeAlt /><FaRoute /></span>
+                ) : selectedAction === "CETAK_TANDA_TERIMA" ? (
+                  <FaPrint />
                 ) : (
                   <FaRoute />
                 )}
@@ -1747,7 +1986,9 @@ const TablePenugasanFaktur = ({
                   ? "Tugaskan Tukar Faktur"
                   : selectedAction === "tukar_faktur_penagihan"
                     ? "Tugaskan Tukar Faktur & Penagihan"
-                    : "Tugaskan Penagihan"}
+                    : selectedAction === "CETAK_TANDA_TERIMA"
+                      ? "Cetak"
+                      : "Tugaskan Penagihan"}
               </button>
             </div>
           </div>

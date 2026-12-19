@@ -792,6 +792,16 @@ const TableBayarFaktur = ({
           value: item?.kd_ref,
         })));
       }
+      const refBankBpd = loginAccess?.cabang_id === '2000' ? await storeSchema.actions.getReferensiByJenis("bank_bpd") : await storeSchema.actions.getSubReferensiByJenis("bank_bpd", loginAccess?.cabang_id);
+      if (refBankBpd?.status === true) {
+        setBankOptions((prev) => [
+          ...prev,
+          ...(refBankBpd?.data || []).map((item) => ({
+            label: item?.ur_ref,
+            value: item?.kd_ref,
+          })),
+        ]);
+      }
     } catch (error) {
       console.error("ERROR GET REFERENSI CABANG:", error);
     }
@@ -3692,7 +3702,7 @@ const TableBayarFaktur = ({
                 </button>
               </>
             )}
-            {!['06', '04', '01'].includes(loginAccess?.role_id) && (
+            {!['06', '04', '01', '02'].includes(loginAccess?.role_id) && (
               <button type="button" onClick={openBiayaLain} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800 transition shadow-sm whitespace-nowrap">
                 <FaFileInvoiceDollar /> Biaya Lain
               </button>
@@ -4277,11 +4287,11 @@ const TableBayarFaktur = ({
                                 <>
                                   <td
                                     className="
-                                px-4
-                                py-3
-                                whitespace-nowrap
-                                text-center
-                              "
+                                      px-4
+                                      py-3
+                                      whitespace-nowrap
+                                      text-center
+                                    "
                                   >
                                     {['04', '00', '03'].includes(loginAccess?.role_id) && (
                                       <>
@@ -4337,20 +4347,20 @@ const TableBayarFaktur = ({
                                                       type="button"
                                                       onClick={() => openPayment(v)}
                                                       className="
-                                        inline-flex
-                                        items-center
-                                        gap-2
-                                        px-4
-                                        py-2
-                                        rounded-full
-                                        bg-primary
-                                        text-white
-                                        text-xs
-                                        font-semibold
-                                        hover:opacity-90
-                                        transition
-                                        shadow-sm
-                                      "
+                                                        inline-flex
+                                                        items-center
+                                                        gap-2
+                                                        px-4
+                                                        py-2
+                                                        rounded-full
+                                                        bg-primary
+                                                        text-white
+                                                        text-xs
+                                                        font-semibold
+                                                        hover:opacity-90
+                                                        transition
+                                                        shadow-sm
+                                                      "
                                                     >
 
                                                       <FaMoneyBillWave />

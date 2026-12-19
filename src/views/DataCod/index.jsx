@@ -565,7 +565,7 @@ const DataCod = () => {
           {/* BUTTON INPUT COD */}
           {/* ================================================ */}
 
-          {loginAccess?.role_id !== '06' && (
+          {!['06', '02'].includes(loginAccess?.role_id) && (
             <div className="flex flex-wrap justify-end gap-3">
               <button
                 type="button"

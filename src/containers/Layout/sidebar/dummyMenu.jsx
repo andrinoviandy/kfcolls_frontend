@@ -32,7 +32,7 @@ export const dummyMenu = [
         name: "Dashboard V2",
         path: "/dashboardv2",
         icon: FaTachometerAlt,
-        roles: ['00', '06'],
+        roles: ['00', '06', '01'],
         submenu: [],
     },
     {
@@ -64,7 +64,7 @@ export const dummyMenu = [
         name: "Kreasi Faktur",
         path: "/kreasi-faktur",
         icon: FaFileCircleCheck,
-        roles: ['00', '02', '06'],
+        roles: ['00', '02', '06', '03'],
         submenu: [],
     },
     {
@@ -104,7 +104,7 @@ export const dummyMenu = [
         name: "Verifikasi Pembayaran",
         path: "/verifikasi-pembayaran",
         icon: FaMoneyCheckAlt,
-        roles: ['03', '00', '02', '06', '01'],
+        roles: ['03', '00', '06', '01'],
         submenu: [],
     },
     // {
