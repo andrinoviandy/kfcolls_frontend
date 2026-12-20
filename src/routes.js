@@ -72,8 +72,8 @@ const routes = [
   },
   {
     path: '/dashboard',
-    // component: Dashboard,
-    component: DashboardV2,
+    component: Dashboard,
+    // component: DashboardV2,
   },
   {
     path: '/dashboardv2',
