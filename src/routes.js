@@ -57,6 +57,7 @@ import DataCod from 'views/DataCod'
 import KreasiFaktur from 'views/KreasiFaktur'
 import MasterTarget from 'views/MasterTarget'
 import DataDoar from 'views/Doar'
+import PiutangCutOff from 'views/PiutangCutOff'
 // import Profile from 'views/ProfileUser'
 
 // const Dashboard = lazy(() => import('../pages/Dashboard'))
@@ -71,7 +72,8 @@ const routes = [
   },
   {
     path: '/dashboard',
-    component: Dashboard,
+    // component: Dashboard,
+    component: DashboardV2,
   },
   {
     path: '/dashboardv2',
@@ -88,6 +90,10 @@ const routes = [
   {
     path: '/data-piutang',
     component: DataPiutang,
+  },
+  {
+    path: '/piutang-cut-off',
+    component: PiutangCutOff,
   },
   {
     path: '/kreasi-faktur',
