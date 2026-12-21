@@ -5838,7 +5838,12 @@ const Dashboard = () => {
                   overflow-x-auto
                 ">
 
-                  <div className="w-full h-[300px] min-w-0">
+                  <div
+                    className="h-[300px]"
+                    style={{
+                      width: `${Math.max(performanceChartData.length * 110, 700)}px`,
+                    }}
+                  >
 
                     <ResponsiveContainer
                       width="100%"
@@ -5877,7 +5882,7 @@ const Dashboard = () => {
                             fontSize: 9,
                             fill: '#6b7280',
                           }}
-                          interval="preserveStartEnd"
+                          interval={0}
                           angle={
                             (performanceDimension ===
                               'customer' ||
