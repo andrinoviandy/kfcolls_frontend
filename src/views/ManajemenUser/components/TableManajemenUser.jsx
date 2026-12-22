@@ -4,6 +4,8 @@ import React, {
   useState,
 } from "react";
 
+import Select from "react-select";
+
 import {
   FaEllipsisV,
   FaHashtag,
@@ -39,6 +41,38 @@ import {
 
 import storeSchema from "global/store";
 
+const filterSelectStyles = {
+  control: (base, state) => ({
+    ...base,
+    minHeight: 38,
+    height: 38,
+    borderRadius: 9999,
+    borderColor: state.isFocused ? "#2563eb" : "#e5e7eb",
+    boxShadow: state.isFocused ? "0 0 0 2px rgba(37, 99, 235, 0.10)" : "0 1px 2px rgba(0, 0, 0, 0.04)",
+    "&:hover": { borderColor: "#93c5fd" },
+    cursor: "pointer",
+    backgroundColor: "#ffffff",
+  }),
+  valueContainer: base => ({ ...base, padding: "0 12px" }),
+  singleValue: base => ({ ...base, color: "#374151", fontSize: 13, fontWeight: 500 }),
+  placeholder: base => ({ ...base, color: "#9ca3af", fontSize: 13 }),
+  input: base => ({ ...base, color: "#374151", fontSize: 13, margin: 0, padding: 0 }),
+  indicatorSeparator: () => ({ display: "none" }),
+  dropdownIndicator: base => ({ ...base, padding: "0 9px", color: "#9ca3af" }),
+  clearIndicator: base => ({ ...base, padding: "0 4px" }),
+  menu: base => ({ ...base, zIndex: 9999, borderRadius: 12, overflow: "hidden" }),
+  menuPortal: base => ({ ...base, zIndex: 9999 }),
+  option: (base, state) => ({
+    ...base,
+    fontSize: 13,
+    padding: "9px 12px",
+    cursor: "pointer",
+    color: state.isSelected ? "#ffffff" : "#374151",
+    backgroundColor: state.isSelected ? "#2563eb" : state.isFocused ? "#eff6ff" : "#ffffff",
+    ":active": { backgroundColor: "#dbeafe" },
+  }),
+};
+
 const createEmptyUserForm = () => ({
   id: "",
   username: "",
@@ -47,6 +81,7 @@ const createEmptyUserForm = () => ({
   nama: "",
   email: "",
   no_telepon: "",
+  kode_sales: "",
   role_id: "",
   role: "",
   cabang_id: "",
@@ -106,6 +141,11 @@ const roleConfig = {
   "Salesman":
     "bg-orange-50 text-orange-700",
 
+};
+
+const isSalesOrPenagihRole = role => {
+  const normalizedRole = String(role || "").trim().toLowerCase();
+  return normalizedRole.includes("sales") || normalizedRole.includes("penagih");
 };
 
 
@@ -681,6 +721,13 @@ const TableManajemenUser = ({
     const selectedCabang = cabangOptions.find(
       item => String(item?.value) === String(editData.cabang_id)
     );
+    const isSalesOrPenagih = isSalesOrPenagihRole(selectedRole?.label || editData.role);
+
+    if (isSalesOrPenagih && !String(editData.kode_sales || "").trim()) {
+      await swal.warning("Kode Sales wajib diisi untuk role Sales/Penagih.");
+      return;
+    }
+
     const isActive = editData.status === "AKTIF";
     const payload = {
       username: editData.username.trim(),
@@ -688,6 +735,7 @@ const TableManajemenUser = ({
       nama: editData.nama.trim(),
       email: editData.email || "",
       no_telepon: editData.no_telepon || "",
+      kode_sales: isSalesOrPenagih ? String(editData.kode_sales || "").trim() : "",
       role_id: editData.role_id,
       ur_role_id: selectedRole?.label || editData.role || "",
       cabang_id: editData.cabang_id,
@@ -989,165 +1037,98 @@ const TableManajemenUser = ({
         >
 
           {/* STATUS */}
-
-          <select
-            className="
-              select
-              select-sm
-              select-bordered
-              rounded-full
-              bg-white
-              min-w-[150px]
-            "
-            value={
-              selectedStatus
-            }
-            onChange={
-              e => {
-
-                setSelectedStatus(
-                  e.target.value
-                );
-
-                setCurrentPage(
-                  1
-                );
-
-              }
-            }
-          >
-
-            <option value="ALL">
-              Semua Status
-            </option>
-
-            <option value="AKTIF">
-              Aktif
-            </option>
-
-            <option value="NONAKTIF">
-              Nonaktif
-            </option>
-
-          </select>
-
+          <div className="w-full sm:w-[155px]">
+            <Select
+              value={{
+                value: selectedStatus,
+                label: selectedStatus === "ALL" ? "Semua Status" : selectedStatus === "AKTIF" ? "Aktif" : "Nonaktif",
+              }}
+              options={[
+                { value: "ALL", label: "Semua Status" },
+                { value: "AKTIF", label: "Aktif" },
+                { value: "NONAKTIF", label: "Nonaktif" },
+              ]}
+              onChange={option => {
+                setSelectedStatus(option?.value || "ALL");
+                setCurrentPage(1);
+              }}
+              isSearchable
+              isClearable={false}
+              placeholder="Pilih Status"
+              classNamePrefix="filter-select"
+              styles={filterSelectStyles}
+              menuPortalTarget={document.body}
+              menuPosition="fixed"
+            />
+          </div>
 
           {/* ROLE */}
-
-          <select
-            className="
-              select
-              select-sm
-              select-bordered
-              rounded-full
-              bg-white
-              min-w-[170px]
-            "
-            value={
-              selectedRole
-            }
-            onChange={
-              e => {
-
-                setSelectedRole(
-                  e.target.value
-                );
-
-                setCurrentPage(
-                  1
-                );
-
+          <div className="w-full sm:w-[190px]">
+            <Select
+              value={
+                selectedRole === "ALL"
+                  ? { value: "ALL", label: "Semua Role" }
+                  : roleOptions.find(item => String(item.value) === String(selectedRole))
+                    ? {
+                        value: String(selectedRole),
+                        label: roleOptions.find(item => String(item.value) === String(selectedRole))?.label,
+                      }
+                    : null
               }
-            }
-          >
-
-            <option value="ALL">
-              Semua Role
-            </option>
-
-            {
-              roleOptions.map(
-                role => (
-
-                  <option
-                    key={
-                      role.value
-                    }
-                    value={
-                      role.value
-                    }
-                  >
-
-                    {
-                      role.label
-                    }
-
-                  </option>
-
-                )
-              )
-            }
-
-          </select>
-
+              options={[
+                { value: "ALL", label: "Semua Role" },
+                ...roleOptions.map(role => ({
+                  value: String(role.value),
+                  label: role.label,
+                })),
+              ]}
+              onChange={option => {
+                setSelectedRole(option?.value || "ALL");
+                setCurrentPage(1);
+              }}
+              isSearchable
+              isClearable={false}
+              placeholder="Cari Role..."
+              classNamePrefix="filter-select"
+              styles={filterSelectStyles}
+              menuPortalTarget={document.body}
+              menuPosition="fixed"
+            />
+          </div>
 
           {/* CABANG */}
-
-          <select
-            className="
-              select
-              select-sm
-              select-bordered
-              rounded-full
-              bg-white
-              min-w-[180px]
-            "
-            value={
-              selectedCabang
-            }
-            onChange={
-              e => {
-
-                setSelectedCabang(
-                  e.target.value
-                );
-
-                setCurrentPage(
-                  1
-                );
-
+          <div className="w-full sm:w-[210px]">
+            <Select
+              value={
+                selectedCabang === "ALL"
+                  ? { value: "ALL", label: "Semua Cabang" }
+                  : cabangOptions.find(item => String(item.value) === String(selectedCabang))
+                    ? {
+                        value: String(selectedCabang),
+                        label: cabangOptions.find(item => String(item.value) === String(selectedCabang))?.label,
+                      }
+                    : null
               }
-            }
-          >
-
-            <option value="ALL">
-              Semua Cabang
-            </option>
-
-            {
-              cabangOptions.map(
-                cabang => (
-
-                  <option
-                    key={
-                      cabang.value
-                    }
-                    value={
-                      cabang.value
-                    }
-                  >
-
-                    {
-                      cabang.label
-                    }
-
-                  </option>
-
-                )
-              )
-            }
-
-          </select>
+              options={[
+                { value: "ALL", label: "Semua Cabang" },
+                ...cabangOptions.map(cabang => ({
+                  value: String(cabang.value),
+                  label: cabang.label,
+                })),
+              ]}
+              onChange={option => {
+                setSelectedCabang(option?.value || "ALL");
+                setCurrentPage(1);
+              }}
+              isSearchable
+              isClearable={false}
+              placeholder="Cari Cabang..."
+              classNamePrefix="filter-select"
+              styles={filterSelectStyles}
+              menuPortalTarget={document.body}
+              menuPosition="fixed"
+            />
+          </div>
 
 
           {/* RESET */}
@@ -3135,6 +3116,9 @@ const TableManajemenUser = ({
                               role:
                                 selected?.label ||
                                 "",
+                              kode_sales: isSalesOrPenagihRole(selected?.label)
+                                ? prev.kode_sales || ""
+                                : "",
                             })
                           );
                         }
@@ -3170,6 +3154,31 @@ const TableManajemenUser = ({
 
                 </div>
 
+                {isSalesOrPenagihRole(
+                  roleOptions.find(item => String(item?.value) === String(editData.role_id))?.label || editData.role
+                ) && (
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Kode Sales <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <FaHashtag className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+                      <input
+                        type="text"
+                        value={editData.kode_sales || ""}
+                        onChange={e =>
+                          setEditData(prev => ({
+                            ...prev,
+                            kode_sales: e.target.value,
+                          }))
+                        }
+                        placeholder="Masukkan kode sales"
+                        className="input input-bordered w-full rounded-xl pl-11"
+                        disabled={isSaving}
+                      />
+                    </div>
+                  </div>
+                )}
 
                 {/* CABANG */}
 
