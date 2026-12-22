@@ -1605,7 +1605,7 @@ const TablePiutangCutOff = ({
 
           <div className="w-full sm:w-auto">
             <label className="mb-1 block text-xs font-medium text-gray-600">
-              Tanggal Cut Off
+              Tanggal Cut Off Jatuh Tempo
             </label>
 
             <div className="flex flex-wrap items-center gap-2 bg-white border border-gray-200 rounded-full px-3 h-9 shadow-sm">

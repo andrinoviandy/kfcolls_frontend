@@ -771,6 +771,15 @@ const TableDataPiutang = ({
   const [filterPrinciple, setFilterPrinciple] =
     useState([]);
 
+  const [filterStatusJto, setFilterStatusJto] =
+    useState("");
+
+  const statusJtoOptions = [
+    { label: "Belum JTO", value: "Belum JTO" },
+    { label: "Akan JTO", value: "Akan JTO" },
+    { label: "Sudah JTO", value: "Sudah JTO" },
+  ];
+
   const today = new Date();
   const defaultEndDate = [
     today.getFullYear(),
@@ -794,6 +803,7 @@ const TableDataPiutang = ({
     customer: [],
     channel: [],
     principle: [],
+    statusJto: "",
     startDate: defaultStartDate,
     endDate: defaultEndDate,
   });
@@ -1059,6 +1069,7 @@ const TableDataPiutang = ({
         customer: appliedFilters.customer.length ? appliedFilters.customer : "ALL",
         customer_group: appliedFilters.channel.length ? appliedFilters.channel : "ALL",
         principle: appliedFilters.principle.length ? appliedFilters.principle : "ALL",
+        status_jto: appliedFilters.statusJto || "ALL",
         start_date: appliedFilters.startDate,
         end_date: appliedFilters.endDate,
       };
@@ -1307,6 +1318,7 @@ const TableDataPiutang = ({
       customer: [...filterCustomer],
       channel: [...filterChannel],
       principle: [...filterPrinciple],
+      statusJto: filterStatusJto,
       startDate: filterStartDate,
       endDate: filterEndDate,
     });
@@ -1319,6 +1331,7 @@ const TableDataPiutang = ({
     setFilterCustomer([]);
     setFilterChannel([]);
     setFilterPrinciple([]);
+    setFilterStatusJto("");
     setFilterStartDate(defaultStartDate);
     setFilterEndDate(defaultEndDate);
     setAppliedFilters({
@@ -1326,6 +1339,7 @@ const TableDataPiutang = ({
       customer: [],
       channel: [],
       principle: [],
+      statusJto: "",
       startDate: defaultStartDate,
       endDate: defaultEndDate,
     });
@@ -1599,6 +1613,23 @@ const TableDataPiutang = ({
               closeMenuOnSelect={false}
               hideSelectedOptions={false}
               components={filterSelectComponents}
+              styles={filterSelectStyles}
+            />
+          </div>
+
+          <div className="w-full min-w-[180px] sm:w-[210px]">
+            <label className="mb-1 block text-xs font-medium text-gray-600">
+              Status JTO
+            </label>
+
+            <Select
+              isClearable
+              options={statusJtoOptions}
+              value={statusJtoOptions.find((item) => item.value === filterStatusJto) || null}
+              onChange={(selected) => {
+                setFilterStatusJto(selected?.value || "");
+              }}
+              placeholder="Semua Status JTO"
               styles={filterSelectStyles}
             />
           </div>
