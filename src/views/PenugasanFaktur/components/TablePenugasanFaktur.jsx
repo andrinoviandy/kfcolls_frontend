@@ -247,10 +247,16 @@ const TablePenugasanFaktur = ({
     total_faktur: 0,
     belum_ditugaskan: 0,
     sudah_ditugaskan: 0,
+    sudah_ditugaskan_tukar_faktur: 0,
+    sudah_ditugaskan_penagihan: 0,
     faktur_kembali_tukar_faktur_accept: 0,
     faktur_kembali_tukar_faktur_reject: 0,
+    faktur_kembali_tukar_faktur_menunggu: 0,
     faktur_kembali_penagihan_accept: 0,
     faktur_kembali_penagihan_reject: 0,
+    faktur_kembali_penagihan_menunggu: 0,
+    faktur_kembali_tukar_faktur: 0,
+    faktur_kembali_penagihan: 0,
     faktur_kembali_kendala_customer: 0,
   });
   const [totalData, setTotalData] = useState(0);
@@ -435,17 +441,35 @@ const TablePenugasanFaktur = ({
         ),
         belum_ditugaskan: Number(summary?.belum_ditugaskan || 0),
         sudah_ditugaskan: Number(summary?.sudah_ditugaskan || 0),
+        sudah_ditugaskan_tukar_faktur: Number(
+          summary?.sudah_ditugaskan_tukar_faktur || 0
+        ),
+        sudah_ditugaskan_penagihan: Number(
+          summary?.sudah_ditugaskan_penagihan || 0
+        ),
         faktur_kembali_tukar_faktur_accept: Number(
           summary?.faktur_kembali_tukar_faktur_accept || 0
         ),
         faktur_kembali_tukar_faktur_reject: Number(
           summary?.faktur_kembali_tukar_faktur_reject || 0
         ),
+        faktur_kembali_tukar_faktur_menunggu: Number(
+          summary?.faktur_kembali_tukar_faktur_menunggu || 0
+        ),
         faktur_kembali_penagihan_accept: Number(
           summary?.faktur_kembali_penagihan_accept || 0
         ),
         faktur_kembali_penagihan_reject: Number(
           summary?.faktur_kembali_penagihan_reject || 0
+        ),
+        faktur_kembali_penagihan_menunggu: Number(
+          summary?.faktur_kembali_penagihan_menunggu || 0
+        ),
+        faktur_kembali_tukar_faktur: Number(
+          summary?.faktur_kembali_tukar_faktur || 0
+        ),
+        faktur_kembali_penagihan: Number(
+          summary?.faktur_kembali_penagihan || 0
         ),
         faktur_kembali_kendala_customer: Number(
           summary?.faktur_kembali_kendala_customer || 0
@@ -460,11 +484,17 @@ const TablePenugasanFaktur = ({
         total_faktur: 0,
         belum_ditugaskan: 0,
         sudah_ditugaskan: 0,
+        sudah_ditugaskan_tukar_faktur: 0,
+        sudah_ditugaskan_penagihan: 0,
         faktur_kembali_tukar_faktur_accept: 0,
         faktur_kembali_tukar_faktur_reject: 0,
+        faktur_kembali_tukar_faktur_menunggu: 0,
         faktur_kembali_penagihan_accept: 0,
         faktur_kembali_penagihan_reject: 0,
-        faktur_kembali_kendala_customer: 0,
+        faktur_kembali_penagihan_menunggu: 0,
+        faktur_kembali_tukar_faktur: 0,
+    faktur_kembali_penagihan: 0,
+    faktur_kembali_kendala_customer: 0,
       });
       await swal.error(error?.message || "Gagal mengambil data faktur petugas");
     } finally {
@@ -1166,7 +1196,14 @@ const TablePenugasanFaktur = ({
                 { label: "Belum Ditugaskan", value: "BELUM_DITUGASKAN" },
                 { label: "Sudah Ditugaskan Tukar Faktur", value: "SUDAH_DITUGASKAN_TUKAR_FAKTUR" },
                 { label: "Sudah Ditugaskan Penagihan", value: "SUDAH_DITUGASKAN_PENAGIHAN" },
-                { label: "Sudah Ditugaskan Keduanya", value: "SUDAH_DITUGASKAN_KEDUANYA" },
+                {
+                  label: "Menunggu (Tukar Faktur)",
+                  value: "TUKAR_FAKTUR_MENUNGGU",
+                },
+                {
+                  label: "Menunggu (Penagihan)",
+                  value: "PENAGIHAN_MENUNGGU",
+                },
                 {
                   label: "Tukar Faktur (Accept)",
                   value: "TUKAR_FAKTUR_ACCEPT",
@@ -1197,7 +1234,14 @@ const TablePenugasanFaktur = ({
                 { label: "Belum Ditugaskan", value: "BELUM_DITUGASKAN" },
                 { label: "Sudah Ditugaskan Tukar Faktur", value: "SUDAH_DITUGASKAN_TUKAR_FAKTUR" },
                 { label: "Sudah Ditugaskan Penagihan", value: "SUDAH_DITUGASKAN_PENAGIHAN" },
-                { label: "Sudah Ditugaskan Keduanya", value: "SUDAH_DITUGASKAN_KEDUANYA" },
+                {
+                  label: "Menunggu (Tukar Faktur)",
+                  value: "TUKAR_FAKTUR_MENUNGGU",
+                },
+                {
+                  label: "Menunggu (Penagihan)",
+                  value: "PENAGIHAN_MENUNGGU",
+                },
                 {
                   label: "Tukar Faktur (Accept)",
                   value: "TUKAR_FAKTUR_ACCEPT",
@@ -1262,106 +1306,149 @@ const TablePenugasanFaktur = ({
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4">
-        <div className="rounded-2xl bg-blue-50 border border-blue-100 p-4">
-          <div className="flex justify-between">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
+        {/* Total Faktur */}
+        <div className="min-h-[164px] h-full rounded-2xl bg-gradient-to-br from-blue-50 to-white border border-blue-100 p-5 shadow-sm flex flex-col justify-between">
+          <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-sm text-blue-700">Total Faktur</p>
-              <p className="text-2xl font-bold text-blue-900">
+              <p className="text-sm font-medium text-blue-700">Total Faktur</p>
+              <p className="mt-2 text-3xl font-bold tracking-tight text-blue-950">
                 {formatNumber(summaryData.total_faktur)}
               </p>
             </div>
-            <div className="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center">
-              <FaClipboardList className="text-blue-600" />
+            <div className="w-11 h-11 shrink-0 rounded-xl bg-blue-100 flex items-center justify-center">
+              <FaClipboardList className="text-blue-600 text-lg" />
             </div>
           </div>
+          <p className="text-xs text-blue-600">Seluruh faktur yang diterima</p>
         </div>
-        <div className="rounded-2xl bg-amber-50 border border-amber-100 p-4">
-          <div className="flex justify-between">
+
+        {/* Belum Ditugaskan */}
+        <div className="min-h-[164px] h-full rounded-2xl bg-gradient-to-br from-amber-50 to-white border border-amber-100 p-5 shadow-sm flex flex-col justify-between">
+          <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-sm text-amber-700">Belum Ditugaskan</p>
-              <p className="text-2xl font-bold text-amber-900">
+              <p className="text-sm font-medium text-amber-700">Belum Ditugaskan</p>
+              <p className="mt-2 text-3xl font-bold tracking-tight text-amber-950">
                 {formatNumber(summaryData.belum_ditugaskan)}
               </p>
             </div>
-            <div className="w-11 h-11 rounded-xl bg-amber-100 flex items-center justify-center">
-              <FaClock className="text-amber-600" />
+            <div className="w-11 h-11 shrink-0 rounded-xl bg-amber-100 flex items-center justify-center">
+              <FaClock className="text-amber-600 text-lg" />
+            </div>
+          </div>
+          <p className="text-xs text-amber-600">Belum memiliki penugasan aktif</p>
+        </div>
+
+        {/* Faktur Kembali */}
+        <div className="min-h-[164px] h-full rounded-2xl bg-gradient-to-br from-rose-50 to-white border border-rose-100 p-5 shadow-sm flex flex-col">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div>
+              <p className="text-sm font-semibold text-rose-800">Faktur Kembali</p>
+              <p className="text-xs text-rose-600 mt-0.5">Karena kendala customer</p>
+            </div>
+            <div className="w-11 h-11 shrink-0 rounded-xl bg-rose-100 flex items-center justify-center">
+              <FaTimes className="text-rose-600 text-lg" />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3 mt-auto">
+            <div className="min-w-0 rounded-xl bg-white/90 border border-orange-100 p-3">
+              <p className="text-xs font-semibold text-orange-700 truncate">Tukar Faktur</p>
+              <p className="mt-1 text-2xl leading-none font-bold text-orange-800">
+                {formatNumber(summaryData.faktur_kembali_tukar_faktur)}
+              </p>
+            </div>
+            <div className="min-w-0 rounded-xl bg-white/90 border border-blue-100 p-3">
+              <p className="text-xs font-semibold text-blue-700 truncate">Penagihan</p>
+              <p className="mt-1 text-2xl leading-none font-bold text-blue-800">
+                {formatNumber(summaryData.faktur_kembali_penagihan)}
+              </p>
             </div>
           </div>
         </div>
-        <div className="rounded-2xl bg-green-50 border border-green-100 p-4">
-          <div className="flex justify-between">
+
+        {/* Sudah Ditugaskan */}
+        <div className="min-h-[164px] h-full rounded-2xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-100 p-5 shadow-sm flex flex-col">
+          <div className="flex items-start justify-between gap-3 mb-4">
             <div>
-              <p className="text-sm text-green-700">Sudah Ditugaskan</p>
-              <p className="text-2xl font-bold text-green-900">
+              <p className="text-sm font-semibold text-emerald-800">Sudah Ditugaskan</p>
+              <p className="mt-2 text-3xl font-bold tracking-tight text-emerald-950">
                 {formatNumber(summaryData.sudah_ditugaskan)}
               </p>
             </div>
-            <div className="w-11 h-11 rounded-xl bg-green-100 flex items-center justify-center">
-              <FaCheckCircle className="text-green-600" />
+            <div className="w-11 h-11 shrink-0 rounded-xl bg-emerald-100 flex items-center justify-center">
+              <FaCheckCircle className="text-emerald-600 text-lg" />
             </div>
           </div>
-        </div>
-        <div className="rounded-2xl bg-red-50 border border-red-100 p-4">
-          <div className="flex justify-between">
-            <div>
-              <p className="text-sm text-red-700">Faktur Kembali (Kendala Customer)</p>
-              <p className="text-2xl font-bold text-red-900">
-                {formatNumber(summaryData.faktur_kembali_kendala_customer)}
+          <div className="grid grid-cols-2 gap-3 mt-auto">
+            <div className="min-w-0 rounded-xl bg-white/90 border border-orange-100 p-3">
+              <p className="text-xs font-semibold text-orange-700 truncate">Tukar Faktur</p>
+              <p className="mt-1 text-xl leading-none font-bold text-orange-800">
+                {formatNumber(summaryData.sudah_ditugaskan_tukar_faktur)}
               </p>
             </div>
-            <div className="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center">
-              <FaTimes className="text-red-600" />
+            <div className="min-w-0 rounded-xl bg-white/90 border border-blue-100 p-3">
+              <p className="text-xs font-semibold text-blue-700 truncate">Penagihan</p>
+              <p className="mt-1 text-xl leading-none font-bold text-blue-800">
+                {formatNumber(summaryData.sudah_ditugaskan_penagihan)}
+              </p>
             </div>
           </div>
         </div>
-        <div className="rounded-2xl bg-white border border-gray-200 p-4">
+
+        {/* Penugasan Tukar Faktur */}
+        <div className="min-h-[164px] h-full rounded-2xl bg-white border border-gray-200 p-5 shadow-sm flex flex-col">
           <div className="flex items-center justify-between gap-3 mb-4">
-            <p className="text-sm font-semibold text-gray-700">Penugasan Tukar Faktur</p>
+            <p className="text-sm font-semibold text-gray-800">Penugasan Tukar Faktur</p>
             <div className="w-11 h-11 shrink-0 rounded-xl bg-orange-100 flex items-center justify-center">
-              <FaExchangeAlt className="text-orange-600" />
+              <FaExchangeAlt className="text-orange-600 text-lg" />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-xl bg-green-50 border border-green-100 px-3 py-2">
-              <span className="inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-700">
-                Accept
-              </span>
-              <p className="mt-1 text-xl font-bold text-green-800">
+          <div className="grid grid-cols-3 gap-2 mt-auto">
+            <div className="min-w-0 rounded-xl bg-amber-50 border border-amber-100 p-3">
+              <p className="text-[11px] font-semibold text-amber-700">Menunggu</p>
+              <p className="mt-1 text-xl leading-none font-bold text-amber-800">
+                {formatNumber(summaryData.faktur_kembali_tukar_faktur_menunggu)}
+              </p>
+            </div>
+            <div className="min-w-0 rounded-xl bg-emerald-50 border border-emerald-100 p-3">
+              <p className="text-[11px] font-semibold text-emerald-700">Accept</p>
+              <p className="mt-1 text-xl leading-none font-bold text-emerald-800">
                 {formatNumber(summaryData.faktur_kembali_tukar_faktur_accept)}
               </p>
             </div>
-            <div className="rounded-xl bg-red-50 border border-red-100 px-3 py-2">
-              <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">
-                Reject
-              </span>
-              <p className="mt-1 text-xl font-bold text-red-800">
+            <div className="min-w-0 rounded-xl bg-rose-50 border border-rose-100 p-3">
+              <p className="text-[11px] font-semibold text-rose-700">Reject</p>
+              <p className="mt-1 text-xl leading-none font-bold text-rose-800">
                 {formatNumber(summaryData.faktur_kembali_tukar_faktur_reject)}
               </p>
             </div>
           </div>
         </div>
-        <div className="rounded-2xl bg-white border border-gray-200 p-4">
+
+        {/* Penugasan Penagihan */}
+        <div className="min-h-[164px] h-full rounded-2xl bg-white border border-gray-200 p-5 shadow-sm flex flex-col">
           <div className="flex items-center justify-between gap-3 mb-4">
-            <p className="text-sm font-semibold text-gray-700">Penugasan Penagihan</p>
+            <p className="text-sm font-semibold text-gray-800">Penugasan Penagihan</p>
             <div className="w-11 h-11 shrink-0 rounded-xl bg-blue-100 flex items-center justify-center">
-              <FaRoute className="text-blue-600" />
+              <FaRoute className="text-blue-600 text-lg" />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-xl bg-green-50 border border-green-100 px-3 py-2">
-              <span className="inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-700">
-                Accept
-              </span>
-              <p className="mt-1 text-xl font-bold text-green-800">
+          <div className="grid grid-cols-3 gap-2 mt-auto">
+            <div className="min-w-0 rounded-xl bg-amber-50 border border-amber-100 p-3">
+              <p className="text-[11px] font-semibold text-amber-700">Menunggu</p>
+              <p className="mt-1 text-xl leading-none font-bold text-amber-800">
+                {formatNumber(summaryData.faktur_kembali_penagihan_menunggu)}
+              </p>
+            </div>
+            <div className="min-w-0 rounded-xl bg-emerald-50 border border-emerald-100 p-3">
+              <p className="text-[11px] font-semibold text-emerald-700">Accept</p>
+              <p className="mt-1 text-xl leading-none font-bold text-emerald-800">
                 {formatNumber(summaryData.faktur_kembali_penagihan_accept)}
               </p>
             </div>
-            <div className="rounded-xl bg-red-50 border border-red-100 px-3 py-2">
-              <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">
-                Reject
-              </span>
-              <p className="mt-1 text-xl font-bold text-red-800">
+            <div className="min-w-0 rounded-xl bg-rose-50 border border-rose-100 p-3">
+              <p className="text-[11px] font-semibold text-rose-700">Reject</p>
+              <p className="mt-1 text-xl leading-none font-bold text-rose-800">
                 {formatNumber(summaryData.faktur_kembali_penagihan_reject)}
               </p>
             </div>
