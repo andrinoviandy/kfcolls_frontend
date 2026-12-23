@@ -4325,7 +4325,7 @@ const TableBayarFaktur = ({
                                               </button>
                                               {/* )} */}
 
-                                              {canUseFakturPaymentAction(v) && hasPenagih && !hasPendingVerifikasiPembayaran(v) && (
+                                              {canUseFakturPaymentAction(v) && hasPenagih && (
                                                 <button
                                                   type="button"
                                                   onClick={() => openFakturKembali(v)}
