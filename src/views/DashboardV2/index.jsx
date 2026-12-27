@@ -1,5 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import storeSchema from 'global/store';
+import { decodeData } from 'global/helper/jwt';
+import { getCookies } from 'global/helper/cookie';
+import TaskAktif from './TaskAktif';
 import Select, { components as selectComponents } from 'react-select';
 
 import {
@@ -543,6 +546,22 @@ const mapRefOptions = (items = [], labelKeys = [], valueKeys = []) =>
   })).filter((item) => item.label !== "" && item.value !== "");
 
 const Dashboard = () => {
+  const [loginAccess, setLoginAccess] = useState();
+
+  // Ambil data login dari cookie accountAccess, mengikuti pola BayarFaktur.
+  useEffect(() => {
+    const get = async () => {
+      try {
+        const decoded = await decodeData(getCookies("accountAccess"));
+        setLoginAccess(decoded);
+      } catch (error) {
+        console.error("GAGAL MEMBACA ACCOUNT ACCESS DASHBOARD:", error);
+        setLoginAccess(undefined);
+      }
+    };
+
+    get();
+  }, []);
 
   /* =======================================================
      FILTER STATE
@@ -4495,6 +4514,9 @@ const Dashboard = () => {
           <span>Periode data: {formatDate(appliedFilter.tanggalMulai)} – {formatDate(appliedFilter.tanggalAkhir)}</span>
         </footer>
       </div>
+
+      {/* Task Aktif hanya dirender untuk role 03, 04, dan 07. */}
+      <TaskAktif loginAccess={loginAccess} defaultOpen />
     </div>
   );
 

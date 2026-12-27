@@ -68,17 +68,18 @@ const accountAccess = getCookies("accountAccess");
 const routes = [
   {
     path: '/', // the url
-    component: Dashboard, // view rendered
+    // component: Dashboard, // view rendered
+    component: DashboardV2,
   },
   {
     path: '/dashboard',
-    component: Dashboard,
-    // component: DashboardV2,
-  },
-  {
-    path: '/dashboardv2',
+    // component: Dashboard,
     component: DashboardV2,
   },
+  // {
+  //   path: '/dashboardv2',
+  //   component: DashboardV2,
+  // },
   {
     path: '/data-faktur',
     component: MasterFaktur,

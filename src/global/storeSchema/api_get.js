@@ -3685,6 +3685,172 @@ const n2nGetService = {
     }
   },
 
+  // =====================================================
+  // API TOTAL SELURUH DAFTAR PEKERJAAN
+  // Satu request untuk mengambil jumlah setiap jenis pekerjaan.
+  // =====================================================
+
+  getTotalDaftarPekerjaan: async () => {
+    try {
+      const response = await api.get("/getTotalDaftarPekerjaan");
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  // =====================================================
+  // API DAFTAR PEKERJAAN
+  // Digunakan untuk mengambil data faktur saat task dipilih.
+  // Parameter: page, limit, keyword.
+  // =====================================================
+
+  getDaftarPekerjaanPenerimaanPenugasanTukarFaktur: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanPenerimaanPenugasanTukarFaktur", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanPenerimaanPenugasanPenagihan: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanPenerimaanPenugasanPenagihan", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanTukarFaktur: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanTukarFaktur", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanPembayaran: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanPembayaran", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanFakturKembaliTukarFaktur: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanFakturKembaliTukarFaktur", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanFakturKembaliPembayaran: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanFakturKembaliPembayaran", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanPenerimaanFakturPengantaran: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanPenerimaanFakturPengantaran", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanMeneruskanFakturKeInkaso: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanMeneruskanFakturKeInkaso", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanPenugasanTukarFaktur: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanPenugasanTukarFaktur", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanPenugasanPenagihan: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanPenugasanPenagihan", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanVerifikasiTukarFaktur: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanVerifikasiTukarFaktur", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  getDaftarPekerjaanVerifikasiPembayaran: async ({ page, limit, keyword = "" }) => {
+    try {
+      const response = await api.get("/getDaftarPekerjaanVerifikasiPembayaran", {
+        params: { page, limit, keyword },
+      });
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
+  // =====================================================
+  // API TOTAL SELURUH DAFTAR PEKERJAAN
+  // Satu request untuk mengambil jumlah setiap jenis pekerjaan.
+  // =====================================================
+
+  getTotalDaftarPekerjaan: async () => {
+    try {
+      const response = await api.get("/getTotalDaftarPekerjaan");
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+
 };
 
 export default n2nGetService;
