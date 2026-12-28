@@ -2322,30 +2322,29 @@ const n2nGetService = {
     sales_office = "ALL",
     customer = "ALL",
     status_terima_faktur = "ALL",
+    status_diteruskan_ke_inkaso = "ALL",
     customer_group = "ALL",
     principle = "ALL",
     start_date = "",
     end_date = "",
   }) => {
     try {
-      const response = await api.get(
-        "/getDataKreasiFaktur",
-        {
-          params: {
-            page,
-            limit,
-            keyword,
-            status,
-            sales_office,
-            status_terima_faktur,
-            customer,
-            customer_group,
-            principle,
-            start_date,
-            end_date,
-          }
-        }
-      );
+      const response = await api.get("/getDataKreasiFaktur", {
+        params: {
+          page,
+          limit,
+          keyword,
+          status,
+          sales_office,
+          status_terima_faktur,
+          status_diteruskan_ke_inkaso,
+          customer,
+          customer_group,
+          principle,
+          start_date,
+          end_date,
+        },
+      });
 
       return response.data;
     } catch (error) {

@@ -702,6 +702,8 @@ const TableKreasiFaktur = ({
   const [filterPrinciple, setFilterPrinciple] = useState([]);
   const [filterStatusTerimaFaktur, setFilterStatusTerimaFaktur] =
     useState("");
+  const [filterStatusDiteruskanInkaso, setFilterStatusDiteruskanInkaso] =
+    useState("");
 
   const [filterStartDate, setFilterStartDate] = useState("");
   const [filterEndDate, setFilterEndDate] = useState("");
@@ -721,12 +723,15 @@ const TableKreasiFaktur = ({
   const [showDetail, setShowDetail] = useState(false);
 
   const [showTerimaFaktur, setShowTerimaFaktur] = useState(false);
+  const [showTeruskanInkaso, setShowTeruskanInkaso] = useState(false);
+  const [tanggalDiteruskan, setTanggalDiteruskan] = useState("");
   const [selectedFaktur, setSelectedFaktur] = useState(null);
   const [statusTerimaFaktur, setStatusTerimaFaktur] =
     useState("DITERIMA");
   const [loadingTerimaFaktur, setLoadingTerimaFaktur] =
     useState(false);
   const [selectedFakturIds, setSelectedFakturIds] = useState([]);
+  const [selectedInkasoIds, setSelectedInkasoIds] = useState([]);
   const [catatanTerimaFaktur, setCatatanTerimaFaktur] = useState("");
 
   // ===================================================
@@ -926,6 +931,7 @@ const TableKreasiFaktur = ({
         customer_group: filterChannel.length ? filterChannel : "ALL",
         principle: filterPrinciple.length ? filterPrinciple : "ALL",
         status_terima_faktur: filterStatusTerimaFaktur || "ALL",
+        status_diteruskan_ke_inkaso: filterStatusDiteruskanInkaso || "ALL",
         start_date: filterStartDate,
         end_date: filterEndDate,
       };
@@ -1007,6 +1013,7 @@ const TableKreasiFaktur = ({
     filterChannel,
     filterPrinciple,
     filterStatusTerimaFaktur,
+    filterStatusDiteruskanInkaso,
     filterStartDate,
     filterEndDate,
   ]);
@@ -1050,6 +1057,7 @@ const TableKreasiFaktur = ({
     setFilterChannel([]);
     setFilterPrinciple([]);
     setFilterStatusTerimaFaktur("");
+    setFilterStatusDiteruskanInkaso("");
     setFilterStartDate("");
     setFilterEndDate("");
     setCurrentPage(1);
@@ -1189,6 +1197,24 @@ const TableKreasiFaktur = ({
   const getBillingKey = (item) =>
     String(item?.billing_no || item?.no_billing || "");
 
+  const getInkasoKey = (item) => String(item?.piutang_id || "");
+
+  const isEligibleForInkaso = (item) =>
+    Number(item?.diterima) === 1 &&
+    Number(item?.diteruskan_ke_inkaso) !== 1 &&
+    !item?.tanggal_diteruskan;
+
+  const openBulkTeruskanInkaso = () => {
+    const rows = tableData.filter((item) =>
+      selectedInkasoIds.includes(getInkasoKey(item))
+    );
+    if (!rows.length) return;
+
+    setSelectedFaktur(rows);
+    setTanggalDiteruskan(getTodayLocal());
+    setShowTeruskanInkaso(true);
+  };
+
   const openTerimaFaktur = (item) => {
     setSelectedFaktur([item]);
 
@@ -1242,16 +1268,43 @@ const TableKreasiFaktur = ({
 
   const handleSelectAllFaktur = () => {
     const currentKeys = tableData
+      .filter((item) => Number(item?.diterima) !== 1)
       .map(getBillingKey)
       .filter(Boolean);
 
     const allSelected =
       currentKeys.length > 0 &&
-      currentKeys.every((key) =>
-        selectedFakturIds.includes(key)
-      );
+      currentKeys.every((key) => selectedFakturIds.includes(key));
 
     setSelectedFakturIds((prev) =>
+      allSelected
+        ? prev.filter((id) => !currentKeys.includes(id))
+        : [...new Set([...prev, ...currentKeys])]
+    );
+  };
+
+  const handleSelectInkaso = (item) => {
+    const key = getInkasoKey(item);
+    if (!key || !isEligibleForInkaso(item)) return;
+
+    setSelectedInkasoIds((prev) =>
+      prev.includes(key)
+        ? prev.filter((id) => id !== key)
+        : [...prev, key]
+    );
+  };
+
+  const handleSelectAllInkaso = () => {
+    const currentKeys = tableData
+      .filter(isEligibleForInkaso)
+      .map(getInkasoKey)
+      .filter(Boolean);
+
+    const allSelected =
+      currentKeys.length > 0 &&
+      currentKeys.every((key) => selectedInkasoIds.includes(key));
+
+    setSelectedInkasoIds((prev) =>
       allSelected
         ? prev.filter((id) => !currentKeys.includes(id))
         : [...new Set([...prev, ...currentKeys])]
@@ -1302,6 +1355,7 @@ const TableKreasiFaktur = ({
           customer: faktur?.customer,
           customer_name:
             faktur?.customer_name || faktur?.name_bill_to,
+          kegiatan: "PENERIMAAN_FAKTUR",
           status_terima_faktur: statusTerimaFaktur,
           diterima: statusTerimaFaktur === "DITERIMA",
           catatan:
@@ -1354,8 +1408,98 @@ const TableKreasiFaktur = ({
 
 
   // ===================================================
-  // PAGINATION INFO
+  // TERUSKAN FAKTUR KE INKASO
   // ===================================================
+
+  const getTodayLocal = () => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  };
+
+  const openTeruskanInkaso = (item) => {
+    setSelectedFaktur([item]);
+    setTanggalDiteruskan(getTodayLocal());
+    setShowTeruskanInkaso(true);
+  };
+
+  const closeTeruskanInkaso = () => {
+    if (loadingTerimaFaktur) return;
+    setShowTeruskanInkaso(false);
+    setSelectedFaktur(null);
+    setTanggalDiteruskan("");
+  };
+
+  const handleTeruskanInkaso = async () => {
+    const fakturList = Array.isArray(selectedFaktur)
+      ? selectedFaktur
+      : selectedFaktur
+        ? [selectedFaktur]
+        : [];
+
+    if (!fakturList.length) return;
+
+    try {
+      setLoadingTerimaFaktur(true);
+
+      for (const faktur of fakturList) {
+        const billingNo = faktur?.billing_no || faktur?.no_billing;
+
+        if (!billingNo || !faktur?.piutang_id) {
+          throw new Error("Data faktur tidak lengkap.");
+        }
+
+        if (!isEligibleForInkaso(faktur)) {
+          throw new Error(
+            `Faktur ${billingNo} belum memenuhi syarat atau sudah diteruskan ke Inkaso.`
+          );
+        }
+
+        const payload = {
+          piutang_id: faktur.piutang_id,
+          billing_no: billingNo,
+          no_billing: billingNo,
+          customer: faktur?.customer,
+          customer_name: faktur?.customer_name || faktur?.name_bill_to,
+          kegiatan: "DITERUSKAN_KE_INKASO",
+          tanggal_diteruskan: tanggalDiteruskan,
+        };
+
+        const response = await storeSchema.actions.terimaFaktur(payload);
+
+        if (response?.status !== true) {
+          throw new Error(
+            response?.message ||
+            `Gagal meneruskan faktur ${billingNo} ke Inkaso.`
+          );
+        }
+      }
+
+      await swal.custom(
+        "Berhasil",
+        `${fakturList.length} faktur berhasil diteruskan ke Inkaso.`,
+        "success"
+      );
+
+      const processedIds = fakturList.map(getInkasoKey);
+      setSelectedInkasoIds((prev) =>
+        prev.filter((id) => !processedIds.includes(id))
+      );
+      setShowTeruskanInkaso(false);
+      setSelectedFaktur(null);
+      setTanggalDiteruskan("");
+      handleRefresh();
+    } catch (error) {
+      console.error("ERROR TERUSKAN KE INKASO:", error);
+      await swal.error(
+        error?.message || "Gagal meneruskan faktur ke Inkaso."
+      );
+    } finally {
+      setLoadingTerimaFaktur(false);
+    }
+  };
 
   const startIndex =
     totalData > 0
@@ -1574,6 +1718,46 @@ const TableKreasiFaktur = ({
             />
           </div>
 
+          <div className="w-full min-w-[190px] sm:w-[210px]">
+            <label className="mb-1 block text-xs font-medium text-gray-600">
+              Status Diteruskan ke Inkaso
+            </label>
+            <Select
+              isClearable
+              options={[
+                {
+                  label: "Belum Diteruskan",
+                  value: "BELUM_DITERUSKAN",
+                },
+                {
+                  label: "Sudah Diteruskan",
+                  value: "DITERUSKAN",
+                },
+              ]}
+              value={[
+                {
+                  label: "Belum Diteruskan",
+                  value: "BELUM_DITERUSKAN",
+                },
+                {
+                  label: "Sudah Diteruskan",
+                  value: "DITERUSKAN",
+                },
+              ].find(
+                (option) =>
+                  option.value === filterStatusDiteruskanInkaso
+              ) || null}
+              onChange={(selected) => {
+                setCurrentPage(1);
+                setFilterStatusDiteruskanInkaso(
+                  selected?.value || ""
+                );
+              }}
+              placeholder="Semua Status Inkaso"
+              styles={filterSelectStyles}
+            />
+          </div>
+
           <div className="w-full sm:w-auto">
             <label className="mb-1 block text-xs font-medium text-gray-600">
               Document Date
@@ -1657,34 +1841,48 @@ const TableKreasiFaktur = ({
       {/* TABLE ACTION */}
       {!['06', '02'].includes(loginAccess?.role_id) && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-sm text-gray-600">
-            {selectedFakturIds.length > 0 ? (
-              <span>
-                <strong className="text-primary">
-                  {selectedFakturIds.length}
-                </strong>{" "}
-                faktur dipilih
-              </span>
-            ) : (
-              "Pilih faktur untuk melakukan penerimaan sekaligus."
-            )}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
+            <span>
+              <strong className="text-primary">{selectedFakturIds.length}</strong>{" "}
+              faktur untuk penerimaan
+            </span>
+            <span>
+              <strong className="text-emerald-600">{selectedInkasoIds.length}</strong>{" "}
+              faktur untuk Inkaso
+            </span>
           </div>
 
-          <button
-            type="button"
-            onClick={openBulkTerimaFaktur}
-            disabled={selectedFakturIds.length === 0 || loading}
-            className="inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:self-auto"
-          >
-            <FaCheckDouble />
-            Terima Faktur Sekaligus
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={openBulkTerimaFaktur}
+              disabled={selectedFakturIds.length === 0 || loading}
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <FaCheckDouble />
+              Terima Faktur Sekaligus
+              {selectedFakturIds.length > 0 && (
+                <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">
+                  {selectedFakturIds.length}
+                </span>
+              )}
+            </button>
 
-            {selectedFakturIds.length > 0 && (
-              <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">
-                {selectedFakturIds.length}
-              </span>
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={openBulkTeruskanInkaso}
+              disabled={selectedInkasoIds.length === 0 || loading}
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <FaCheckDouble />
+              Teruskan ke Inkaso Sekaligus
+              {selectedInkasoIds.length > 0 && (
+                <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">
+                  {selectedInkasoIds.length}
+                </span>
+              )}
+            </button>
+          </div>
         </div>
       )}
 
@@ -1715,20 +1913,36 @@ const TableKreasiFaktur = ({
                   <th className="whitespace-nowrap px-4 py-3 text-center">
                     <div className="flex items-center justify-center gap-2">
                       {!['06', '02'].includes(loginAccess?.role_id) && (
-                        <input
-                          type="checkbox"
-                          aria-label="Pilih semua faktur di halaman ini"
-                          checked={
-                            tableData.length > 0 &&
-                            tableData.every((item) =>
-                              selectedFakturIds.includes(
-                                getBillingKey(item)
-                              )
-                            )
-                          }
-                          onChange={handleSelectAllFaktur}
-                          className="h-4 w-4 cursor-pointer accent-white"
-                        />
+                        <div className="flex items-center gap-2">
+                          <label className="flex items-center gap-1" title="Pilih semua faktur yang belum diterima">
+                            <input
+                              type="checkbox"
+                              aria-label="Pilih semua faktur untuk penerimaan"
+                              checked={
+                                tableData.filter((item) => Number(item?.diterima) !== 1).length > 0 &&
+                                tableData.filter((item) => Number(item?.diterima) !== 1)
+                                  .every((item) => selectedFakturIds.includes(getBillingKey(item)))
+                              }
+                              onChange={handleSelectAllFaktur}
+                              className="h-4 w-4 cursor-pointer accent-white"
+                            />
+                            <span className="text-[10px]">Terima</span>
+                          </label>
+                          <label className="flex items-center gap-1" title="Pilih semua faktur yang siap diteruskan ke Inkaso">
+                            <input
+                              type="checkbox"
+                              aria-label="Pilih semua faktur untuk Inkaso"
+                              checked={
+                                tableData.filter(isEligibleForInkaso).length > 0 &&
+                                tableData.filter(isEligibleForInkaso)
+                                  .every((item) => selectedInkasoIds.includes(getInkasoKey(item)))
+                              }
+                              onChange={handleSelectAllInkaso}
+                              className="h-4 w-4 cursor-pointer accent-white"
+                            />
+                            <span className="text-[10px]">Inkaso</span>
+                          </label>
+                        </div>
                       )}
                       <span>Aksi</span>
                     </div>
@@ -1741,6 +1955,10 @@ const TableKreasiFaktur = ({
 
                   <th className="whitespace-nowrap px-4 py-3">
                     Tgl Diterima
+                  </th>
+
+                  <th className="whitespace-nowrap px-4 py-3">
+                    Tgl Diteruskan ke Inkaso
                   </th>
 
                   <th className="whitespace-nowrap px-4 py-3">
@@ -1829,7 +2047,7 @@ const TableKreasiFaktur = ({
                 {tableData.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={20}
+                      colSpan={21}
                       className="py-16 text-center text-gray-500"
                     >
                       <FaFileInvoiceDollar className="mx-auto mb-3 text-4xl text-gray-300" />
@@ -1867,18 +2085,27 @@ const TableKreasiFaktur = ({
                           <td className="px-3 py-3">
                             <div className="flex min-w-[150px] items-center justify-center gap-2 whitespace-nowrap">
                               {!['06', '02'].includes(loginAccess?.role_id) && (
-                                <input
-                                  type="checkbox"
-                                  aria-label={`Pilih faktur ${getBillingKey(item)}`}
-                                  checked={selectedFakturIds.includes(
-                                    getBillingKey(item)
-                                  )}
-                                  disabled={Number(item?.diterima) === 1}
-                                  onChange={() =>
-                                    handleSelectFaktur(item)
-                                  }
-                                  className="checkbox checkbox-primary checkbox-sm"
-                                />
+                                Number(item?.diterima) === 1 ? (
+                                  isEligibleForInkaso(item) ? (
+                                    <input
+                                      type="checkbox"
+                                      aria-label={`Pilih faktur ${getBillingKey(item)} untuk Inkaso`}
+                                      checked={selectedInkasoIds.includes(getInkasoKey(item))}
+                                      onChange={() => handleSelectInkaso(item)}
+                                      className="checkbox checkbox-success checkbox-sm"
+                                    />
+                                  ) : (
+                                    <span className="w-4" />
+                                  )
+                                ) : (
+                                  <input
+                                    type="checkbox"
+                                    aria-label={`Pilih faktur ${getBillingKey(item)} untuk penerimaan`}
+                                    checked={selectedFakturIds.includes(getBillingKey(item))}
+                                    onChange={() => handleSelectFaktur(item)}
+                                    className="checkbox checkbox-primary checkbox-sm"
+                                  />
+                                )
                               )}
 
                               <button
@@ -1909,16 +2136,30 @@ const TableKreasiFaktur = ({
                               </button>
 
                               {!['06', '02'].includes(loginAccess?.role_id) && (
-                                <button
-                                  type="button"
-                                  onClick={() => openTerimaFaktur(item)}
-                                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary px-3 text-xs font-semibold text-white hover:opacity-90"
-                                  title="Buat / konfirmasi penerimaan faktur"
-                                  disabled={Number(item?.diterima) === 1}
-                                >
-                                  <FaCheckCircle size={10} />
-                                  Konfirm
-                                </button>
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => openTerimaFaktur(item)}
+                                    className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full bg-primary px-3 text-xs font-semibold text-white hover:opacity-90"
+                                    title="Konfirmasi penerimaan faktur"
+                                    disabled={Number(item?.diterima) === 1}
+                                  >
+                                    <FaCheckCircle size={10} />
+                                    Konfirmasi Penerimaan
+                                  </button>
+
+                                  {isEligibleForInkaso(item) && (
+                                    <button
+                                      type="button"
+                                      onClick={() => openTeruskanInkaso(item)}
+                                      className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-700"
+                                      title="Teruskan faktur ke Inkaso"
+                                    >
+                                      <FaCheckDouble size={10} />
+                                      Teruskan ke Inkaso
+                                    </button>
+                                  )}
+                                </>
                               )}
                             </div>
                           </td>
@@ -1943,6 +2184,14 @@ const TableKreasiFaktur = ({
                             <div className="flex items-center gap-2 text-sm text-gray-500">
                               <FaCalendarAlt className="text-gray-400" />
                               {formatDate(item?.penerimaan_created_at)}
+                            </div>
+                          </td>
+
+                          {/* TANGGAL DITERUSKAN KE INKASO */}
+                          <td className="whitespace-nowrap px-4 py-3">
+                            <div className="flex items-center gap-2 text-sm text-gray-500">
+                              <FaCalendarAlt className="text-gray-400" />
+                              {formatDate(item?.tanggal_diteruskan)}
                             </div>
                           </td>
 
@@ -2673,6 +2922,125 @@ const TableKreasiFaktur = ({
           </div>
         </div>
       )}
+      {/* MODAL TERUSKAN KE INKASO */}
+      {showTeruskanInkaso && selectedFaktur?.[0] && (
+        <div
+          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
+          onClick={closeTeruskanInkaso}
+        >
+          <div
+            className="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between bg-emerald-600 px-6 py-4 text-white">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
+                  <FaCheckDouble />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold">Teruskan ke Inkaso</h3>
+                  <p className="text-xs text-emerald-100">Kreasi Faktur</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={closeTeruskanInkaso}
+                disabled={loadingTerimaFaktur}
+                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-white/10 disabled:opacity-50"
+              >
+                <FaTimes />
+              </button>
+            </div>
+
+            <div className="space-y-5 p-6">
+              <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+                {selectedFaktur.length > 1 ? (
+                  <>
+                    <p className="mb-1 text-xs text-gray-500">Jumlah Faktur Dipilih</p>
+                    <p className="font-semibold text-gray-800">
+                      {selectedFaktur.length} faktur
+                    </p>
+                    <div className="mt-3 max-h-32 space-y-1 overflow-y-auto">
+                      {selectedFaktur.map((item) => (
+                        <p key={getInkasoKey(item)} className="text-sm text-gray-700">
+                          • {getBillingKey(item)} —{" "}
+                          {displayValue(item?.customer_name || item?.customer || item?.name_bill_to)}
+                        </p>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="mb-1 text-xs text-gray-500">No. Billing</p>
+                    <p className="font-semibold text-gray-800">
+                      {displayValue(
+                        selectedFaktur[0]?.billing_no || selectedFaktur[0]?.no_billing
+                      )}
+                    </p>
+                    <p className="mb-1 mt-4 text-xs text-gray-500">Customer</p>
+                    <p className="font-semibold text-gray-800">
+                      {displayValue(
+                        selectedFaktur[0]?.customer_name ||
+                        selectedFaktur[0]?.customer ||
+                        selectedFaktur[0]?.name_bill_to
+                      )}
+                    </p>
+                  </>
+                )}
+              </div>
+
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                  Tanggal Diteruskan ke Inkaso
+                </label>
+                <div className="flex h-11 items-center gap-2 rounded-xl border border-gray-200 bg-gray-100 px-3">
+                  <FaCalendarAlt className="text-gray-400" />
+                  <input
+                    type="date"
+                    value={tanggalDiteruskan}
+                    readOnly
+                    disabled
+                    className="w-full bg-transparent text-sm text-gray-700 outline-none"
+                  />
+                </div>
+                <p className="mt-1 text-xs text-gray-500">
+                  Tanggal otomatis mengikuti tanggal hari ini dan tidak dapat diubah.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-3 border-t border-gray-200 bg-gray-50 px-6 py-4">
+              <button
+                type="button"
+                onClick={closeTeruskanInkaso}
+                disabled={loadingTerimaFaktur}
+                className="rounded-full border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-100 disabled:opacity-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={handleTeruskanInkaso}
+                disabled={loadingTerimaFaktur || !tanggalDiteruskan}
+                className="inline-flex min-w-[150px] items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {loadingTerimaFaktur ? (
+                  <>
+                    <FaSpinner className="animate-spin" />
+                    Menyimpan...
+                  </>
+                ) : (
+                  <>
+                    <FaCheckDouble />
+                    Submit
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* MODAL BUAT / TERIMA FAKTUR */}
       {showTerimaFaktur && selectedFaktur && (
         <div
