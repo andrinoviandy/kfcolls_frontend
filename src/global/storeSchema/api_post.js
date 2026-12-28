@@ -801,6 +801,14 @@ const n2nPostService = {
       return error.response;
     }
   },
+  insertFakturKembaliNew: async (data) => {
+    try {
+      const response = await api.post("/insertFakturKembaliNew", data);
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
   insertBayarFaktur: async (data) => {
     try {
       const response = await api.post("/insertBayarFaktur", data);
@@ -820,6 +828,14 @@ const n2nPostService = {
   verifikasiTukarFaktur: async (data) => {
     try {
       const response = await api.post("/verifikasiTukarFaktur", data);
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
+  verifikasiFakturKembali: async (data) => {
+    try {
+      const response = await api.post("/verifikasiFakturKembali", data);
       return response.data;
     } catch (error) {
       return error.response;

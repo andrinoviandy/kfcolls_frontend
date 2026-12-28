@@ -3417,7 +3417,7 @@ const TableBayarFaktur = ({
         nip: loginAccess?.nip || null,
       };
 
-      const res = await storeSchema.actions.insertFakturKembali(payload);
+      const res = modeVerifikasiFaktur ? await storeSchema.actions.insertFakturKembali(payload) : await storeSchema.actions.insertFakturKembaliNew(payload);
       if (res?.status !== true) {
         throw new Error(res?.message || "Gagal menyimpan Faktur Kembali.");
       }
@@ -3561,6 +3561,10 @@ const TableBayarFaktur = ({
     {
       label: "Status",
       icon: <FaInfoCircle />,
+    },
+    {
+      label: "Status Verifikasi Faktur Kembali",
+      icon: <FaUndoAlt />,
     },
     {
       label: "Collections Bulan Ini",
@@ -4293,8 +4297,15 @@ const TableBayarFaktur = ({
                                       text-center
                                     "
                                   >
-                                    {['04', '00', '03'].includes(loginAccess?.role_id) && (
+                                    {Number(v?.proses_verifikasi_faktur_kembali ?? 0) === 1 ? (
+                                      <span className="inline-flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700 whitespace-nowrap">
+                                        <FaClock className="shrink-0" />
+                                        Proses Verifikasi Pengembalian Faktur
+                                      </span>
+                                    ) : (
                                       <>
+                                        {['04', '00', '03'].includes(loginAccess?.role_id) && (
+                                          <>
                                         {
                                           Number(v?.saldo_piutang ?? 0) > 0 ? (
 
@@ -4415,6 +4426,8 @@ const TableBayarFaktur = ({
 
                                           )
                                         }
+                                      </>
+                                        )}
                                       </>
                                     )}
                                   </td>
@@ -4763,6 +4776,36 @@ const TableBayarFaktur = ({
 
                               <td className="px-4 py-3">
                                 {renderStatus(v)}
+                              </td>
+
+                              {/* STATUS VERIFIKASI FAKTUR KEMBALI */}
+                              <td className="px-4 py-3">
+                                {Number(v?.proses_verifikasi_faktur_kembali ?? 0) === 1 ? (
+                                  <div className="flex flex-wrap items-center gap-2 min-w-[220px]">
+                                    <span className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1.5 text-xs font-semibold text-amber-700 whitespace-nowrap">
+                                      <FaClock /> Menunggu Verifikasi
+                                    </span>
+                                  </div>
+                                ) : v?.kd_status_verifikasi_faktur_kembali === "S" ? (
+                                  <div className="flex flex-wrap items-center gap-2 min-w-[220px]">
+                                    <span className="inline-flex items-center gap-2 rounded-full bg-green-100 px-3 py-1.5 text-xs font-semibold text-green-700 whitespace-nowrap">
+                                      <FaCheckCircle /> Disetujui
+                                    </span>
+                                  </div>
+                                ) : v?.kd_status_verifikasi_faktur_kembali === "T" ? (
+                                  <div className="flex flex-wrap items-center gap-2 min-w-[220px]">
+                                    <span className="inline-flex items-center gap-2 rounded-full bg-red-100 px-3 py-1.5 text-xs font-semibold text-red-700 whitespace-nowrap">
+                                      <FaTimesCircle /> Ditolak
+                                    </span>
+                                    {v?.alasan_verifikasi_faktur_kembali && (
+                                      <span className="max-w-[280px] whitespace-normal break-words text-xs text-red-600">
+                                        {v.alasan_verifikasi_faktur_kembali}
+                                      </span>
+                                    )}
+                                  </div>
+                                ) : (
+                                  <span className="text-xs text-gray-400">-</span>
+                                )}
                               </td>
 
                               {/* COLLECTIONS BULAN INI */}

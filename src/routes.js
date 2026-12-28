@@ -58,6 +58,7 @@ import KreasiFaktur from 'views/KreasiFaktur'
 import MasterTarget from 'views/MasterTarget'
 import DataDoar from 'views/Doar'
 import PiutangCutOff from 'views/PiutangCutOff'
+import VerifikasiFakturKembali from 'views/VerifikasiFakturKembali'
 // import Profile from 'views/ProfileUser'
 
 // const Dashboard = lazy(() => import('../pages/Dashboard'))
@@ -131,6 +132,10 @@ const routes = [
   {
     path: '/verifikasi-pembayaran',
     component: VerifikasiPembayaran,
+  },
+  {
+    path: '/verifikasi-faktur-kembali',
+    component: VerifikasiFakturKembali,
   },
   {
     path: '/penugasan-faktur',

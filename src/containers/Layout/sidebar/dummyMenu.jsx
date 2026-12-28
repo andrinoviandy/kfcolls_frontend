@@ -14,6 +14,7 @@ import {
     FaExchangeAlt,
     FaCheckCircle,
     FaFileAlt,
+    FaUndoAlt,
 } from "react-icons/fa";
 import { FaFileCircleCheck } from "react-icons/fa6";
 import { MdOutlineRequestQuote } from "react-icons/md";
@@ -112,6 +113,14 @@ export const dummyMenu = [
         name: "Verifikasi Pembayaran",
         path: "/verifikasi-pembayaran",
         icon: FaMoneyCheckAlt,
+        roles: ['03', '00', '06', '01'],
+        submenu: [],
+    },
+    {
+        id: 6,
+        name: "Verifikasi Faktur Kembali",
+        path: "/verifikasi-faktur-kembali",
+        icon: FaUndoAlt,
         roles: ['03', '00', '06', '01'],
         submenu: [],
     },

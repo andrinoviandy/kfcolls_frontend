@@ -2551,6 +2551,38 @@ const n2nGetService = {
       return error.response;
     }
   },
+  getDataVerifikasiFakturKembali: async ({
+    page,
+    limit,
+    keyword = "",
+    sales_office = "ALL",
+    customer = "ALL",
+    status = "ALL",
+    start_date = "",
+    end_date = "",
+  }) => {
+    try {
+      const response = await api.get(
+        "/getDataVerifikasiFakturKembali",
+        {
+          params: {
+            page,
+            limit,
+            keyword,
+            sales_office,
+            customer,
+            status,
+            start_date,
+            end_date,
+          },
+        }
+      );
+
+      return response.data;
+    } catch (error) {
+      return error.response;
+    }
+  },
   getDataBayarFaktur: async ({
     page,
     limit,
