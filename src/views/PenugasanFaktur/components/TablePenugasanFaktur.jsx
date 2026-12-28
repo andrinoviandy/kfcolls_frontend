@@ -268,6 +268,8 @@ const TablePenugasanFaktur = ({
   const [selectedStatus, setSelectedStatus] = useState("ALL");
   const [filterStartDate, setFilterStartDate] = useState("");
   const [filterEndDate, setFilterEndDate] = useState("");
+  const [filterAssignmentStartDate, setFilterAssignmentStartDate] = useState("");
+  const [filterAssignmentEndDate, setFilterAssignmentEndDate] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
   const [loading, setLoading] = useState(false);
@@ -418,8 +420,13 @@ const TablePenugasanFaktur = ({
         sales_office: filterCabang.length ? filterCabang : "ALL",
         customer: filterCustomer.length ? filterCustomer : "ALL",
         status: selectedStatus,
+        // Filter Document Date
         start_date: filterStartDate,
         end_date: filterEndDate,
+
+        // Filter rentang Tanggal Penugasan (terpisah dari Document Date)
+        assignment_start_date: filterAssignmentStartDate,
+        assignment_end_date: filterAssignmentEndDate,
         kegiatan: "ALL",
       };
       const res = await storeSchema.actions.getDataFakturPetugas(payload);
@@ -512,6 +519,8 @@ const TablePenugasanFaktur = ({
     selectedStatus,
     filterStartDate,
     filterEndDate,
+    filterAssignmentStartDate,
+    filterAssignmentEndDate,
   ]);
   useEffect(() => {
     if (!reloadData) return;
@@ -532,6 +541,8 @@ const TablePenugasanFaktur = ({
     setSelectedStatus("ALL");
     setFilterStartDate("");
     setFilterEndDate("");
+    setFilterAssignmentStartDate("");
+    setFilterAssignmentEndDate("");
     setCurrentPage(1);
     setSelectedIds([]);
     setSelectedCabang(null);
@@ -1328,6 +1339,37 @@ const TablePenugasanFaktur = ({
                   setFilterEndDate(e.target.value);
                 }}
                 className="h-full text-sm bg-transparent outline-none text-gray-600 w-[125px]"
+              />
+            </div>
+          </div>
+          <div className="w-full sm:w-auto">
+            <label className="mb-1 block text-xs font-medium text-gray-600">
+              Tanggal Penugasan
+            </label>
+            <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-3 h-9 shadow-sm">
+              <FaCalendarAlt className="text-primary text-sm" />
+              <input
+                type="date"
+                value={filterAssignmentStartDate}
+                max={filterAssignmentEndDate || undefined}
+                onChange={(e) => {
+                  setCurrentPage(1);
+                  setFilterAssignmentStartDate(e.target.value);
+                }}
+                className="h-full text-sm bg-transparent outline-none text-gray-600 w-[125px]"
+                aria-label="Tanggal penugasan awal"
+              />
+              <span className="text-gray-300">-</span>
+              <input
+                type="date"
+                value={filterAssignmentEndDate}
+                min={filterAssignmentStartDate || undefined}
+                onChange={(e) => {
+                  setCurrentPage(1);
+                  setFilterAssignmentEndDate(e.target.value);
+                }}
+                className="h-full text-sm bg-transparent outline-none text-gray-600 w-[125px]"
+                aria-label="Tanggal penugasan akhir"
               />
             </div>
           </div>

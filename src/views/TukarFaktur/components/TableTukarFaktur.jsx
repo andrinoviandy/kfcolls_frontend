@@ -264,6 +264,8 @@ const TableTukarFaktur = ({
   const [selectedStatusVerifikasi, setSelectedStatusVerifikasi] = useState("ALL");
   const [filterStartDate, setFilterStartDate] = useState("");
   const [filterEndDate, setFilterEndDate] = useState("");
+  const [filterTanggalTukarStartDate, setFilterTanggalTukarStartDate] = useState("");
+  const [filterTanggalTukarEndDate, setFilterTanggalTukarEndDate] = useState("");
   const [customerOptions, setCustomerOptions] = useState([]);
   const [loadingCustomerOptions, setLoadingCustomerOptions] = useState(false);
   const [cabangOptions, setCabangOptions] = useState([]);
@@ -488,6 +490,8 @@ const TableTukarFaktur = ({
         status_verifikasi: selectedStatusVerifikasi,
         start_date: filterStartDate,
         end_date: filterEndDate,
+        tanggal_tukar_start_date: filterTanggalTukarStartDate,
+        tanggal_tukar_end_date: filterTanggalTukarEndDate,
       };
       const res = await storeSchema.actions.getDataTukarFaktur(payload);
       if (res?.status !== true) {
@@ -529,6 +533,8 @@ const TableTukarFaktur = ({
     selectedStatusVerifikasi,
     filterStartDate,
     filterEndDate,
+    filterTanggalTukarStartDate,
+    filterTanggalTukarEndDate,
   ]);
 
   useEffect(() => {
@@ -552,6 +558,8 @@ const TableTukarFaktur = ({
     setSelectedStatusVerifikasi("ALL");
     setFilterStartDate("");
     setFilterEndDate("");
+    setFilterTanggalTukarStartDate("");
+    setFilterTanggalTukarEndDate("");
     setCurrentPage(1);
     setSelectedIds([]);
     setSelectedRowData({});
@@ -1572,6 +1580,37 @@ const TableTukarFaktur = ({
               />
             </div>
           </div>
+          <div className="w-full sm:w-auto">
+            <label className="mb-1 block text-xs font-medium text-gray-600">Tanggal Tukar Faktur</label>
+            <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-3 h-9 shadow-sm">
+              <FaCalendarAlt className="text-primary text-sm" />
+              <input
+                type="date"
+                value={filterTanggalTukarStartDate}
+                max={filterTanggalTukarEndDate || undefined}
+                onChange={(e) => {
+                  setCurrentPage(1);
+                  setFilterTanggalTukarStartDate(e.target.value);
+                  setSelectedIds([]);
+                  setSelectedRowData({});
+                }}
+                className="h-full text-sm bg-transparent outline-none text-gray-600 w-[125px]"
+              />
+              <span className="text-gray-300">-</span>
+              <input
+                type="date"
+                value={filterTanggalTukarEndDate}
+                min={filterTanggalTukarStartDate || undefined}
+                onChange={(e) => {
+                  setCurrentPage(1);
+                  setFilterTanggalTukarEndDate(e.target.value);
+                  setSelectedIds([]);
+                  setSelectedRowData({});
+                }}
+                className="h-full text-sm bg-transparent outline-none text-gray-600 w-[125px]"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2283,7 +2322,14 @@ const TableTukarFaktur = ({
                           {/* STATUS FAKTUR */}
 
                           <td className="px-4 py-3">
-                            {renderStatus(v.status)}
+                            <div className="flex flex-col items-center text-center gap-1">
+                              {renderStatus(v.status)}
+                              {v.status === "SUDAH_DITUKAR" && v.tukar_faktur_created_at && (
+                                <span className="text-xs text-gray-500">
+                                  {formatDate(v.tukar_faktur_created_at)}
+                                </span>
+                              )}
+                            </div>
                           </td>
 
                           {/* STATUS VERIFIKASI */}

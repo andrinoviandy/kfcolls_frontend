@@ -2427,6 +2427,8 @@ const n2nGetService = {
     status = "ALL",
     start_date = "",
     end_date = "",
+    assignment_start_date = "",
+    assignment_end_date = "",
   }) => {
     try {
       const response = await api.get(
@@ -2442,6 +2444,8 @@ const n2nGetService = {
             status,
             start_date,
             end_date,
+            assignment_start_date,
+            assignment_end_date,
           }
         }
       );
@@ -2461,6 +2465,8 @@ const n2nGetService = {
     status_verifikasi = "ALL",
     start_date = "",
     end_date = "",
+    tanggal_tukar_start_date = "",
+    tanggal_tukar_end_date = "",
   }) => {
     try {
       const response = await api.get(
@@ -2476,6 +2482,8 @@ const n2nGetService = {
             status_verifikasi,
             start_date,
             end_date,
+            tanggal_tukar_start_date,
+            tanggal_tukar_end_date,
           }
         }
       );
