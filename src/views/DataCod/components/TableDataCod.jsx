@@ -527,7 +527,7 @@ const TableDataCod = ({
                           <FaEye />
                         </button>
 
-                        {!['06', '02'].includes(loginAccess?.role_id) && (
+                        {!['06', '02', '08'].includes(loginAccess?.role_id) && (
                           <>
                             <button
                               type="button"

@@ -48,7 +48,7 @@ export const dummyMenu = [
         name: "Data Piutang",
         path: "/data-piutang",
         icon: FaFileInvoice,
-        roles: ['00', '01', '06'],
+        roles: ['00', '01', '06', '08'],
         submenu: [],
     },
     {
@@ -56,7 +56,7 @@ export const dummyMenu = [
         name: "Piutang Cut Off",
         path: "/piutang-cut-off",
         icon: FaFileInvoice,
-        roles: ['00', '01', '06'],
+        roles: ['00', '01', '06', '08'],
         submenu: [],
     },
     {
@@ -64,7 +64,7 @@ export const dummyMenu = [
         name: "Data COD",
         path: "/data-cod",
         icon: FaFileInvoice,
-        roles: ['00', '01', '02', '03', '06'],
+        roles: ['00', '01', '02', '03', '06', '08'],
         submenu: [],
     },
     {
@@ -72,7 +72,7 @@ export const dummyMenu = [
         name: "Kreasi Faktur",
         path: "/kreasi-faktur",
         icon: FaFileCircleCheck,
-        roles: ['00', '02', '06', '03', '07'],
+        roles: ['00', '02', '06', '03', '07', '08'],
         submenu: [],
     },
     {
@@ -80,7 +80,7 @@ export const dummyMenu = [
         name: "Penugasan Faktur",
         path: "/penugasan-faktur",
         icon: FaUserCheck,
-        roles: ['03', '00', '06'],
+        roles: ['03', '00', '06', '08'],
         submenu: [],
     },
     {
@@ -128,7 +128,7 @@ export const dummyMenu = [
         name: "Monit. Penugasan",
         path: "/monitoring-penugasan",
         icon: FaTasks,
-        roles: ['03', '01', '00', '06'],
+        roles: ['03', '01', '00', '06', '08'],
         submenu: [],
     },
     {
@@ -168,7 +168,7 @@ export const dummyMenu = [
         name: "Laporan",
         path: "/laporan",
         icon: FaChartBar,
-        roles: ['00', '01', '02', '03', '06'],
+        roles: ['00', '01', '02', '03', '06', '08'],
         submenu: [],
     },
     {

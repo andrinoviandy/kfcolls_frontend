@@ -543,7 +543,9 @@ const TablePenugasanFaktur = ({
     else getDataFakturPetugas();
   };
   const selectedRows = selectedIds.map((id) => selectedRowData[id]).filter(Boolean);
-  const isFullyAssigned = (item) =>
+
+  // Cek penugasan masing-masing jenis secara terpisah.
+  const hasPetugasTukarFaktur = (item) =>
     Boolean(
       firstValue(
         item,
@@ -552,7 +554,11 @@ const TablePenugasanFaktur = ({
         "tukar_faktur_assigned_at",
         "tukar_faktur_id",
         "faktur_petugas_tukar_faktur_id"
-      ) &&
+      )
+    );
+
+  const hasPetugasPenagihan = (item) =>
+    Boolean(
       firstValue(
         item,
         "penagihan_nama",
@@ -562,7 +568,28 @@ const TablePenugasanFaktur = ({
         "faktur_petugas_penagihan_id"
       )
     );
+
+  // Faktur hanya tidak bisa dipilih jika kedua jenis petugas sudah terisi.
+  const isFullyAssigned = (item) =>
+    hasPetugasTukarFaktur(item) && hasPetugasPenagihan(item);
+
   const isSelectable = (item) => Boolean(getId(item)) && !isFullyAssigned(item);
+
+  // Tombol hanya aktif jika SEMUA faktur terpilih memenuhi kondisi.
+  const canAssignTukarFaktur =
+    selectedRows.length > 0 &&
+    selectedRows.every((item) => !hasPetugasTukarFaktur(item));
+
+  const canAssignPenagihan =
+    selectedRows.length > 0 &&
+    selectedRows.every((item) => !hasPetugasPenagihan(item));
+
+  const canAssignBoth =
+    selectedRows.length > 0 &&
+    selectedRows.every(
+      (item) =>
+        !hasPetugasTukarFaktur(item) && !hasPetugasPenagihan(item)
+    );
   const currentPageSelectableRows = tableData.filter(
     (item) =>
       isSelectable(item) &&
@@ -1477,24 +1504,27 @@ const TablePenugasanFaktur = ({
             </button>
             <button
               type="button"
+              disabled={!canAssignPenagihan}
               onClick={() => openAssignment("PENAGIHAN")}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90 shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-sm font-semibold hover:opacity-90 shadow-md disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed disabled:shadow-none"
             >
               <FaRoute />
               Penagihan ({selectedIds.length})
             </button>
             <button
               type="button"
+              disabled={!canAssignTukarFaktur}
               onClick={() => openAssignment("TUKAR_FAKTUR")}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500 text-white text-sm font-semibold hover:bg-orange-600 shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500 text-white text-sm font-semibold hover:bg-orange-600 shadow-md disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed disabled:shadow-none"
             >
               <FaExchangeAlt />
               Tukar Faktur ({selectedIds.length})
             </button>
             <button
               type="button"
+              disabled={!canAssignBoth}
               onClick={() => openAssignment("tukar_faktur_penagihan")}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-600 text-white text-sm font-semibold hover:bg-violet-700 shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-600 text-white text-sm font-semibold hover:bg-violet-700 shadow-md disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed disabled:shadow-none"
             >
               <FaExchangeAlt />
               <FaRoute />
