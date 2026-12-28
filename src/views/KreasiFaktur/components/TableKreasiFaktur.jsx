@@ -1839,7 +1839,8 @@ const TableKreasiFaktur = ({
       </div>
 
       {/* TABLE ACTION */}
-      {!['06', '02'].includes(loginAccess?.role_id) && (
+      {/* {!['06', '02'].includes(loginAccess?.role_id) && ( */}
+      {['07'].includes(loginAccess?.role_id) && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600">
             <span>
@@ -1912,7 +1913,8 @@ const TableKreasiFaktur = ({
                 <tr>
                   <th className="whitespace-nowrap px-4 py-3 text-center">
                     <div className="flex items-center justify-center gap-2">
-                      {!['06', '02'].includes(loginAccess?.role_id) && (
+                      {/* {!['06', '02'].includes(loginAccess?.role_id) && ( */}
+                      {['07'].includes(loginAccess?.role_id) && (
                         <div className="flex items-center gap-2">
                           <label className="flex items-center gap-1" title="Pilih semua faktur yang belum diterima">
                             <input
@@ -2084,7 +2086,8 @@ const TableKreasiFaktur = ({
                         <tr className="border-b transition duration-200 hover:bg-blue-50">
                           <td className="px-3 py-3">
                             <div className="flex min-w-[150px] items-center justify-center gap-2 whitespace-nowrap">
-                              {!['06', '02'].includes(loginAccess?.role_id) && (
+                              {/* {!['06', '02'].includes(loginAccess?.role_id) && ( */}
+                              {['07'].includes(loginAccess?.role_id) && (
                                 Number(item?.diterima) === 1 ? (
                                   isEligibleForInkaso(item) ? (
                                     <input
@@ -2135,7 +2138,8 @@ const TableKreasiFaktur = ({
                                 )}
                               </button>
 
-                              {!['06', '02'].includes(loginAccess?.role_id) && (
+                              {/* {!['06', '02'].includes(loginAccess?.role_id) && ( */}
+                              {['07'].includes(loginAccess?.role_id) && (
                                 <>
                                   <button
                                     type="button"

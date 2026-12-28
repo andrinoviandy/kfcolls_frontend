@@ -72,7 +72,7 @@ export const dummyMenu = [
         name: "Kreasi Faktur",
         path: "/kreasi-faktur",
         icon: FaFileCircleCheck,
-        roles: ['00', '02', '06', '03'],
+        roles: ['00', '02', '06', '03', '07'],
         submenu: [],
     },
     {
